@@ -1,0 +1,58 @@
+{
+  "title": "Contact Webcam Recorder – Support & Feedback",
+  "description": "Write to the Webcam Recorder team through the contact form. Report a wrong result, ask about the Pro plan or a refund, or send a privacy request. No sign-up needed.",
+  "h1": "Contact Webcam Recorder",
+  "heroText": "You can reach Webcam Recorder any time through the message form on this page. Every message goes to the site's owner directly, and there is no sign-up or ticket system in the way.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Most messages fall into one of four kinds. Pick whichever fits and include the details listed, so your message can be answered without a round of follow-up questions.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "If a recording, a webcam test or a microphone test gave an unexpected result, describe what you did and what you expected. The browser you used (for example Chrome on Windows 11) and the [device selection](/webcam-test/) you made both matter, so mention them."
+        },
+        {
+          "title": "A missing feature or a suggestion",
+          "body": "Tell us what you tried to do and where you got stuck. Suggestions for the Pro tools, such as trim or branded overlays, are welcome too."
+        },
+        {
+          "title": "A billing or refund question",
+          "body": "For questions about the [Pro plan](/pricing/) or a [refund or cancellation](/refund/), include the email address you paid with. Do not send card numbers: the form is not for payment details."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "If you want something removed or have a question about the [privacy policy](/privacy/), say what the request concerns and the email address it relates to."
+        }
+      ]
+    },
+    {
+      "id": "reply-times",
+      "title": "What to expect",
+      "body": "Messages are read and answered by the owner, usually within a few business days. There is no phone line and no live chat: the form on this page is the one way in."
+    },
+    {
+      "id": "not-covered",
+      "title": "What we cannot help with",
+      "body": "Webcam Recorder runs in your browser and touches only your own devices and files, so we cannot debug your camera hardware, recover a recording you did not download, or fix another website's or app's video problems. For those, your device maker's support is the right place."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Contact",
+            "item": "https://webcam-recorder.com/contact/"
+          }
+        ]
+      }
+    ]
+  }
+}

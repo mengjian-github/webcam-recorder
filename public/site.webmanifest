@@ -1,0 +1,16 @@
+{
+  "name": "Webcam Recorder",
+  "short_name": "Webcam Recorder",
+  "description": "Record video with your webcam in your browser: no sign-up, no watermark, nothing uploaded. Pick a device, record and download a playable file.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#101c2e",
+  "theme_color": "#101c2e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

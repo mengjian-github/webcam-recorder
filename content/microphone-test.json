@@ -1,0 +1,312 @@
+{
+  "title": "Microphone Test – Check Your Mic Online Free",
+  "description": "Run a free microphone test in your browser. Speak, watch the live input meter, replay a sample and confirm your mic works before you record. No upload.",
+  "h1": "Microphone Test",
+  "heroText": "This microphone test plays your voice back to you and shows a live input level while you speak, so you know your mic works before an interview, a call or a recording. Everything runs in your browser: your sound is never uploaded. Pick your mic, watch the meter move, listen to the short sample and fix problems in minutes. Nothing to install and no sign-up. If you also want to check your camera, the [webcam test](/webcam-test/) does the same for your camera.",
+  "ctas": [
+    {
+      "label": "Test my microphone",
+      "href": "/microphone-test/",
+      "primary": true
+    },
+    {
+      "label": "Check my webcam",
+      "href": "/webcam-test/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "live-test",
+      "title": "How this mic test works",
+      "body": "The test asks your browser for access to your microphone the moment you press the button, then shows two things at once: a meter that reacts to your voice in real time and a sample recording you can play back. Both together tell you more than either alone — the meter proves the signal arrives, the playback proves it sounds the way others will hear it.",
+      "items": [
+        {
+          "title": "No camera needed",
+          "body": "The mic test runs on its own. A camera permission prompt only ever appears on the [webcam test](/webcam-test/) page, so you can test your audio without pointing a camera at anything."
+        },
+        {
+          "title": "Recording stays local",
+          "body": "When you move on from testing to recording, the file is written to your own device as the browser encodes it, with no watermark and no account. See [how online recording works](/record-video-online/) for the full detail."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Press the button and allow access",
+          "body": "Your browser shows a permission prompt asking to use your microphone. Choose Allow. This site records only while you run the test, and the audio never leaves your device — the same privacy rule the [recorder on the home page](/) follows."
+        },
+        {
+          "title": "Pick your microphone",
+          "body": "If you have more than one input — a laptop mic, a headset, a USB condenser — the test lists each one by name. Select the one you plan to use; Windows and macOS sometimes set a different default than you expect, which is the most common reason a call records the wrong mic."
+        },
+        {
+          "title": "Speak and watch the meter",
+          "body": "Talk at the volume and distance you will actually use. A healthy mic pushes the meter well up in normal speech and only touches the top at loud peaks. A meter that barely moves at your usual speaking distance points to a gain setting or a placement problem, not a broken mic."
+        },
+        {
+          "title": "Play back the sample",
+          "body": "When the short sample is ready, play it. Listen for clarity, hum, hiss and clipping. This is the moment you catch the problems your own ears at your own desk never hear: fans, an open window, a low battery warning in a wireless headset."
+        },
+        {
+          "title": "Test with headphones if you can",
+          "body": "Play the sample through headphones. Speakers playing your playback while the mic stays live create echo, and headphones rule that out. On this site the live monitor stays muted during a test or a recording so your speakers never feed back into the mic in the first place."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the test finds a problem",
+      "body": "Most mic problems have a short list of causes. Work through these in order and re-run the test after each change.",
+      "items": [
+        {
+          "title": "The meter never moves",
+          "body": "Check the physical side first: mute switches on headset cables, a muted input in your system's sound settings, or the mic plugged into the wrong port. Then re-select the device in the test — the browser holds the choice you gave it last time."
+        },
+        {
+          "title": "You denied the permission prompt",
+          "body": "Browsers remember a denied answer. Click the padlock or camera icon in the address bar, set Microphone back to Allow, and reload the page. The prompt then appears again and the test works normally."
+        },
+        {
+          "title": "The wrong microphone is listed or selected",
+          "body": "Unplug other audio devices one at a time, or pick the exact name of your headset in the device list. System defaults like \"Default\" can resolve to a webcam's built-in mic that sits a metre from your mouth."
+        },
+        {
+          "title": "The mic is busy or silent",
+          "body": "A meeting app left running in the background can hold the microphone exclusively. Quit it fully, not just the window, and test again. If another browser tab shows a recording dot, close that tab."
+        },
+        {
+          "title": "Your browser cannot run the test",
+          "body": "The test needs a current version of Chrome, Edge, Firefox or Safari. Very old browsers or in-app browsers (some social apps open links inside their own browser) often block microphone access entirely; open this page in your browser app directly instead."
+        },
+        {
+          "title": "The sample plays but sounds wrong",
+          "body": "Crackle usually means a failing cable or a USB hub in the path; constant hum points to a ground loop or a laptop charger; robot-like gaps mean the computer cannot keep up, so close other apps."
+        }
+      ],
+      "table": {
+        "caption": "What each symptom usually means",
+        "columns": [
+          "Symptom",
+          "Most likely cause",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Meter stays flat",
+              "Muted input or denied permission",
+              "Check the mute switch, allow the prompt, re-select the device"
+            ],
+            "status": "working",
+            "recordKey": "mic-symptom-flat",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Very low level",
+              "Gain set low or mic too far away",
+              "Raise input gain in system settings, speak within 30 cm"
+            ],
+            "status": "working",
+            "recordKey": "mic-symptom-low",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Echo in playback",
+              "Speakers feed back into the mic",
+              "Use headphones; the live monitor stays muted here"
+            ],
+            "status": "working",
+            "recordKey": "mic-symptom-echo",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Robotic, patchy audio",
+              "Computer overloaded or old USB connection",
+              "Close other apps, plug the mic into a port on the computer itself"
+            ],
+            "status": "working",
+            "recordKey": "mic-symptom-robotic",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "No device listed",
+              "Browser blocks access or none connected",
+              "Open in Chrome, Edge, Firefox or Safari; connect the mic"
+            ],
+            "status": "working",
+            "recordKey": "mic-symptom-nodevice",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Microphone test questions",
+      "body": "Answers to what people most often ask before or after running the test."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this microphone test upload my audio anywhere?",
+      "answer": "No. The test runs entirely in your browser: the level meter reads your mic's signal locally and the sample recording is held in your browser's memory on your own device. Nothing is uploaded, nothing is stored after you close the page, and the site's analytics never receive your audio or video."
+    },
+    {
+      "question": "Can I test my microphone without a camera connected?",
+      "answer": "Yes. The mic test needs only your microphone and never asks for camera permission. If your computer has no camera at all — many desktop setups do not — you can still test your audio here and later record audio-only material with your mic."
+    },
+    {
+      "question": "Which browsers can run the test?",
+      "answer": "Current versions of Chrome, Edge, Firefox and Safari all support the browser features the test uses. In-app browsers — for example when a link opens inside a social media app — frequently block microphone access, so open this page in your regular browser if the test cannot start."
+    },
+    {
+      "question": "Why should I play back the sample instead of just watching the meter?",
+      "answer": "The meter only proves a signal arrives. The playback shows what the recording will actually contain: background noise, hum, clipping or a headset that sounds thin. Testing playback with headphones gives you the truest picture, because speakers can add room echo the mic then picks up."
+    },
+    {
+      "question": "Can I pause and resume while recording after the test?",
+      "answer": "Yes. Once your mic passes the test, the recorder supports pause and resume, so you can stop mid-take and continue into the same file instead of starting over. The three-second countdown before recording can also be cancelled if you need one more moment."
+    },
+    {
+      "question": "My mic passes here but fails in my meeting app. What now?",
+      "answer": "Open the meeting app's own audio settings and select the exact device that passed this test, not the default. Many apps hold a stale device name after hardware changes. If the problem persists, restart the app so it re-enumerates your devices."
+    },
+    {
+      "question": "The test says my mic works but I disagree with the result. What should I do?",
+      "answer": "Write to us through the form on the [contact page](/contact/) and include your browser, your operating system, the mic's name as it appears in the device list and what you saw or heard. That is enough for us to reproduce the problem and reply."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://webcam-recorder.com/#microphone-test",
+        "name": "Microphone Test – Webcam Recorder",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser)",
+        "url": "https://webcam-recorder.com/microphone-test/",
+        "description": "Test your microphone in the browser with a live input level meter and a sample playback. Audio never leaves your device.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://webcam-recorder.com/microphone-test/#article",
+        "headline": "Microphone Test – Check Your Mic Online Free",
+        "isPartOf": {
+          "@id": "https://webcam-recorder.com/microphone-test/"
+        },
+        "publisher": {
+          "@id": "https://webcam-recorder.com/#organization"
+        },
+        "about": {
+          "@id": "https://webcam-recorder.com/#microphone-test"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://webcam-recorder.com/#organization",
+        "name": "Webcam Recorder",
+        "url": "https://webcam-recorder.com/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webcam-recorder.com/microphone-test/",
+        "url": "https://webcam-recorder.com/microphone-test/",
+        "name": "Microphone Test – Check Your Mic Online Free",
+        "isPartOf": {
+          "@id": "https://webcam-recorder.com/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://webcam-recorder.com/microphone-test/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Webcam Recorder",
+            "item": "https://webcam-recorder.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Microphone Test",
+            "item": "https://webcam-recorder.com/microphone-test/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://webcam-recorder.com/microphone-test/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this microphone test upload my audio anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The test runs entirely in your browser: the level meter reads your mic's signal locally and the sample recording is held in your browser's memory on your own device. Nothing is uploaded, nothing is stored after you close the page, and the site's analytics never receive your audio or video."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I test my microphone without a camera connected?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The mic test needs only your microphone and never asks for camera permission. If your computer has no camera at all — many desktop setups do not — you can still test your audio here and later record audio-only material with your mic."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers can run the test?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Current versions of Chrome, Edge, Firefox and Safari all support the browser features the test uses. In-app browsers — for example when a link opens inside a social media app — frequently block microphone access, so open this page in your regular browser if the test cannot start."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should I play back the sample instead of just watching the meter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The meter only proves a signal arrives. The playback shows what the recording will actually contain: background noise, hum, clipping or a headset that sounds thin. Testing playback with headphones gives you the truest picture, because speakers can add room echo the mic then picks up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I pause and resume while recording after the test?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once your mic passes the test, the recorder supports pause and resume, so you can stop mid-take and continue into the same file instead of starting over. The three-second countdown before recording can also be cancelled if you need one more moment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "My mic passes here but fails in my meeting app. What now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the meeting app's own audio settings and select the exact device that passed this test, not the default. Many apps hold a stale device name after hardware changes. If the problem persists, restart the app so it re-enumerates your devices."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "The test says my mic works but I disagree with the result. What should I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write to us through the form on the contact page and include your browser, your operating system, the mic's name as it appears in the device list and what you saw or heard. That is enough for us to reproduce the problem and reply."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "title": "Webcam Recorder – Record Video Online Free, No Sign-Up",
+  "description": "Record video with your webcam in your browser: free, no sign-up, no watermark, nothing uploaded. Pick your camera, count down, record, and download the file.",
+  "h1": "Webcam Recorder",
+  "heroText": "Record a video with your webcam right now, straight from this page. It is free and needs no account: your camera feed stays on your device, the file carries no watermark, and the download works the moment you stop recording.",
+  "ctas": [
+    {
+      "label": "Record video now",
+      "href": "/record-video-online/",
+      "primary": true
+    },
+    {
+      "label": "Check my camera first",
+      "href": "/webcam-test/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to record",
+      "body": "Five short steps stand between you and a finished video file, and none of them involves installing software.",
+      "steps": [
+        {
+          "title": "Choose your camera and microphone",
+          "body": "Pick the camera you want from the ones your browser sees, and switch the microphone on or off. Camera-only recording works when no mic is present."
+        },
+        {
+          "title": "Give permission",
+          "body": "Your browser asks once whether to allow the camera. Nothing starts until you say yes, and you can stop the camera at any moment."
+        },
+        {
+          "title": "Wait out the 3-second countdown",
+          "body": "A three-second countdown gives you time to settle before recording starts. Press cancel during it and nothing is recorded."
+        },
+        {
+          "title": "Record, pause and resume",
+          "body": "Record in one take or in pieces: pause mid-recording and resume when you are ready, with the live audio meter showing your input level."
+        },
+        {
+          "title": "Replay, retake or download",
+          "body": "Watch the recording back. Retake it if you fumbled the opening, or download the finished file, named after its real encoding so it plays the way it should."
+        }
+      ]
+    },
+    {
+      "id": "private-by-design",
+      "title": "Your video never leaves your device",
+      "body": "The recording happens inside your own browser. Your camera and microphone feed is not uploaded anywhere: there is no server holding your video, and nothing about it goes into analytics.",
+      "items": [
+        {
+          "title": "Standard browser technology",
+          "body": "The recorder uses getUserMedia and the browser's built-in MediaRecorder interface, the same open web APIs documented by MDN. No plugin or desktop app is involved. [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/MediaRecorder)"
+        },
+        {
+          "title": "Tracks are released when you finish",
+          "body": "When you stop recording, switch cameras or leave the page, the camera and microphone are switched off at the browser level, and the temporary preview links are dropped."
+        },
+        {
+          "title": "Test without a camera",
+          "body": "A clearly labeled canvas sample recording lets you try the full record-and-download flow even when no camera is connected or permission is denied."
+        }
+      ]
+    },
+    {
+      "id": "honest-formats",
+      "title": "A file that actually plays",
+      "body": "The download's extension always matches the encoding your browser really produced. If your browser writes WebM, you get a .webm file that plays in modern browsers and most players, never a mislabeled copy that refuses to open.",
+      "items": [
+        {
+          "title": "Checked before recording starts",
+          "body": "Before the record button does anything, the tool asks the browser which recording formats it genuinely supports and records in one of them."
+        },
+        {
+          "title": "Keep audio in sync",
+          "body": "The sound track stays aligned with the picture from the first frame to the last, and the live monitor is muted while you record so you never hear an echo."
+        }
+      ]
+    },
+    {
+      "id": "mirror-preview",
+      "title": "A preview you can trust",
+      "body": "You see exactly what the recording will look like before you press record.",
+      "items": [
+        {
+          "title": "Mirror preview, clearly labeled",
+          "body": "The preview is mirrored, the way you expect from a mirror, and the on-screen label tells you when mirroring is on, so nothing about left and right surprises you."
+        },
+        {
+          "title": "Your real resolution",
+          "body": "The tool shows the actual width and height your camera delivers and lists the resolutions it can switch to, so you know what you are getting before you record."
+        }
+      ]
+    },
+    {
+      "id": "what-free-and-pro-cover",
+      "title": "Free where it matters",
+      "body": "Recording, replay, retake and the watermark-free download are free with no sign-up and no stated cap on this site, and Pro never locks a take you already made. Competitors put a daily cap and a file-size cap on their free plans: webcamera.io limits its free tier to 5 files a day and 500 MB per file, as of 23 Dec 2026. [webcamera.io pricing](https://webcamera.io/pricing)",
+      "items": [
+        {
+          "title": "Pro: the finishing touches",
+          "body": "Pro adds local production tools that run on your device: trim the shaky first seconds off a take, or add a text or image brand overlay before export. The normal download stays free either way."
+        },
+        {
+          "title": "No paywall on the recording itself",
+          "body": "Pro never locks the video you just made behind a payment. You record and download free; Pro is only for the extra polish step."
+        }
+      ]
+    },
+    {
+      "id": "check-your-gear-first",
+      "title": "Make sure your gear is ready",
+      "body": "Two quick test pages let you confirm your camera and microphone before the take that counts, each with its own live tool. Start with the [webcam test](/webcam-test/) or the [microphone test](/microphone-test/).",
+      "items": [
+        {
+          "title": "Webcam test",
+          "body": "See your camera's live picture at its real resolution and grab a test frame in seconds."
+        },
+        {
+          "title": "Microphone test",
+          "body": "Watch your input level move while you speak, then play back a short sample to confirm the mic sounds right."
+        }
+      ]
+    },
+    {
+      "id": "start-recording",
+      "title": "Ready when you are",
+      "body": "Scroll up, allow the camera, and press record."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to install anything to record?",
+      "answer": "No. Webcam Recorder runs entirely in your browser, so there is nothing to download or install and no account to create. Open the page, allow the camera when your browser asks, and you can start recording within seconds on any modern browser."
+    },
+    {
+      "question": "Where is my video stored?",
+      "answer": "On your device only. The recording is made and saved by your own browser, and it is never uploaded to a server or included in analytics. What you do with the file afterwards, including deleting it, is entirely in your hands."
+    },
+    {
+      "question": "What file format do I get?",
+      "answer": "Whatever your browser genuinely records in, usually WebM, with the file extension matching the real encoding. The tool checks supported formats before recording, so the file downloads and plays without the mislabeled-extension problems some online recorders have."
+    },
+    {
+      "question": "Can I record with the camera but no microphone?",
+      "answer": "Yes. Turn the microphone off in the tool, or record camera-only if no microphone is detected. The reverse works too: if your camera is missing or busy, you can still test and use the rest of the flow with the labeled sample recording."
+    },
+    {
+      "question": "Does the countdown let me cancel?",
+      "answer": "Yes. The 3-second countdown is there to give you a moment to get ready, and a cancel button stops it with nothing recorded. You only start capturing when you actually want to."
+    },
+    {
+      "question": "What does the paid plan add?",
+      "answer": "Pro adds local finishing tools: trimming a take and adding a text or image brand overlay, both running on your own device. Recording, replay and the watermark-free download stay free, and the pricing page lists exactly what Pro costs. [Pricing](/pricing/)"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Webcam Recorder",
+        "url": "https://webcam-recorder.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser-based)",
+        "browserRequirements": "Requires a modern browser with camera access",
+        "description": "Free browser-based webcam recorder: record camera and microphone video locally, with pause, resume, replay and watermark-free download. Nothing is uploaded.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Webcam Recorder",
+            "item": "https://webcam-recorder.com/"
+          }
+        ]
+      }
+    ]
+  }
+}

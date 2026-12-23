@@ -1,0 +1,163 @@
+{
+  "title": "Webcam Test – Check Your Camera Online Free | Webcam Recorder",
+  "description": "Run a free webcam test in your browser. See a live preview at your camera's real resolution, check the mirror view, capture a test frame. Nothing is uploaded.",
+  "h1": "Webcam Test – Check Your Camera in Your Browser",
+  "heroText": "Not sure if your camera works? The webcam test below turns it on only when you ask, shows the live picture at its actual resolution, and labels whether the image is mirrored, so you can answer that in under a minute. Everything runs on this page in your browser: the video never leaves your device. If you want to go a step further, [record video online](/record-video-online/) with the same camera, or check your sound on the [microphone test](/microphone-test/).",
+  "ctas": [
+    {
+      "label": "Start my webcam test",
+      "href": "/webcam-test/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "Overview",
+      "body": "One click starts the test, and the page tells you exactly what your camera is delivering. You do not need an account, and the browser asks for permission only when you press start. Here is what you will see and what each part means.",
+      "steps": [
+        {
+          "title": "Choose your camera",
+          "body": "If you have more than one camera, pick the one you want to test from the list. The test shows the resolutions that camera actually offers, with the real dimensions."
+        },
+        {
+          "title": "Press start and allow access",
+          "body": "Your browser asks for permission at this moment, not before. Allow it, and the live picture appears within a second or two."
+        },
+        {
+          "title": "Read the live preview",
+          "body": "You see the camera's actual resolution and a clear label saying whether the image is mirrored. Say something and wave: a smooth picture and no frozen frames mean the camera is healthy."
+        },
+        {
+          "title": "Capture a test frame",
+          "body": "One click grabs a still frame you can inspect up close, useful for checking focus, framing and lighting before a call or when you record video online."
+        },
+        {
+          "title": "Close it down",
+          "body": "When you are done, stop the test and the camera is released immediately. Nothing stays running in the background."
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "Overview 2",
+      "body": "Most webcam problems come from permission, another app holding the camera, or the browser itself. Each case below has a fix you can try in order, starting with the most common.",
+      "items": [
+        {
+          "title": "Permission denied",
+          "body": "The browser remembers a denial. Click the lock or camera icon in the address bar, set the camera to Allow, then press start again. The page tells you when this is the problem."
+        },
+        {
+          "title": "Camera busy",
+          "body": "Another app, often a video call client, can hold the camera. Close it fully and retry. The test reports a busy camera instead of showing a black box."
+        },
+        {
+          "title": "No camera found",
+          "body": "On a desktop without a built-in camera, plug one in and refresh the page. The test says clearly when no camera is present, so you are not left guessing."
+        },
+        {
+          "title": "Unsupported browser",
+          "body": "Very old browsers cannot open a camera at all. Switch to a current version of Chrome, Firefox, Safari or Edge, and the test will start normally."
+        },
+        {
+          "title": "Microphone problems",
+          "body": "This page tests the camera; if your picture is fine but callers cannot hear you, run the microphone test next. The two devices fail independently."
+        },
+        {
+          "title": "Picture looks wrong",
+          "body": "Dark or washed-out video is usually lighting, not the camera: face a window or lamp. A blurry picture is often a dirty lens or the camera still focusing."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://webcam-recorder.com/webcam-test/",
+        "url": "https://webcam-recorder.com/webcam-test/",
+        "name": "Webcam Test – Check Your Camera in Your Browser",
+        "description": "Free webcam test that runs in your browser: live preview at your camera's real resolution, mirror state label and a test frame, with nothing uploaded.",
+        "isPartOf": {
+          "@id": "https://webcam-recorder.com/#website"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://webcam-recorder.com/webcam-test/#webcam-test-tool",
+        "name": "Webcam Recorder Webcam Test",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern desktop or mobile browser",
+        "url": "https://webcam-recorder.com/webcam-test/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://webcam-recorder.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://webcam-recorder.com/#organization",
+        "name": "Webcam Recorder",
+        "url": "https://webcam-recorder.com/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://webcam-recorder.com/#website",
+        "name": "Webcam Recorder",
+        "url": "https://webcam-recorder.com/"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://webcam-recorder.com/webcam-test/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this webcam test really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The webcam test, the microphone test and recording a video online are all free on Webcam Recorder, with no sign-up and no watermark on anything you record. Only the Pro editing tools, such as trimming a recording or adding a brand overlay, are part of the paid plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my video get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The test and any recording run entirely in your browser on your own device. The picture you see and any file you download never touch a server, and your camera turns off as soon as you leave the page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my preview look mirrored, and is that normal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, it is normal. Most front-facing cameras show a mirrored image, the way a mirror does, and apps flip it back for viewers. The test labels the mirror state clearly so you know whether what you see is what others will see."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the countdown before recording do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When you start recording, a 3-second countdown appears so you can get into position before the recording begins. You can cancel it with one click if you are not ready, and nothing is recorded until it finishes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I test my microphone too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the microphone test on this site. It shows a live level meter while you speak and plays back a short sample, so you can confirm your sound before you record a video. Camera and microphone are tested separately, so one failing does not hide the other."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

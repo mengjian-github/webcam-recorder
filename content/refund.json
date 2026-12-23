@@ -1,0 +1,46 @@
+{
+  "title": "Refund & Cancellation Policy – Webcam Recorder",
+  "description": "How to cancel the Webcam Recorder Pro plan and how refund requests are handled: cancel any time, the plan runs to the end of the paid period, and refunds are reviewed case by case.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "You can cancel the Pro plan at any time, and cancellation is immediate to arrange: the plan simply runs to the end of the period you have already paid for. This page explains how cancelling and refund requests work.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling your subscription",
+      "body": "Cancel any time from your subscription settings or by writing through the [contact form](/contact/) with the email address you paid with. Cancelling stops the next charge; the Pro tools stay available until the end of the current month or year you paid for, then the account returns to the free tools."
+    },
+    {
+      "id": "refund-requests",
+      "title": "Refund requests",
+      "body": "If a charge was made in error, or the Pro tools do not work for you, write to us through the [contact form](/contact/) with the email address you paid with and what went wrong. Each request is reviewed individually; there is no automatic refund, but clear cases of error or a Pro tool that cannot be made to work on your device are refunded. Payments are processed by Stripe, and approved refunds are issued through it."
+    },
+    {
+      "id": "what-is-not-refundable",
+      "title": "What is not refundable",
+      "body": "A period you used the Pro tools in is not refunded after the fact, and partial months at cancellation are not repaid, because the plan stays active until the period ends. Full plan details and prices are on the [pricing page](/pricing/), and the rules of use are in the [terms of service](/terms/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When does cancellation take effect?",
+      "answer": "Immediately for the next charge: no further payment is taken after you cancel. The Pro tools themselves stay available until the end of the period you already paid for, so you lose nothing you paid for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Refund & Cancellation Policy",
+            "item": "https://webcam-recorder.com/refund/"
+          }
+        ]
+      }
+    ]
+  }
+}
