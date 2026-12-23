@@ -1,90 +1,106 @@
-// Webcam Recorder's chrome: the header and the footer every page renders.
-// Look in app/globals.css; geometry from the kit (app/frame.css).
+"use client";
+
+// The site's header and footer, one per page. These are the only header and footer the chrome carries; they render
+// from the platform's Header, Brand, Container and Footer so every page shares one look. The site launches free
+// first: there is no sign-in and no checkout control in the chrome.
+
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 
 import { Brand, Container, Footer, Header, HEADER_LINKS_MAX } from "@/components/Layout";
-import { SiteEvents } from "@/components/SiteEvents";
-import siteConfig from "@/lib/site-config.json";
+import type { SiteConfig } from "@/lib/site-config";
 
-type NavLink = { label: string; href: string };
-
-function navLinks(): NavLink[] {
-  const links = (siteConfig as { nav?: NavLink[] }).nav ?? [];
-  const groups = (siteConfig as { navGroups?: { label: string; items?: NavLink[] }[] }).navGroups ?? [];
-  const extra: NavLink[] = [{ label: "Contact", href: "/contact/" }];
-  const seen = new Set(links.map((l) => l.href));
-  return [...links, ...groups.flatMap((g) => g.items ?? []).map(({ label, href }) => ({ label, href })), ...extra]
-    .filter((l) => (seen.has(l.href) ? false : (seen.add(l.href), true)));
+/** One visible header strip: the brand at the start (its logo painted as an img), then config.nav, then actions. */
+export function SiteHeader({ config, currentPath, action }: {
+  config: SiteConfig;
+  /** The path the visitor is on. Defaults to the pathname, so aria-current never depends on the page passing it. */
+  currentPath?: string;
+  /** The page's own header action (a tool link), when it has one. */
+  action?: ReactNode;
+}) {
+  const pathname = usePathname();
+  const here = currentPath ?? pathname ?? "/";
+  const logo = config.brandLogo
+    ? <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} />
+    : undefined;
+  const isCurrent = (href: string): boolean => {
+    const base = href.split("#")[0].split("?")[0].replace(/\/$/, "") || "/";
+    return here === base || (base !== "/" && (here.startsWith(base)));
+  };
+  const links = (config.nav ?? []).slice(0, HEADER_LINKS_MAX).map((link) => {
+    const current = isCurrent(link.href);
+    return (
+      <a
+        key={link.href}
+        href={link.href}
+        className={current ? "active" : undefined}
+        {...(current ? { "aria-current": "page" as const } : {})}
+      >
+        {link.label}
+      </a>
+    );
+  });
+  return (
+    <Header
+      brand={<Brand name={config.brandName} logo={logo} href="/" />}
+      links={<>{links}</>}
+      actions={action}
+    />
+  );
 }
 
-/** The site's header: the brand, the page links grouped close together, the
- * main action at the right end; the kit folds them into a drawer when the
- * row is narrow. `active` marks the current page's link. */
-export function SiteHeader({ active }: { active?: string }) {
-  const links = navLinks();
-  const current = active?.replace(/\/+$/, "") || "/";
-  const row = links.slice(0, HEADER_LINKS_MAX).map((l) => (
-    <a key={l.href} href={l.href} aria-current={current === l.href.replace(/\/+$/, "") ? "page" : undefined}>{l.label}</a>
-  ));
-  const more = links.slice(HEADER_LINKS_MAX).map((l) => (
-    <a key={l.href} href={l.href} aria-current={current === l.href.replace(/\/+$/, "") ? "page" : undefined}>{l.label}</a>
-  ));
+/** The site's footer: one column per config.footerGroups group, so every legal route stays linkable, then the note. */
+export function SiteFooter({ config, note }: { config: SiteConfig; note?: ReactNode }) {
+  const groups = config.footerGroups ?? [];
+  return (
+    <Footer
+      smallprint={
+        <>
+          {config.footerNote ? <p>{config.footerNote}</p> : null}
+          {note}
+        </>
+      }
+    >
+      <div className="ss-footer-brand">
+        <Brand name={config.brandName} href="/" />
+      </div>
+      {groups.map((group) => (
+        <div className="ss-footer-column" key={group.title}>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </Footer>
+  );
+}
+
+/** The site's page shell: the header, the page, the footer, in one place. */
+export function SiteChrome({
+  config,
+  currentPath,
+  headerAction,
+  note,
+  children,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+  headerAction?: ReactNode;
+  note?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <Header
-        brand={<Brand name="Webcam Recorder" logo="/brand/logo.svg" />}
-        links={row}
-        group={more.length ? { label: "More", links: more } : undefined}
-        actions={<a className="ss-header-cta" href="/record-video-online/">Record now</a>}
-        menuLabel="Menu"
-      />
+      <SiteHeader config={config} currentPath={currentPath} action={headerAction} />
+      {children}
+      <SiteFooter config={config} note={note} />
     </>
   );
 }
 
-/** The site's footer: every published page, in columns, then the small print. */
-export function SiteFooter() {
-  const groups = (siteConfig as unknown as { footerGroups?: { label: string; items?: NavLink[]; links?: NavLink[] }[] }).footerGroups ?? [
-    {
-      label: "Tools",
-      items: [
-        { label: "Webcam Recorder", href: "/" },
-        { label: "Webcam Test", href: "/webcam-test/" },
-        { label: "Microphone Test", href: "/microphone-test/" },
-        { label: "Record Video Online", href: "/record-video-online/" },
-      ],
-    },
-    {
-      label: "Site",
-      items: [
-        { label: "Pricing", href: "/pricing/" },
-        { label: "Contact", href: "/contact/" },
-        { label: "Privacy Policy", href: "/privacy/" },
-        { label: "Terms of Service", href: "/terms/" },
-        { label: "Cookie Policy", href: "/cookies/" },
-        { label: "Refund & Cancellation", href: "/refund/" },
-      ],
-    },
-  ];
-  const note = (siteConfig as { footerNote?: string }).footerNote
-    ?? "Free webcam and microphone recording that never leaves your device.";
-  return (
-    <Footer
-      smallprint={<span>{note}</span>}
-    >
-      {groups.map((group, index) => (
-        <Container key={group.label ?? index} className="ss-footer-group">
-          <h2>{group.label}</h2>
-          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
-            {(group.items ?? group.links ?? []).map((l) => (
-              <li key={l.href} style={{ padding: "4px 0" }}>
-                <a href={l.href}>{l.label}</a>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      ))}
-      <SiteEvents />
-    </Footer>
-  );
-}
+export { Container };

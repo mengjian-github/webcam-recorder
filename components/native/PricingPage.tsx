@@ -18,7 +18,6 @@ function PlanCards({ items }: { items: NonNullable<PageSection["items"]> }) {
         const monthly = item.title.includes("monthly");
         const yearly = item.title.includes("yearly");
         const isPaid = monthly || yearly;
-        const planId = yearly ? "pro-annual" : "pro";
         return (
           <PlanCard
             key={item.title}
@@ -30,17 +29,7 @@ function PlanCards({ items }: { items: NonNullable<PageSection["items"]> }) {
             features={[item.body]}
             action={
               isPaid ? (
-                <a
-                  className="ss-button ss-primary"
-                  href={`/api/pay/checkout?plan=${planId}`}
-                  data-shipsite-checkout
-                  data-product={planId}
-                  data-shipsite-cta
-                  data-shipsite-moment="page"
-                  data-shipsite-offer={planId}
-                >
-                  Get {yearly ? "Pro yearly" : "Pro"}
-                </a>
+                <span className="ss-plan-soon">Coming soon</span>
               ) : (
                 <a className="ss-button" href="/">Record now — free</a>
               )
