@@ -1,6 +1,7 @@
 import { Sections, ContentSection } from "./Sections";
 import { Section, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 
 /** A legal page: its title, its sections in order, a way back to the recorder. */
@@ -9,7 +10,7 @@ export default function LegalPage({ content, active }: { content: PageContent; a
   const rest = content.sections.slice(0, -1);
   return (
     <>
-      <SiteHeader active={active} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <Section id="top" title={content.h1} lead={content.heroText} />
         <Sections sections={rest} />
@@ -24,7 +25,7 @@ export default function LegalPage({ content, active }: { content: PageContent; a
           </Section>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

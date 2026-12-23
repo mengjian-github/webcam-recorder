@@ -2,12 +2,13 @@ import { Section, Closing } from "@/components/Layout";
 import { Sections } from "./Sections";
 import ContactForm from "./ContactForm";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 
 export default function ContactPage({ content }: { content: PageContent }) {
   return (
     <>
-      <SiteHeader active="/contact/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <Section id="write-to-us" title={content.h1} lead={content.heroText}>
           <ContactForm />
@@ -20,7 +21,7 @@ export default function ContactPage({ content }: { content: PageContent }) {
           action={<a className="ss-button ss-primary" href="/">Open the recorder</a>}
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

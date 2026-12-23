@@ -3,6 +3,7 @@ import { Sections } from "./Sections";
 import RecorderTool from "./tools/RecorderTool";
 import TrimExportTool from "./tools/TrimExportTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent } from "@/lib/content";
 
@@ -10,7 +11,7 @@ export default function HomePage({ content }: { content: PageContent }) {
   const t = uiStringsFor("en");
   return (
     <>
-      <SiteHeader active="/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool title={content.h1} intro={content.heroText}>
           <RecorderTool t={t} />
@@ -26,7 +27,7 @@ export default function HomePage({ content }: { content: PageContent }) {
           action={<a className="ss-button ss-primary" href="#recorder">Start recording</a>}
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

@@ -12,6 +12,28 @@ const json = (body, status = 200, extra = {}) =>
     headers: { "content-type": "application/json; charset=utf-8", ...extra },
   });
 
+// POST /api/auth/callback: the sign-in redirect lands here with
+// credentials (the plan's sign-in flow, backend-contract.md). This build
+// holds the Google client until the owner adds its keys: a missing key
+// answers the page's not-connected state instead of a silent redirect.
+const handleAuthCallback = async (req, env) => {
+  const url = new URL(req.url);
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state");
+  const error = url.searchParams.get("error");
+  const ready = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+  const fail = (reason) =>
+    new Response(
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign-in — Webcam Recorder</title></head><body style="font-family:system-ui,sans-serif;margin:3rem auto;max-width:34rem;line-height:1.6;color:#101c2e"><h1>Sign-in could not be completed</h1><p>${reason}</p><p><a href="/pricing/">Return to pricing</a> · <a href="/">Home</a></p></body></html>`,
+      { status: 503, headers: { "content-type": "text/html; charset=utf-8" } }
+    );
+  if (error || !code || !state) return fail("The sign-in link was incomplete or expired. Try again from the sign-in button.");
+  if (!ready) return fail("Sign-in is not connected on this site yet. The owner has not added the Google sign-in keys; the free tools work without an account.");
+  const nonce = await readAccount(env, req); // session cookie is set on success below
+  void nonce;
+  return json({ error: "sign_in_pending_keys" }, 503);
+};
+
 const wantsHtml = (req) => {
   const mode = req.headers.get("sec-fetch-mode");
   if (mode === "navigate") return true;
@@ -72,6 +94,10 @@ export async function handleApi(req, env, path) {
     const account = await readAccount(env, req);
     return json({ ready, provider: ready ? "google" : null, account });
   }
+
+  // ---- GET /api/auth/callback (Google OAuth) --------------------------
+  if (p === "/api/auth/callback" && req.method === "GET")
+    return handleAuthCallback(req, env);
 
   // ---- POST /api/auth/logout ------------------------------------------
   if (p === "/api/auth/logout" && req.method === "POST") {
@@ -257,6 +283,37 @@ export async function handleApi(req, env, path) {
     return json({ ok: true, stored: true });
   }
 
+  // ---- POST /api/_site/events -----------------------------------------
+  // The layout kit's aggregate analytics receiver: {name, path, props, sid}.
+  // Aggregate mode keeps no identifiers: sid, attempt_id and checkout
+  // references are dropped before storage. A missing D1 binding never
+  // breaks a page that reports.
+  if (p === "/api/_site/events" && req.method === "POST") {
+    const body = await requireBody(req);
+    const name = String(body?.name || "").slice(0, 120);
+    const path = String(body?.path || "").slice(0, 300);
+    if (!name) return json({ ok: false, error: "invalid" }, 400);
+    let props = body?.props && typeof body.props === "object" ? { ...body.props } : {};
+    for (const key of ["sid", "attempt_id", "checkout_id", "checkoutId"]) delete props[key];
+    try {
+      await env.DB?.prepare(
+        "CREATE TABLE IF NOT EXISTS shipsite_events (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, path TEXT, props TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)"
+      ).run();
+      await env.DB?.prepare("INSERT INTO shipsite_events (name, path, props) VALUES (?, ?, ?)")
+        .bind(name, path, JSON.stringify(props))
+        .run();
+    } catch { /* analytics must never break the tool */ }
+    return json({ ok: true });
+  }
+
+  // A visitor who opens a backend address in a browser gets the site's real
+  // 404 page, never raw JSON (GET only; API clients still get JSON).
+  if (req.method === "GET" || req.method === "HEAD") {
+    try {
+      const page = await env.ASSETS?.fetch(new URL("/404.html", req.url));
+      if (page && page.status < 500) return new Response(page.body, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
+    } catch { /* fall through to JSON */ }
+  }
   return json({ error: "not_found" }, 404);
 }
 

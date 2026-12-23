@@ -203,7 +203,7 @@ export default function TrimExportTool({ t }: { t: UiStrings }) {
     <div data-capability="trim-overlay-export" data-operation="export" data-state={state}>
       <ToolFrame id="trim-export" label={t.teLabel} state={state === "result" ? "success" : state === "working" ? "working" : state === "error" ? "error" : "idle"} error={err ?? undefined}>
         <div style={{ display: "grid", gap: 16 }}>
-          <Dropzone file={<input type="file" accept="video/*" data-tool-input="video" onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); }} />}>
+          <Dropzone file={<input type="file" accept="video/*" aria-label="Video to trim" data-tool-input="video" onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); }} />}>
             {fileName ? (
               <p className="tool-status" style={{ margin: 0 }}>
                 {formatMessage(t.teFileLoaded, { name: fileName, s: duration.toFixed(2) })}

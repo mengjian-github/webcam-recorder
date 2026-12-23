@@ -8,15 +8,16 @@
    ours. */
 
 :root {
-  --background: #101c2e;
+  --background: #ffffff;
+  --stage: #101c2e;
   --surface: #ffffff;
   --surface-alt: #eef3f7;
   --text: #101c2e;
-  --text-muted: #5b7488;
+  --text-muted: #52697d;
   --line: #d6dee6;
-  --accent: #e23a2a;
-  --accent-hover: #c9301f;
-  --accent-active: #b02a1d;
+  --accent: #d93320;
+  --accent-hover: #bb2a18;
+  --accent-active: #a32415;
   --on-accent: #ffffff;
   --accent-soft: #fdeeea;
   --dark-ink: #e9f0f6;
@@ -67,7 +68,9 @@ h1, h2, h3, .ss-button, .ss-brand, .ss-primary, .ss-secondary {
 h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
 
 a { color: inherit; }
-main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
+main a:not([class]) { color: var(--accent-hover); text-underline-offset: 3px; }
+.ss-header-group > summary { white-space: nowrap; }
+@container ss-nav (width < 72rem) { .ss-header-row > .ss-header-group { display: none; } }
 .ss-section p { text-wrap: pretty; }
 
 *:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -82,10 +85,15 @@ main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
 
 /* ---------- chrome ---------- */
 
-.ss-header { background: var(--background); color: var(--dark-ink); }
+.ss-header { background: var(--stage); color: var(--dark-ink); }
 .ss-header-row { color: var(--dark-ink); }
 .ss-header a { color: var(--dark-ink); text-decoration: none; }
-.ss-header a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+.ss-header a:hover, .ss-header summary:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+/* the row's links and the Guides menu read as one grouped row, not spread across the bar (P28) */
+@media (min-width: 1000px) {
+  .ss-header-nav { gap: 36px; }
+  .ss-header-actions { gap: 20px; margin-inline-start: 40px; }
+}
 .ss-header a[aria-current="page"] { color: #ffffff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent); }
 .ss-header-nav, .ss-header-actions { display: flex; align-items: center; gap: 28px; }
 .ss-header .ss-header-group summary, .ss-header .ss-header-menu summary { color: var(--dark-ink); cursor: pointer; list-style: none; }
@@ -104,7 +112,7 @@ main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
 }
 .ss-header-cta:hover { background: var(--accent-hover); color: var(--on-accent) !important; text-decoration: none !important; }
 
-.ss-footer { background: var(--background); color: var(--dark-muted); margin-top: 64px; padding: 48px 0 32px; }
+.ss-footer { background: var(--stage); color: var(--dark-muted); margin-top: 64px; padding: 48px 0 32px; }
 .ss-footer h2, .ss-footer h3 { color: var(--dark-ink); font-size: 1.05rem; margin: 0 0 12px; }
 .ss-footer a { color: var(--dark-muted); text-decoration: none; }
 .ss-footer a:hover { color: var(--dark-ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -112,7 +120,7 @@ main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
 
 /* ---------- dark hero stage ---------- */
 
-.band-dark { background: var(--background); color: var(--dark-ink); }
+.band-dark { background: var(--stage); color: var(--dark-ink); }
 .band-dark h1, .band-dark h2, .band-dark h3 { color: #ffffff; }
 .band-dark p { color: var(--dark-ink); }
 .band-dark .muted { color: var(--dark-muted); }
@@ -274,7 +282,7 @@ th { font-family: var(--font-display); font-weight: 600; background: var(--surfa
 .ss-faq-item { border-bottom: 1px solid var(--line); }
 .ss-faq-item summary { font-family: var(--font-display); font-weight: 600; padding: 14px 0; }
 
-.ss-closing { background: var(--background); color: var(--dark-ink); }
+.ss-closing { background: var(--stage); color: var(--dark-ink); }
 .ss-closing h2 { color: #ffffff; }
 .ss-closing .ss-hint, .ss-closing p { color: var(--dark-ink); }
 
@@ -288,8 +296,12 @@ th { font-family: var(--font-display); font-weight: 600; background: var(--surfa
 .ss-plan-features li { padding: 6px 0 6px 26px; position: relative; }
 .ss-plan-features li::before { content: ""; position: absolute; left: 4px; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
 .ss-plan-rec { position: absolute; top: -13px; left: 20px; background: var(--accent); color: var(--on-accent); font-family: var(--font-display); font-weight: 600; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; }
-.ss-plan-periods label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 9px 16px; cursor: pointer; }
-.ss-plan-periods label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.ss-plan-periods label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 9px 16px; cursor: pointer; color: var(--ink, #101c2e); white-space: nowrap; }
+.ss-plan-periods label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--ink, #101c2e); }
+.ss-plan-features > li { display: block; }
+.ss-plan-features > li > span { display: block; }
+/* The Guides fold hides with the nav on narrow headers; the drawer menu carries its links. */
+@container ss-nav (width < 60rem) { .ss-header-row > .ss-header-group { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

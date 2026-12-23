@@ -2,6 +2,7 @@ import { HeroTool, Closing } from "@/components/Layout";
 import { Sections } from "./Sections";
 import RecorderTool from "./tools/RecorderTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent } from "@/lib/content";
 
@@ -9,7 +10,7 @@ export default function RecordVideoOnlinePage({ content }: { content: PageConten
   const t = uiStringsFor("en");
   return (
     <>
-      <SiteHeader active="/record-video-online/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool title={content.h1} intro={content.heroText}>
           <RecorderTool t={t} />
@@ -22,7 +23,7 @@ export default function RecordVideoOnlinePage({ content }: { content: PageConten
           action={<a className="ss-button ss-primary" href="#recorder">Record a new video</a>}
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import { Plans, PlanCard, Section, Closing, Faq } from "@/components/Layout";
 import { Sections, ContentSection } from "./Sections";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
 
 const planPrice: Record<string, { price: string; period?: string }> = {
@@ -26,7 +27,7 @@ function PlanCards({ items }: { items: NonNullable<PageSection["items"]> }) {
             period={price.period}
             featured={monthly}
             billing={yearly ? "year" : isPaid ? "month" : undefined}
-            features={[item.body]}
+            features={item.body.split(/(?<=[.!?])\s+/).filter(Boolean).map((s, j) => <span key={j}>{s}</span>)}
             action={
               isPaid ? (
                 <a
@@ -56,7 +57,7 @@ export default function PricingPage({ content }: { content: PageContent }) {
   const rest = content.sections.filter((s) => s.id !== "plans");
   return (
     <>
-      <SiteHeader active="/pricing/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <Section id="plans" title={content.h1} lead={content.heroText}>
           {plans ? <PlanCards items={plans.items ?? []} /> : null}
@@ -74,7 +75,7 @@ export default function PricingPage({ content }: { content: PageContent }) {
           action={<a className="ss-button ss-primary" href="/">Record a video now</a>}
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }
