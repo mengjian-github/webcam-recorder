@@ -21,11 +21,6 @@
 // observable.
 import { handleApi as handleApiRequest } from "./backend/api.mjs";
 
-// Every /api/ route is answered here: the export's stub returns 503
-// served_by_worker, so the worker is the only place the real API runs.
-const isApiPath = (pathname) =>
-  pathname === "/api" || pathname.startsWith("/api/");
-
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -94,7 +89,6 @@ function loadCspManifest(env, requestUrl) {
   }
   return cached;
 }
-
 
 // Request pathname -> manifest route key. Must stay behavior-identical to
 // routeKeyForDistPath in scripts/generate-csp-manifest.mjs.
@@ -216,19 +210,7 @@ export default {
     }
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    let assetResponse = await env.ASSETS.fetch(request);
-    // A static export has no server router: an unknown page path falls out of
-    // the asset layer as a bare 404. Serve the exported 404 page instead, so
-    // a mistyped URL returns real HTML (nav, text, a link home), not a blank
-    // error. Only page paths: anything that looks like an asset keeps its own
-    // 404 so a missing script stays diagnosable.
-    const pathname = new URL(request.url).pathname;
-    if (assetResponse.status === 404 && ["GET", "HEAD"].includes(request.method) && !pathname.startsWith("/__shipsite/") &&
-        !/\.[a-z0-9]{1,8}$/i.test(pathname.replace(/\/$/, ""))) {
-      const notFound = await env.ASSETS.fetch(new URL("/404.html", request.url));
-      if (notFound.status === 200) assetResponse = new Response(notFound.body, { status: 404, headers: notFound.headers });
-    }
-    const response = await retainedStyle(request, assetResponse, env, ctx);
+    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
@@ -246,7 +228,7 @@ export default {
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
-    headers.set("Permissions-Policy", "camera=(self), microphone=(self), geolocation=()");
+    headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
     if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {

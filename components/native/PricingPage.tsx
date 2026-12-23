@@ -27,7 +27,7 @@ function PlanCards({ items }: { items: NonNullable<PageSection["items"]> }) {
             period={price.period}
             featured={monthly}
             billing={yearly ? "year" : isPaid ? "month" : undefined}
-            features={item.body.split(/(?<=[.!?])\s+/).filter(Boolean).map((s, j) => <span key={j}>{s}</span>)}
+            features={[item.body]}
             action={
               isPaid ? (
                 <a
