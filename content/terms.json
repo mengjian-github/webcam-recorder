@@ -1,0 +1,60 @@
+{
+  "title": "Terms of Service – Webcam Recorder",
+  "description": "The terms for using Webcam Recorder: the free tools, the Pro subscription at $6 a month or $48 a year, acceptable use, and the limits of our responsibility.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover your use of Webcam Recorder and its Pro plan. By using the site you accept them. The plain-English summary: use the tools for lawful purposes, and the service is provided as it is.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Webcam Recorder records and tests your camera and microphone in your browser, and trims recordings or adds branded overlays on your device. Downloads are watermark-free and named for the video format your browser actually encodes. Availability depends on your browser supporting the needed capabilities; if it does not, the site says so plainly."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Record only people and material you have the right to record, and obey the laws that apply where you and your subjects are. Do not use the service to harass, to record people without consent where that is unlawful, or to break any other law."
+    },
+    {
+      "id": "pro-plan",
+      "title": "The Pro plan",
+      "body": "Pro is a subscription at $6 a month or $48 a year and covers 1000 exports per month for each Pro tool (trim and branded overlays). Normal downloads stay free. Subscriptions renew until cancelled; cancellation and refunds are described on the [refund and cancellation page](/refund/), and current plan details are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "ownership",
+      "title": "Your content",
+      "body": "Recordings you make are yours. Webcam Recorder claims no rights over them and never uploads them. You keep responsibility for what you record and how you use it."
+    },
+    {
+      "id": "liability",
+      "title": "Liability and changes",
+      "body": "The service is provided as is, without warranties. To the extent the law allows, Webcam Recorder is not liable for lost recordings, missed deadlines or other damages arising from use of the site. These terms may change; the version on this page is the one that applies. The [privacy policy](/privacy/) is part of these terms."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Pro plan lock me into anything?",
+      "answer": "No. Pro renews month to month or year to month and you can cancel at any time; the cancellation takes effect at the end of the period you have paid for. Details are on the refund and cancellation page."
+    },
+    {
+      "question": "Do downloads have a watermark?",
+      "answer": "No. Every download from the free tools and the Pro tools is watermark-free, and the file is named for the video format it really uses."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Terms of Service",
+            "item": "https://webcam-recorder.com/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}

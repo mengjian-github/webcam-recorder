@@ -1,0 +1,65 @@
+{
+  "title": "Privacy Policy – Webcam Recorder",
+  "description": "How Webcam Recorder handles your data: camera and microphone access stays local, recordings never leave your browser, and payments are handled by Stripe. Read the full policy.",
+  "h1": "Privacy Policy",
+  "heroText": "Webcam Recorder is built so your camera and microphone data never has to leave your device. This page explains what does and does not happen to your data when you record, test a device or pay for the Pro plan.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "camera-and-microphone",
+      "title": "Camera and microphone access",
+      "body": "When you start a recording, a [webcam test](/webcam-test/) or a [microphone test](/microphone-test/), the browser asks your permission through its standard getUserMedia prompt. The video and audio stream goes straight to the page in your browser: it is shown as a [mirror preview](/) and, when you record, encoded on your device. Nothing from your camera or microphone is uploaded, stored on a server, or included in analytics."
+    },
+    {
+      "id": "recordings",
+      "title": "Your recordings",
+      "body": "A recording is saved as a local download in the video format your browser encodes, named to match its actual encoding. It exists as a temporary file in your browser until you download it or discard it; we have no copy and cannot recover one. Trimming a recording or adding a branded overlay also happens entirely on your device."
+    },
+    {
+      "id": "device-selection",
+      "title": "Camera and microphone choices",
+      "body": "Device selection happens in your browser and stays there. Which camera and microphone you picked, and the resolutions they offer, are not sent anywhere."
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics and logs",
+      "body": "The site collects basic, anonymous usage statistics such as page views. These never include video, audio, image frames or anything identifying you. Server logs exist to keep the site running and are not used to build profiles."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "The Pro plan is billed through Stripe. Stripe processes your payment details under its own privacy policy; Webcam Recorder receives only what it needs to know you have paid, such as a subscription status. We do not store card numbers."
+    },
+    {
+      "id": "contact-and-deletion",
+      "title": "Questions and deletion requests",
+      "body": "If you have a privacy question or want data you sent us deleted, write through the form on the [contact page](/contact/) and say what the request concerns. The [cookie policy](/cookies/) explains the small number of cookies the site and its payment provider use."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do my recordings end up on your servers?",
+      "answer": "No. Recording, testing and trimming run in your browser. The video and audio are encoded on your device and handed to you as a local download, and no copy reaches us or any server."
+    },
+    {
+      "question": "Do I need an account to record?",
+      "answer": "No. Recording and the camera and microphone tests work anonymously with no sign-in. An account is only involved if you choose to buy the Pro plan."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Privacy Policy",
+            "item": "https://webcam-recorder.com/privacy/"
+          }
+        ]
+      }
+    ]
+  }
+}

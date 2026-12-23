@@ -1,0 +1,1895 @@
+{
+  "title": "Webcam Recorder",
+  "description": "Record video with your webcam in your browser: no sign-up, no watermark, nothing uploaded. Pick a device, record and download a playable file.",
+  "brandName": "Webcam Recorder",
+  "domain": "webcam-recorder.com",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Webcam Recorder – Record Video Online Free, No Sign-Up",
+    "description": "Record video with your webcam in your browser: free, no sign-up, no watermark, nothing uploaded. Pick your camera, count down, record, and download the file.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Recorder",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b0c290a8fc9de3c0a04e65020a6935977617eae1a61044628d31d2c77938acde",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:9a22abfc16bd31f55c400b5b1fbf54f1a5c7e5d5973d19db13c7e14d60bb4535",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/webcam-test/",
+    "contentKey": "webcam-test",
+    "title": "Webcam Test – Check Your Camera Online Free | Webcam Recorder",
+    "description": "Run a free webcam test in your browser. See a live preview at your camera's real resolution, check the mirror view, capture a test frame. Nothing is uploaded.",
+    "index": true,
+    "canonical": "/webcam-test/",
+    "navLabel": "Webcam Test",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/webcam-test/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "780bd57f63532e02bc612458914ffc1dc6bb76721e0f767c8b347b5d0b593b5e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:7d48d318ca1dece80b98ab285a34b3e606b9d565da4025c57d068efba6370fd8",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/microphone-test/",
+    "contentKey": "microphone-test",
+    "title": "Microphone Test – Check Your Mic Online Free",
+    "description": "Run a free microphone test in your browser. Speak, watch the live input meter, replay a sample and confirm your mic works before you record. No upload.",
+    "index": true,
+    "canonical": "/microphone-test/",
+    "navLabel": "Microphone Test",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/microphone-test/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "6880ca6012894f3845de9464083f9dad1fdd9f5cdc76427dc129cde952c1b943",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:6af13e7c526753931020bebad00da79d5e21dfdb2284b206bade23b82a73a87d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/record-video-online/",
+    "contentKey": "record-video-online",
+    "title": "Record Video Online with Webcam – Free, No Sign-Up (2026)",
+    "description": "Record video online with your webcam and mic in the browser. 3-second countdown, pause and replay, watermark-free local download. No sign-up.",
+    "index": true,
+    "canonical": "/record-video-online/",
+    "navLabel": "Record Online",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/record-video-online/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "51ecfdd9d327df44a28f91b6c46ad8343b6e3cf2f0feedf4a8ca2fbb62cb80a4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:163e89c5c462d4a375f4c2167f6398d4a853ffed72262bde6b0d6c7fb09fe694",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Webcam Recorder Pricing – Free and Pro Plans",
+    "description": "Webcam Recorder is free to record and download. Pro is $6 a month or $48 a year and adds trim, brand overlays and 1,000 exports a month.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "8228e6a38570248a01ed05856f0482dffb5698ffd9da0696bc90f13b103a2e5c",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:d2e388a80ce040c4ad25a88ed6cde801723417ee9464b56320511f1d6cc860bb",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Webcam Recorder – Support & Feedback",
+    "description": "Write to the Webcam Recorder team through the contact form. Report a wrong result, ask about the Pro plan or a refund, or send a privacy request. No sign-up needed.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "fce0b638c3dec6565f3383ad4462be7979c3b05a58d9711e6a55d10ba03ba419",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:eac3d02996db55245d84095595188c9e077ea84802b4ef096c688d0d4315ac7e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Webcam Recorder",
+    "description": "How Webcam Recorder handles your data: camera and microphone access stays local, recordings never leave your browser, and payments are handled by Stripe. Read the full policy.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:db34ea426f564bb383ae03c18f0dd2222eeed05c489a093565a7727a751dfca3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service – Webcam Recorder",
+    "description": "The terms for using Webcam Recorder: the free tools, the Pro subscription at $6 a month or $48 a year, acceptable use, and the limits of our responsibility.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:463d3bb003f8dd2986630ca72d3312bfd598f1fab58691ef6d18b39a5127c60b",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy – Webcam Recorder",
+    "description": "Webcam Recorder keeps cookies to a minimum: the site itself needs no tracking cookies, and cookies appear only around anonymous analytics and Stripe's payment pages.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy – Webcam Recorder",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:97164a8acd40b597818384e22395db4b602dd8d090bddd2f2a635abf848d86f3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund & Cancellation Policy – Webcam Recorder",
+    "description": "How to cancel the Webcam Recorder Pro plan and how refund requests are handled: cancel any time, the plan runs to the end of the paid period, and refunds are reviewed case by case.",
+    "index": true,
+    "canonical": "/refund/",
+    "navLabel": "Refund & Cancellation Policy – Webcam Recorder",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a0a088e2470d02af6e329397dde772ad3c6b9ea4b14957993ca1ce3014385902",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  }
+],
+  "nav": [
+  {
+    "label": "Recorder",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Webcam Test",
+        "href": "/webcam-test/"
+      },
+      {
+        "label": "Microphone Test",
+        "href": "/microphone-test/"
+      },
+      {
+        "label": "Record Online",
+        "href": "/record-video-online/"
+      }
+    ]
+  }
+],
+  "navMore": [],
+  "design": {
+  "background": "#101c2e",
+  "surface": "#ffffff",
+  "text": "#101c2e",
+  "accent": "#e23a2a",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool",
+    "steps",
+    "cards",
+    "table-media",
+    "cards",
+    "cards-pro",
+    "cards",
+    "faq",
+    "actions",
+    "footer"
+  ],
+  "density": "compact",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 88,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#101c2e",
+    "surface": "#ffffff",
+    "text": "#101c2e",
+    "accent": "#e23a2a",
+    "secondary": "#5b7488",
+    "gradient": {
+      "angle": 150,
+      "from": "#29202e",
+      "to": "#4f252d"
+    },
+    "font": "\"Archivo\", system-ui, -apple-system, sans-serif",
+    "headingFont": "\"Barlow Semi Condensed\", \"Archivo\", system-ui, sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "cards": "",
+    "faq": "",
+    "table": "",
+    "actions": "",
+    "primary": "",
+    "secondary": "",
+    "input": "",
+    "select": "",
+    "status": "",
+    "media": ""
+  },
+  "aestheticDirection": "viewfinder night desk",
+  "customDialect": {
+    "space": {
+      "related": 0.95,
+      "group": 1.05,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 1,
+      "ease": "cubic-bezier(0.2,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your camera stays here.",
+    "lede": "Record, replay and download a watermark-free video on this page, with no sign-up and nothing uploaded."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "variant": "首屏取景器色场：深藏青从页眉铺下包住题名与工作台",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "一行紧凑工具题名，贴内容左缘，无导语无徽章无图片",
+            "source": "how-it-works",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "有边界的白色工作台横贯内容宽：左取景器（画幅、镜像标注、分辨率角标、两侧片孔条与底部 Timecode 进度条），右控制",
+            "source": "how-it-works",
+            "capability": "webcam-recorder",
+            "motion": "录制中 Timecode 进度条按真实秒数推进；倒计时 3→2→1 逐字切换；prefers-reduced-motio"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "variant": "工具正下方的短答，一段，贴内容左缘",
+        "source": "how-it-works"
+      },
+      {
+        "type": "steps",
+        "variant": "四步：授权、选设备、录制、下载；普通数字与正文同字号",
+        "source": "how-it-works"
+      },
+      {
+        "type": "cards",
+        "variant": "无框定义行：标题在上一句在下，讲本地处理与不上传",
+        "source": "private-by-design"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "table",
+                "variant": "格式与扩展名对照表，表头下一条 2px 墨线，偶数行浅井底，手机重排为带标签行卡",
+                "source": "honest-formats"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "不加框、填满栏宽、14px 图注在下",
+                "source": "honest-formats"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "variant": "无框定义行：镜像标注与真实分辨率",
+        "source": "mirror-preview"
+      },
+      {
+        "type": "cards",
+        "variant": "无框定义行：免费与 Pro 各一句，Pro 只一行",
+        "source": "what-free-and-pro-cover"
+      },
+      {
+        "type": "cards",
+        "variant": "无框定义行：先测设备，链到 /webcam-test/ 与 /microphone-test/",
+        "source": "check-your-gear-first"
+      },
+      {
+        "type": "faq",
+        "variant": "单列问上答下折叠，无框无底色",
+        "source": "start-recording"
+      },
+      {
+        "type": "actions",
+        "variant": "唯一收尾动作：带下划线的工具动词 Record a video now，href=#tool，可点区 ≥44px",
+        "source": "start-recording"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/webcam-test/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行页题名 Webcam Test，贴内容左缘，无导语无徽章无图片",
+          "source": "section-1"
+        },
+        {
+          "type": "tool",
+          "variant": "白色工作台：左取景器（预览、真实分辨率角标、镜像标注、片孔条），右控制列（设备选择、Start camera 主按钮、C",
+          "source": "section-1",
+          "capability": "webcam-test"
+        },
+        {
+          "type": "prose",
+          "variant": "工具下短答",
+          "source": "section-1"
+        },
+        {
+          "type": "steps",
+          "variant": "五步：选摄像头、允许、读预览、截帧、关闭",
+          "source": "section-1"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行：权限被拒、设备占用、无摄像头、浏览器不支持、麦克风问题、画面问题各一条",
+          "source": "section-2"
+        },
+        {
+          "type": "actions",
+          "variant": "唯一收尾动作 Start camera now，href=#tool，可点区 ≥44px",
+          "source": "section-2"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/microphone-test/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行页题名 Microphone Test，贴内容左缘",
+          "source": "live-test"
+        },
+        {
+          "type": "tool",
+          "variant": "白色工作台：左电平表（实时条 + 峰值读数 + 片孔条），右控制列（麦克风选择、Start microphone tes",
+          "source": "live-test",
+          "capability": "microphone-test"
+        },
+        {
+          "type": "prose",
+          "variant": "工具下短答",
+          "source": "live-test"
+        },
+        {
+          "type": "steps",
+          "variant": "五步：允许、选麦克风、说话看表、回放、戴耳机",
+          "source": "live-test"
+        },
+        {
+          "type": "table",
+          "variant": "症状/原因/修复三列表，表头下 2px 墨线，手机重排为带标签行卡",
+          "source": "troubleshooting"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行：应用内浏览器、回放杂音等补充",
+          "source": "troubleshooting"
+        },
+        {
+          "type": "faq",
+          "variant": "单列问上答下折叠，无框无底色",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "唯一收尾动作 Test my microphone now，href=#tool，可点区 ≥44px",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/record-video-online/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行页题名 Record Video Online，贴内容左缘",
+          "source": "how-it-works"
+        },
+        {
+          "type": "tool",
+          "variant": "与主页同族的白色工作台：取景器 + 控制列 + More options，倒计时与录制键在第一屏",
+          "source": "how-it-works",
+          "capability": "webcam-recorder"
+        },
+        {
+          "type": "prose",
+          "variant": "工具下短答",
+          "source": "how-it-works"
+        },
+        {
+          "type": "steps",
+          "variant": "录制四步",
+          "source": "how-it-works"
+        },
+        {
+          "type": "table",
+          "variant": "格式与扩展名对照表，手机重排为带标签行卡",
+          "source": "formats"
+        },
+        {
+          "type": "actions",
+          "variant": "唯一收尾动作 Record a video now，href=#tool",
+          "source": "formats"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行页题名 Webcam Recorder pricing + 一句导语 + 月/年计费切换",
+          "source": "plans"
+        },
+        {
+          "type": "row",
+          "variant": "三张方案卡并排，手机按 Free → Pro monthly → Pro yearly 纵向堆叠",
+          "source": "plans",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "Free 卡：$0、要点、描边按钮 Start recording free",
+              "span": 4
+            },
+            {
+              "type": "cards",
+              "variant": "Pro (monthly) 卡：$6/mo、要点、实心按钮 Start Pro monthly",
+              "span": 4
+            },
+            {
+              "type": "cards",
+              "variant": "Pro (yearly) 卡（推荐：强调色顶带 + 唯一实心按钮）：$4/mo、billed $48 yearly、sa",
+              "span": 4
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "Free / Pro (monthly) / Pro (yearly) 对比表，表头下 2px 墨线，手机重排为带标签行",
+          "source": "comparison"
+        },
+        {
+          "type": "faq",
+          "variant": "单列问上答下折叠",
+          "source": "faq"
+        },
+        {
+          "type": "cards",
+          "variant": "信任一行：Stripe 处理付款、可随时取消",
+          "source": "comparison"
+        },
+        {
+          "type": "actions",
+          "variant": "唯一收尾动作 Start recording free，href=/",
+          "source": "plans"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行页题名 Contact Webcam Recorder + 一句导语",
+          "source": "what-to-write-about"
+        },
+        {
+          "type": "cards",
+          "variant": "四类来信的无框定义行，各带要写清的细节",
+          "source": "what-to-write-about"
+        },
+        {
+          "type": "prose",
+          "variant": "回复时限一段",
+          "source": "reply-times"
+        },
+        {
+          "type": "prose",
+          "variant": "不覆盖的事项一段",
+          "source": "not-covered"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "首屏取景器色场：深藏青从页眉铺下包住题名与工作台",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑工具题名，贴内容左缘，无导语无徽章无图片",
+              "source": "how-it-works",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "有边界的白色工作台横贯内容宽：左取景器（画幅、镜像标注、分辨率角标、两侧片孔条与底部 Timecode 进度条），右控制",
+              "source": "how-it-works",
+              "capability": "webcam-recorder",
+              "motion": "录制中 Timecode 进度条按真实秒数推进；倒计时 3→2→1 逐字切换；prefers-reduced-motio"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "工具正下方的短答，一段，贴内容左缘",
+          "source": "how-it-works"
+        },
+        {
+          "type": "steps",
+          "variant": "四步：授权、选设备、录制、下载；普通数字与正文同字号",
+          "source": "how-it-works"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行：标题在上一句在下，讲本地处理与不上传",
+          "source": "private-by-design"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "格式与扩展名对照表，表头下一条 2px 墨线，偶数行浅井底，手机重排为带标签行卡",
+                  "source": "honest-formats"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "不加框、填满栏宽、14px 图注在下",
+                  "source": "honest-formats"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行：镜像标注与真实分辨率",
+          "source": "mirror-preview"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行：免费与 Pro 各一句，Pro 只一行",
+          "source": "what-free-and-pro-cover"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行：先测设备，链到 /webcam-test/ 与 /microphone-test/",
+          "source": "check-your-gear-first"
+        },
+        {
+          "type": "faq",
+          "variant": "单列问上答下折叠，无框无底色",
+          "source": "start-recording"
+        },
+        {
+          "type": "actions",
+          "variant": "唯一收尾动作：带下划线的工具动词 Record a video now，href=#tool，可点区 ≥44px",
+          "source": "start-recording"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "webcam-recorder",
+    "title": "Webcam Recorder",
+    "jtbd": "Records camera and microphone in the browser: pick a device, watch the mirrored preview, count down 3 seconds with cancel, record with pause and resume, replay, then download a watermark-free local file named for its real encoding.",
+    "inputs": [
+      {
+        "id": "camera",
+        "kind": "select",
+        "label": "Camera",
+        "options": [
+          {
+            "value": "default",
+            "label": "Default camera"
+          },
+          {
+            "value": "first",
+            "label": "First available camera"
+          }
+        ]
+      },
+      {
+        "id": "microphone",
+        "kind": "select",
+        "label": "Microphone",
+        "options": [
+          {
+            "value": "default",
+            "label": "Default microphone"
+          },
+          {
+            "value": "none",
+            "label": "No microphone"
+          }
+        ]
+      },
+      {
+        "id": "resolution",
+        "kind": "select",
+        "label": "Resolution",
+        "options": [
+          {
+            "value": "1280x720",
+            "label": "1280 x 720"
+          },
+          {
+            "value": "1920x1080",
+            "label": "1920 x 1080"
+          }
+        ]
+      },
+      {
+        "id": "mirror",
+        "kind": "select",
+        "label": "Preview mirror",
+        "options": [
+          {
+            "value": "mirrored",
+            "label": "Mirrored"
+          },
+          {
+            "value": "straight",
+            "label": "Straight"
+          }
+        ]
+      },
+      {
+        "id": "mic-on",
+        "kind": "select",
+        "label": "Microphone on or off",
+        "options": [
+          {
+            "value": "on",
+            "label": "On"
+          },
+          {
+            "value": "off",
+            "label": "Off"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "A downloadable local video file",
+      "description": "A playable recording blob with an extension matching the codec MediaRecorder actually used, offered with a Download button; replay and retake controls sit beside it."
+    },
+    "acceptance": [
+      {
+        "id": "preview-and-record",
+        "given": {
+          "resolution": "1280x720",
+          "mirror": "mirrored",
+          "mic-on": "on"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Live preview"
+          },
+          {
+            "kind": "contains",
+            "value": "Mirrored"
+          },
+          {
+            "kind": "contains",
+            "value": "1280 x 720"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=record]"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=pause]"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=resume]"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=stop]"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=download]"
+          },
+          {
+            "do": "download",
+            "target": "[data-action=download]",
+            "type": "video",
+            "minSeconds": 1
+          }
+        ]
+      },
+      {
+        "id": "cancel-countdown",
+        "given": {
+          "resolution": "1280x720"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Recording"
+          },
+          {
+            "kind": "not-contains",
+            "value": "Paused"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=record]"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=cancel-countdown]"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=record]"
+          }
+        ]
+      },
+      {
+        "id": "camera-only-mic-unavailable",
+        "given": {
+          "resolution": "1920x1080",
+          "mic-on": "off"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Microphone off"
+          },
+          {
+            "kind": "contains",
+            "value": "1920 x 1080"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=record]"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=stop]"
+          },
+          {
+            "do": "download",
+            "target": "[data-action=download]",
+            "type": "video",
+            "minSeconds": 1
+          }
+        ]
+      },
+      {
+        "id": "recover-denied-permission",
+        "given": {
+          "resolution": "1280x720"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Camera access was denied"
+          },
+          {
+            "kind": "contains",
+            "value": "Try again"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=record]"
+          }
+        ],
+        "expectedState": "error"
+      },
+      {
+        "id": "recover-missing-camera",
+        "given": {
+          "resolution": "1280x720",
+          "camera": "first",
+          "microphone": "none"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "No camera found"
+          },
+          {
+            "kind": "contains",
+            "value": "Webcam Test"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "getUserMedia and MediaRecorder run entirely in the browser; no video or audio is uploaded and tracks are released on stop, switch or leave."
+  },
+  {
+    "id": "webcam-test",
+    "title": "Webcam Test",
+    "jtbd": "Tests your webcam in the browser: shows a live preview of the selected camera at its actual resolution, labels the mirror state, and captures a sample frame you can check, releasing the camera when you leave.",
+    "inputs": [
+      {
+        "id": "camera",
+        "kind": "select",
+        "label": "Camera",
+        "options": [
+          {
+            "value": "default",
+            "label": "Default camera"
+          },
+          {
+            "value": "first",
+            "label": "First available camera"
+          }
+        ]
+      },
+      {
+        "id": "mirror",
+        "kind": "select",
+        "label": "Preview mirror",
+        "options": [
+          {
+            "value": "mirrored",
+            "label": "Mirrored"
+          },
+          {
+            "value": "straight",
+            "label": "Straight"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "A live preview with a captured still frame",
+      "description": "The preview shows the camera's real resolution as width x height with a mirror label; Capture a frame produces a still image shown in the page for checking focus, framing and lighting."
+    },
+    "acceptance": [
+      {
+        "id": "capture-frame",
+        "given": {
+          "mirror": "mirrored"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Mirrored"
+          },
+          {
+            "kind": "contains",
+            "value": "Live preview"
+          },
+          {
+            "kind": "contains",
+            "value": "Capture a frame"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=capture-frame]"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-state=frame-captured]",
+            "attr": "data-state",
+            "value": "frame-captured",
+            "timeoutMs": 8000
+          }
+        ]
+      },
+      {
+        "id": "release-on-leave",
+        "given": {
+          "mirror": "straight"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Camera released"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          }
+        ]
+      },
+      {
+        "id": "recover-busy-camera",
+        "given": {
+          "mirror": "mirrored",
+          "camera": "first"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Camera is in use"
+          },
+          {
+            "kind": "contains",
+            "value": "Try again"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          }
+        ],
+        "expectedState": "error"
+      },
+      {
+        "id": "recover-unsupported-browser",
+        "given": {
+          "mirror": "mirrored",
+          "camera": "default"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "This browser cannot open a camera"
+          },
+          {
+            "kind": "contains",
+            "value": "Chrome"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The preview and frame capture run in the browser; nothing is uploaded and every track is released when the visitor leaves."
+  },
+  {
+    "id": "microphone-test",
+    "title": "Microphone Test",
+    "jtbd": "Tests your microphone in the browser: shows a live input level meter while you speak and plays back a short recorded sample so you can confirm the mic works before you record.",
+    "inputs": [],
+    "output": {
+      "label": "A live level meter and a playable 3-second sample",
+      "description": "The meter reacts in real time with a peak readout; Record 3-second sample stores a short recording locally and a Play control plays it back through headphones or speakers."
+    },
+    "acceptance": [
+      {
+        "id": "live-meter",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Input level"
+          },
+          {
+            "kind": "contains",
+            "value": "Microphone test running"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=stop-mic]"
+          }
+        ]
+      },
+      {
+        "id": "record-and-replay-sample",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Sample recorded"
+          },
+          {
+            "kind": "contains",
+            "value": "Play"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "[data-action=record-sample]"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=play-sample]"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=pause-sample]"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-state=paused]",
+            "attr": "data-state",
+            "value": "paused",
+            "timeoutMs": 8000
+          }
+        ]
+      },
+      {
+        "id": "recover-denied-microphone",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Microphone access was denied"
+          },
+          {
+            "kind": "contains",
+            "value": "Try again"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          }
+        ],
+        "expectedState": "error"
+      },
+      {
+        "id": "recover-no-microphone",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "No microphone found"
+          },
+          {
+            "kind": "contains",
+            "value": "Microphone Test"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Level metering and the sample recording stay in browser memory on the visitor's device; nothing is uploaded and nothing survives closing the page."
+  },
+  {
+    "id": "trim-overlay-export",
+    "title": "Trim and Brand Overlay",
+    "jtbd": "Trims a recording you made here or adds a text or image brand overlay in the browser, then exports a new playable local file - all on your device, with the normal download still free.",
+    "inputs": [
+      {
+        "id": "video",
+        "kind": "file",
+        "label": "Recording to finish",
+        "required": true,
+        "typical": {
+          "kind": "video",
+          "profile": "A 10-60 second webcam clip recorded in this browser, 2-10 MB WebM or MP4"
+        }
+      },
+      {
+        "id": "start",
+        "kind": "number",
+        "label": "Start (seconds)"
+      },
+      {
+        "id": "end",
+        "kind": "number",
+        "label": "End (seconds)"
+      },
+      {
+        "id": "brand-text",
+        "kind": "text",
+        "label": "Optional brand text"
+      },
+      {
+        "id": "brand-image",
+        "kind": "file",
+        "label": "Optional brand image",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "An exported playable file",
+      "description": "A new local video file encoded from the chosen section of the recording, with the optional text or image overlay composited in, offered with a Download button."
+    },
+    "acceptance": [
+      {
+        "id": "trim-export",
+        "given": {
+          "start": "0",
+          "end": "4"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Exported"
+          },
+          {
+            "kind": "not-contains",
+            "value": "Sign in"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-state=exported]",
+            "attr": "data-state",
+            "value": "exported",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "download",
+            "target": "[data-action=download-export]",
+            "type": "video",
+            "minSeconds": 1
+          }
+        ],
+        "files": {
+          "video": {
+            "name": "shipsite-test-video.mp4",
+            "mimeType": "video/mp4",
+            "base64": "AAAAGGZ0eXBpc29t"
+          }
+        }
+      },
+      {
+        "id": "overlay-export",
+        "given": {
+          "brand-text": "ACME",
+          "start": "0",
+          "end": "4"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "ACME"
+          },
+          {
+            "kind": "contains",
+            "value": "Exported"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-state=exported]",
+            "attr": "data-state",
+            "value": "exported",
+            "timeoutMs": 8000
+          }
+        ],
+        "files": {
+          "video": {
+            "name": "shipsite-test-video.mp4",
+            "mimeType": "video/mp4",
+            "base64": "AAAAGGZ0eXBpc29t"
+          }
+        }
+      },
+      {
+        "id": "download-free",
+        "given": {
+          "start": "0",
+          "end": "2"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Download"
+          },
+          {
+            "kind": "not-contains",
+            "value": "Upgrade"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=download-export]"
+          }
+        ],
+        "files": {
+          "video": {
+            "name": "shipsite-test-video.mp4",
+            "mimeType": "video/mp4",
+            "base64": "AAAAGGZ0eXBpc29t"
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Trim and overlay run on the visitor's device; the source file never leaves the browser and the export is a local blob."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Records camera and microphone in the browser: pick a device, watch the mirrored preview, count down 3 seconds with cancel, record with pause and resume, replay, then download a watermark-free local file named for its real encoding.","Tests your webcam in the browser: shows a live preview of the selected camera at its actual resolution, labels the mirror state, and captures a sample frame you can check, releasing the camera when you leave.","Tests your microphone in the browser: shows a live input level meter while you speak and plays back a short recorded sample so you can confirm the mic works before you record.","Trims a recording you made here or adds a text or image brand overlay in the browser, then exports a new playable local file - all on your device, with the normal download still free."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "97a41ffac50dca2f63401e422ff89006c5e2ca9b31812c2638f366b3691cd8c1",
+  "assetPlan": [
+  {
+    "path": "/images/entities/mic-symptom-flat.svg",
+    "subject": "Meter stays flat",
+    "purpose": "",
+    "alt": "Meter stays flat",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "mic-symptom-flat",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/mic-symptom-low.svg",
+    "subject": "Very low level",
+    "purpose": "",
+    "alt": "Very low level",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "mic-symptom-low",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/mic-symptom-echo.svg",
+    "subject": "Echo in playback",
+    "purpose": "",
+    "alt": "Echo in playback",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "mic-symptom-echo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/mic-symptom-robotic.svg",
+    "subject": "Robotic, patchy audio",
+    "purpose": "",
+    "alt": "Robotic, patchy audio",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "mic-symptom-robotic",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/mic-symptom-nodevice.svg",
+    "subject": "No device listed",
+    "purpose": "",
+    "alt": "No device listed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "mic-symptom-nodevice",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/camera-permission-denied.svg",
+    "subject": "Camera permission denied",
+    "purpose": "",
+    "alt": "Camera permission denied",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Camera permission denied",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/camera-busy-in-another-app.svg",
+    "subject": "Camera busy in another app",
+    "purpose": "",
+    "alt": "Camera busy in another app",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Camera busy in another app",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/no-camera-detected.svg",
+    "subject": "No camera detected",
+    "purpose": "",
+    "alt": "No camera detected",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "No camera detected",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/microphone-unavailable.svg",
+    "subject": "Microphone unavailable",
+    "purpose": "",
+    "alt": "Microphone unavailable",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Microphone unavailable",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/browser-cannot-encode.svg",
+    "subject": "Browser cannot encode",
+    "purpose": "",
+    "alt": "Browser cannot encode",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Browser cannot encode",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/trim-exports-per-month.svg",
+    "subject": "Trim exports per month",
+    "purpose": "",
+    "alt": "Trim exports per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Trim exports per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/brand-overlay-exports-per-month.svg",
+    "subject": "Brand overlay exports per month",
+    "purpose": "",
+    "alt": "Brand overlay exports per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Brand overlay exports per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pro-tool-exports-per-month.svg",
+    "subject": "Pro tool exports per month",
+    "purpose": "",
+    "alt": "Pro tool exports per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Pro tool exports per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sign-in-for-production-exports.svg",
+    "subject": "Sign-in for production exports",
+    "purpose": "",
+    "alt": "Sign-in for production exports",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Sign-in for production exports",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#101C2E;--surface:#FFFFFF;--text:#101C2E;--accent:#E23A2A;--secondary:#5B7488;--surface-alt:#EEF3F7;--line:#D6DEE6;--on-accent:#FFFFFF;--radius-panel:14px;--radius-control:9px;--font-display:\"Barlow Semi Condensed\",\"Archivo\",system-ui,sans-serif;--font-body:\"Archivo\",system-ui,-apple-system,sans-serif}\nhtml{background:var(--background)}\nbody{margin:0;background:var(--background);color:var(--text);font-family:var(--font-body);font-size:19px;line-height:1.5;-webkit-font-smoothing:antialiased}\nh1,h2,h3,.ss-button,.brand{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em}\n*:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "webcam-recorder",
+    "webcam-test",
+    "microphone-test",
+    "trim-overlay-export"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tools",
+    "links": [
+      {
+        "label": "Recorder",
+        "href": "/"
+      },
+      {
+        "label": "Webcam Test",
+        "href": "/webcam-test/"
+      },
+      {
+        "label": "Microphone Test",
+        "href": "/microphone-test/"
+      },
+      {
+        "label": "Record Online",
+        "href": "/record-video-online/"
+      }
+    ]
+  },
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund & Cancellation",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Recordings are processed on your own device; nothing is uploaded. Webcam Recorder is an independent site and is not affiliated with any camera, browser or video platform it names. Prices are in USD and exclude tax where applicable."
+}

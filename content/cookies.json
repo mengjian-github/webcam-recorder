@@ -1,0 +1,35 @@
+{
+  "title": "Cookie Policy – Webcam Recorder",
+  "description": "Webcam Recorder keeps cookies to a minimum: the site itself needs no tracking cookies, and cookies appear only around anonymous analytics and Stripe's payment pages.",
+  "h1": "Cookie Policy",
+  "heroText": "Webcam Recorder runs its tools entirely in your browser, so the site itself places no tracking cookies and needs none to record. The few cookies that can appear are listed below.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "which-cookies",
+      "title": "Which cookies appear",
+      "body": "Anonymous analytics may set a small cookie to count visits without identifying anyone. When you go to checkout for the Pro plan, Stripe sets cookies on its own pages to process the payment securely; those are governed by Stripe's policies, not ours. Recording, the webcam test and the microphone test set nothing."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Your browser's settings let you block or delete cookies at any time. Blocking them does not affect recording: the tools work without any cookie at all. Questions go through the [contact form](/contact/), and the full data picture is in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Cookie Policy",
+            "item": "https://webcam-recorder.com/cookies/"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "title": "Webcam Recorder Pricing – Free and Pro Plans",
+  "description": "Webcam Recorder is free to record and download. Pro is $6 a month or $48 a year and adds trim, brand overlays and 1,000 exports a month.",
+  "h1": "Webcam Recorder pricing",
+  "heroText": "Recording, replaying and saving a watermark-free video are free for everyone, with no sign-up. Pro is for people who regularly cut a recording down or add a text or image brand overlay and want room to export them often. Cancel a paid plan whenever you no longer need those tools.",
+  "ctas": [
+    {
+      "label": "Start recording free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Try the online recorder",
+      "href": "/record-video-online/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick the tier that matches how much finishing work you do after a take. Payments are processed securely by Stripe.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Full webcam and microphone recording, pause and resume, replay, and a watermark-free local download with no sign-up. Built for anyone who wants a clean recording without finishing extras."
+        },
+        {
+          "title": "Pro (monthly)",
+          "body": "$6/mo, billed monthly. Unlocks trim and brand overlays in your browser with 1,000 trim exports, 1,000 brand overlay exports and 1,000 pro tool exports each month, billed month to month."
+        },
+        {
+          "title": "Pro (yearly)",
+          "body": "$4/mo, billed $48 yearly — save 33% against the $6/mo monthly rate. Recommended for regular producers: the same 1,000 monthly trim, 1,000 brand overlay and 1,000 pro tool exports at a lower monthly cost."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Plan comparison",
+      "body": "Both paid tiers unlock the same local production tools and monthly allowances. What changes is how often you pay and which export counts apply on the free tier.",
+      "items": [
+        {
+          "title": "Keep checking your setup",
+          "body": "Before any take, you can run a free [webcam test](/webcam-test/) or check sound levels without touching a paid feature."
+        }
+      ],
+      "table": {
+        "caption": "What changes between Free and Pro",
+        "columns": [
+          "Feature or limit",
+          "Free",
+          "Pro (monthly)",
+          "Pro (yearly)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Trim exports per month",
+              "—",
+              "1,000",
+              "1,000"
+            ]
+          },
+          {
+            "cells": [
+              "Brand overlay exports per month",
+              "—",
+              "1,000",
+              "1,000"
+            ]
+          },
+          {
+            "cells": [
+              "Pro tool exports per month",
+              "—",
+              "1,000",
+              "1,000"
+            ]
+          },
+          {
+            "cells": [
+              "Sign-in for production exports",
+              "Not needed",
+              "Required",
+              "Required"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers on charges, cancellation and what happens when you stop paying."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What will I be charged, and how often?",
+      "answer": "You are charged only if you choose a paid Pro plan and complete checkout through Stripe. The monthly plan renews each month, and the yearly plan renews once a year at the yearly rate shown on its card. Recording and normal downloads never trigger a charge, and there are no per-minute fees for the recorder."
+    },
+    {
+      "question": "How do I cancel a Pro subscription?",
+      "answer": "Cancel from your billing management page before the next renewal date. Once cancelled, Pro access continues until the end of the paid period you already paid for, and your account does not renew after that. Your locally saved video files are unaffected because they are already on your device."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds are handled under the terms published for this site. Before requesting one, check the [terms of service](/terms/) for eligibility and timing, then send your purchase details through the contact page so the charge can be located in Stripe without delay."
+    },
+    {
+      "question": "What happens to my exports if I hit the monthly limit?",
+      "answer": "The monthly export counts apply to finishing tools such as trimming and brand overlays. When a count runs out for the current cycle, you can still record and download a normal watermark-free video on the free tier. Export capacity resets with the next monthly cycle rather than rolling unused exports over."
+    },
+    {
+      "question": "Do I need a subscription just to download a recording?",
+      "answer": "No. Recording, replay and the standard download of a clean, watermark-free file are free and never ask for a card. Paying only adds the local finishing tools for visitors who trim clips or place brand overlays on them, so casual recording never turns into a paid checkout."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://webcam-recorder.com/#software",
+        "name": "Webcam Recorder",
+        "url": "https://webcam-recorder.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Free webcam recorder with optional Pro local trim and brand overlay tools.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro monthly",
+            "price": "6",
+            "priceCurrency": "USD",
+            "billingIncrement": "P1M"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "48",
+            "priceCurrency": "USD",
+            "billingIncrement": "P1Y"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Webcam Recorder",
+            "item": "https://webcam-recorder.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://webcam-recorder.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What will I be charged, and how often?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You are charged only if you choose a paid Pro plan and complete checkout through Stripe. The monthly plan renews each month, and the yearly plan renews once a year at the yearly rate shown on its card. Recording and normal downloads never trigger a charge, and there are no per-minute fees for the recorder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel a Pro subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your billing management page before the next renewal date. Once cancelled, Pro access continues until the end of the paid period you already paid for, and your account does not renew after that. Your locally saved video files are unaffected because they are already on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds are handled under the terms published for this site. Before requesting one, check the terms of service for eligibility and timing, then send your purchase details through the contact page so the charge can be located in Stripe without delay."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my exports if I hit the monthly limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The monthly export counts apply to finishing tools such as trimming and brand overlays. When a count runs out for the current cycle, you can still record and download a normal watermark-free video on the free tier. Export capacity resets with the next monthly cycle rather than rolling unused exports over."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a subscription just to download a recording?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Recording, replay and the standard download of a clean, watermark-free file are free and never ask for a card. Paying only adds the local finishing tools for visitors who trim clips or place brand overlays on them, so casual recording never turns into a paid checkout."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

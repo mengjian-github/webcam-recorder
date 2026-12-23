@@ -1,0 +1,19 @@
+{
+  "available": [
+    "/images/entities/mic-symptom-flat.svg",
+    "/images/entities/mic-symptom-low.svg",
+    "/images/entities/mic-symptom-echo.svg",
+    "/images/entities/mic-symptom-robotic.svg",
+    "/images/entities/mic-symptom-nodevice.svg",
+    "/images/entities/camera-permission-denied.svg",
+    "/images/entities/camera-busy-in-another-app.svg",
+    "/images/entities/no-camera-detected.svg",
+    "/images/entities/microphone-unavailable.svg",
+    "/images/entities/browser-cannot-encode.svg",
+    "/images/entities/trim-exports-per-month.svg",
+    "/images/entities/brand-overlay-exports-per-month.svg",
+    "/images/entities/pro-tool-exports-per-month.svg",
+    "/images/entities/sign-in-for-production-exports.svg"
+  ],
+  "missing": []
+}

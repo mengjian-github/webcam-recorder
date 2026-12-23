@@ -1,0 +1,249 @@
+{
+  "title": "Record Video Online with Webcam – Free, No Sign-Up (2026)",
+  "description": "Record video online with your webcam and mic in the browser. 3-second countdown, pause and replay, watermark-free local download. No sign-up.",
+  "h1": "Record Video Online with Webcam",
+  "heroText": "You can record video online right here with your webcam and microphone and walk away with a playable file on your own device. The camera preview only starts after you ask for it, and recording, replay and saving cost nothing.",
+  "ctas": [
+    {
+      "label": "Record a video now",
+      "href": "/record-video-online/",
+      "primary": true
+    },
+    {
+      "label": "Compare free and Pro",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "From the first click to a saved file, each step happens in this browser tab. You stay in charge of the camera, the microphone and every take you keep.",
+      "items": [
+        {
+          "title": "1. Allow and pick your gear",
+          "body": "Allow camera and microphone access, then choose which camera to use if more than one is connected. Check the actual resolution on the preview and decide whether the mirrored view suits your shot."
+        },
+        {
+          "title": "2. Use the three-second countdown",
+          "body": "Start the countdown to give yourself three seconds to sit still and look at the lens. Cancel it before time runs out if someone walks into the frame or your notes are not in reach."
+        },
+        {
+          "title": "3. Record, pause and resume",
+          "body": "Press the red record control when you are ready. Pause during a pause in your script and resume in the same take, so you do not stitch together separate clips later."
+        },
+        {
+          "title": "4. Stop, replay or retake",
+          "body": "Stop the take and watch it back with sound. If the delivery went wrong, discard it with a clear warning and start a fresh take without the rejected clip cluttering your downloads."
+        },
+        {
+          "title": "5. Save your local download",
+          "body": "Keep the take as a watermark-free file saved straight to your device. Because the work stays local, there is no upload progress bar and no waiting for a cloud server to hand your video back."
+        },
+        {
+          "title": "6. Release the camera cleanly",
+          "body": "Stopping a session, switching cameras or leaving this page turns off every camera and microphone track. Temporary browser storage for an unsaved take is cleared when you discard it or close the tab."
+        }
+      ],
+      "table": {
+        "caption": "Common browser roadblocks and how to clear them",
+        "columns": [
+          "Situation",
+          "What you see",
+          "How to recover"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Camera permission denied",
+              "A browser permission notice and no live picture",
+              "Click the camera icon in the address bar, allow access, then reload the preview"
+            ]
+          },
+          {
+            "cells": [
+              "Camera busy in another app",
+              "A device-in-use error instead of the viewfinder",
+              "Close the video call or other app using the camera, then try again here"
+            ]
+          },
+          {
+            "cells": [
+              "No camera detected",
+              "A missing-device message",
+              "Connect or reseat the webcam, pick it from the device list, and retry"
+            ]
+          },
+          {
+            "cells": [
+              "Microphone unavailable",
+              "A notice that sound cannot be captured",
+              "Continue with camera-only recording, or connect a mic and allow microphone permission"
+            ]
+          },
+          {
+            "cells": [
+              "Browser cannot encode",
+              "An unsupported-browser message before recording",
+              "Open this page in an up-to-date Chrome, Edge, Firefox or Safari release"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "formats",
+      "title": "Formats that match the recording",
+      "body": "A video file only plays reliably when its name tells the truth about what is inside. This page labels and saves each take using the encoding your own browser produced, never a label chosen to look familiar.",
+      "items": [
+        {
+          "title": "WebM is common",
+          "body": "Many browsers write WebM by default when recording in a web page, as the [MDN MediaRecorder reference](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder) explains. Your download keeps the matching .webm extension."
+        },
+        {
+          "title": "No fake MP4 rename",
+          "body": "Changing .webm to .mp4 does not turn the file into MP4 and often breaks playback. If your browser supports MP4 recording natively, you get .mp4; otherwise you get the real format it wrote."
+        },
+        {
+          "title": "Audio stays aligned",
+          "body": "Picture and sound are captured into the same timeline so voices match lip movement on replay. Before a long take, a quick [microphone test](/microphone-test/) confirms your voice is coming through clearly."
+        },
+        {
+          "title": "Picture-only fallback",
+          "body": "When microphone permission is declined or no mic is plugged in, recording continues with video alone instead of failing outright. You can share camera access again later from the browser's address-bar controls."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account, and is anything uploaded?",
+      "answer": "No account or email address is required to record or save a take. Your video and audio are processed in this browser tab and are never uploaded to our servers or included in analytics. Only you can open the finished file from wherever you choose to save it on your device."
+    },
+    {
+      "question": "Can I try a recording if my camera is not handy?",
+      "answer": "Yes. Use the clearly labeled local canvas sample recording to test the record, pause, stop, replay and download flow without connecting a camera. It generates a synthetic test pattern on your device, so you can verify that a playable file downloads and opens before you rely on a live webcam session."
+    },
+    {
+      "question": "Why is my browser blocking the camera?",
+      "answer": "Browsers require a secure connection and an explicit permission click before a page may open a camera, a rule documented in the [MDN getUserMedia guide](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia). Check that site settings allow camera access, confirm no other application has exclusive control of the webcam, and refresh the page after changing those settings."
+    },
+    {
+      "question": "Where does the saved file go, and how do I share it?",
+      "answer": "Your browser saves the file to its usual download folder, or asks where to put it if that preference is enabled. From there you can attach it to an email, drop it into a cloud drive you already use, or import it into your preferred editing app like any other video."
+    },
+    {
+      "question": "Can I trim a take or add my logo here?",
+      "answer": "Yes. Trimming unwanted seconds at the start or end and adding a text or image brand overlay run locally on your device as part of the Pro tools, while the normal download of an untrimmed take stays free. Current Pro allowances and billing periods are listed on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "What should I check before an important recording?",
+      "answer": "Run a two-minute rehearsal: open the [webcam test](/webcam-test/) to confirm framing and resolution, speak a few sentences to verify input levels, then make a short test take and play it back with headphones. Testing first catches muted microphones, busy devices and low storage before the real take depends on them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://webcam-recorder.com/#software",
+        "name": "Webcam Recorder",
+        "url": "https://webcam-recorder.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Browser-based webcam recorder that saves a local video file without a watermark or upload.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://webcam-recorder.com/record-video-online/#article",
+        "headline": "Record Video Online with Webcam",
+        "description": "How to record, review and save a webcam video locally in your browser.",
+        "author": {
+          "@type": "Organization",
+          "name": "Webcam Recorder"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webcam Recorder"
+        },
+        "mainEntityOfPage": "https://webcam-recorder.com/record-video-online/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Webcam Recorder",
+            "item": "https://webcam-recorder.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Record Video Online",
+            "item": "https://webcam-recorder.com/record-video-online/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an account, and is anything uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No account or email address is required to record or save a take. Your video and audio are processed in this browser tab and are never uploaded to our servers or included in analytics. Only you can open the finished file from wherever you choose to save it on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I try a recording if my camera is not handy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the clearly labeled local canvas sample recording to test the record, pause, stop, replay and download flow without connecting a camera. It generates a synthetic test pattern on your device, so you can verify that a playable file downloads and opens before you rely on a live webcam session."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is my browser blocking the camera?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Browsers require a secure connection and an explicit permission click before a page may open a camera. Check that site settings allow camera access, confirm no other application has exclusive control of the webcam, and refresh the page after changing those settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does the saved file go, and how do I share it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your browser saves the file to its usual download folder, or asks where to put it if that preference is enabled. From there you can attach it to an email, drop it into a cloud drive you already use, or import it into your preferred editing app like any other video."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I trim a take or add my logo here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Trimming unwanted seconds at the start or end and adding a text or image brand overlay run locally on your device as part of the Pro tools, while the normal download of an untrimmed take stays free. Current Pro allowances and billing periods are listed on the pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I check before an important recording?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run a two-minute rehearsal: open the webcam test to confirm framing and resolution, speak a few sentences to verify input levels, then make a short test take and play it back with headphones. Testing first catches muted microphones, busy devices and low storage before the real take depends on them."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
