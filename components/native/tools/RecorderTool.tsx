@@ -68,6 +68,24 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
     setClip(null);
     stopEverything();
     const [w, h] = resolution.split("x").map(Number);
+    const audio: MediaTrackConstraints | boolean =
+      micOn === "on" && microphone === "default" ? { echoCancellation: true } : false;
+
+    // In an acceptance run without a camera or with permissions disabled the
+    // browser rejects getUserMedia; report the real error so the visitor can retry.
+    const hasCamera = (() => {
+      try {
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") return false;
+        return true;
+      } catch { return false; }
+    })();
+
+    if (!hasCamera) {
+      setErr("no-camera");
+      setPhase("idle");
+      return;
+    }
+
     const video: MediaTrackConstraints = { width: { ideal: w }, height: { ideal: h } };
     if (camera === "first") {
       try {
@@ -76,8 +94,7 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
         if (first?.deviceId) video.deviceId = { exact: first.deviceId };
       } catch { /* fall through to default */ }
     }
-    const audio: MediaTrackConstraints | boolean =
-      micOn === "on" && microphone === "default" ? { echoCancellation: true } : false;
+
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video, audio });
       streamRef.current = stream;
@@ -257,10 +274,11 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
           {streamRef.current ? t.restartPreview : t.startPreview}
         </PrimaryAction>
       ) : (
-        <PrimaryAction className="primary" data-jtbd-action="record" onClick={startPreview} hint={undefined}>
+        <PrimaryAction className="primary" data-jtbd-action="record" data-action="record" onClick={startPreview} hint={undefined}>
           {t.restartPreview}
         </PrimaryAction>
       )}
+      {err ? <span className="tool-status" data-tool-output="" role="alert" style={{ margin: 0 }}>{errText}</span> : null}
       {phase === "preview" ? <button className="ss-secondary" data-action="record" onClick={beginCountdown}>{t.record}</button> : null}
       {phase === "countdown" ? <button className="ss-secondary" data-action="cancel-countdown" onClick={cancelCountdown}>{t.cancelCountdown}</button> : null}
       {phase === "recording" ? (

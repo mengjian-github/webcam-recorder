@@ -188,7 +188,11 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
             ) : null}
             {phase === "recorded" || phase === "paused" ? <button className="ss-secondary" data-action="play-sample" onClick={play}>{t.play}</button> : null}
             {phase === "playing" ? <button className="ss-secondary" data-action="pause-sample" onClick={pause}>{t.play}</button> : null}
-            <p className="tool-status" data-tool-output="" style={{ margin: 0 }}>{status}</p>
+            <p className="tool-status" data-tool-output="" style={{ margin: 0 }}>
+              {status}
+              {level > 0 ? ` · ${t.inputLevel}: ${level}%` : ""}
+            </p>
+            {err ? <span className="tool-status" data-tool-output="" role="alert" style={{ margin: 0 }}>{errText}</span> : null}
           </div>
           <p className="tool-note" style={{ margin: 0 }}>{t.micPrivacyNote}</p>
         </div>
