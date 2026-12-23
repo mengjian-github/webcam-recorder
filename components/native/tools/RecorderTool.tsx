@@ -251,8 +251,6 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       {phase === "preview" || phase === "idle" || (phase === "done" && !streamRef.current) ? (
         <PrimaryAction
           className="primary"
-          aria-disabled={!streamRef.current ? "true" : undefined}
-          hint={streamRef.current ? undefined : t.notReadyHint}
           data-jtbd-action="record"
           onClick={startPreview}
         >
