@@ -21,10 +21,21 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-fcb22d8f-679-webcam-recorder.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_fcb22d8f-679"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "webcam-recorder-db"
+database_id = "93cf0ac5-8085-45ff-bdc5-d45ded6202e0"
 
 [env.preview]
 name = "webcam-recorder-com-preview"
 workers_dev = true
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "webcam-recorder-db-preview"
+database_id = "de81f0a1-fd75-48a1-80c1-a24f0bca0a63"
 
 [env.preview.assets]
 directory = "dist"
@@ -41,6 +52,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-fcb22d8f-679-webcam-recorder.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_fcb22d8f-679"
 
 [env.production]
 name = "webcam-recorder-com"
@@ -61,3 +73,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-fcb22d8f-679-webcam-recorder.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_fcb22d8f-679"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "webcam-recorder-db"
+database_id = "93cf0ac5-8085-45ff-bdc5-d45ded6202e0"

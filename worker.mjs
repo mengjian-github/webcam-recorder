@@ -19,6 +19,8 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleApi as handleApiRequest } from "./backend/api.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -108,7 +110,7 @@ export function cspRouteKey(pathname) {
 // sends no Referer off its own origin; a site on its own domain keeps the
 // default policy, so ad networks, partners' referral reports and API keys
 // restricted by referrer still see where the visitor came from. Must stay
-// behavior-identical to referrerPolicyFor in worker.backend.mjs.
+// behavior-identical to referrerPolicyFor in backend/api.mjs.
 export function referrerPolicyFor(requestUrl) {
   let host = "";
   try { host = new URL(requestUrl).hostname.toLowerCase(); } catch { /* unparsable: strictest */ return "same-origin"; }
@@ -200,13 +202,18 @@ export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // The site's own API routes (backend-contract.md): auth, checkout,
+    // contact and the analytics receiver. They run before the static asset
+    // layer, which knows nothing about /api.
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      return handleApiRequest(request, env, new URL(request.url).pathname);
+    }
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
-    // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
     // reports any such script/style miss as `blocked due to MIME type ("")
     // mismatch` — which reads like a serving bug and buried a propagation

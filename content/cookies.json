@@ -1,35 +1,25 @@
 {
-  "title": "Cookie Policy – Webcam Recorder",
-  "description": "Webcam Recorder keeps cookies to a minimum: the site itself needs no tracking cookies, and cookies appear only around anonymous analytics and Stripe's payment pages.",
+  "title": "Cookie Policy — Webcam Recorder",
+  "description": "Cookie Policy for Webcam Recorder: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "Webcam Recorder runs its tools entirely in your browser, so the site itself places no tracking cookies and needs none to record. The few cookies that can appear are listed below.",
+  "heroText": "This page states the cookie policy for Webcam Recorder. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "which-cookies",
-      "title": "Which cookies appear",
-      "body": "Anonymous analytics may set a small cookie to count visits without identifying anyone. When you go to checkout for the Pro plan, Stripe sets cookies on its own pages to process the payment securely; those are governed by Stripe's policies, not ours. Recording, the webcam test and the microphone test set nothing."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "controlling-cookies",
-      "title": "Controlling cookies",
-      "body": "Your browser's settings let you block or delete cookies at any time. Blocking them does not affect recording: the tools work without any cookie at all. Questions go through the [contact form](/contact/), and the full data picture is in the [privacy policy](/privacy/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Cookie Policy",
-            "item": "https://webcam-recorder.com/cookies/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-23"
   }
 }

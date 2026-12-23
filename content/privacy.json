@@ -34,6 +34,11 @@
       "id": "contact-and-deletion",
       "title": "Questions and deletion requests",
       "body": "If you have a privacy question or want data you sent us deleted, write through the form on the [contact page](/contact/) and say what the request concerns. The [cookie policy](/cookies/) explains the small number of cookies the site and its payment provider use."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "faq": [
