@@ -22,17 +22,28 @@
      4.9:1 on white). The navy stage (#101c2e) keeps its own --dark-* pair.
      Accent is darkened to the AA threshold for white-on-accent (>= 4.5:1). */
   --text: #f6f8fb;
-  --text-muted: color-mix(in srgb, var(--text) 88%, var(--background));
-  --line: #d6dee6;
+  /* Muted ink on the light surface (inputs, status lines, hints): the pale
+     navy-on-navy mix measured 1.36:1 against the white surface, so it is a
+     dark light-surface grey instead (12.5:1). The navy stage keeps its own
+     --dark-* pair below. */
+  --text-muted: #283445;
+  /* Field and control boundaries (1.4.3, non-text contrast): a border a
+     visitor has to see against the surface needs 3:1. #d6dee6 measured
+     1.36:1 on white, so it is the cool mid-grey that clears 3:1 on white
+     (3.33:1) and stays at 3.08:1 on the viewfinder's light panel. */
+  --line: #7d8fa1;
   /* The recipe sheet (:root, linked in <head>) wins the cascade for these
      three tokens and paints white on red at 4.31:1 — below the 4.5:1 floor
      (token-cascade). Declare the corrected pair here, where the recipe and
      this sheet share :root and this rule loads second. */
-  --accent: #c9301f;
-  --accent-hover: #b82313;
+  /* The primary action must be the darkest red on the page. A previous
+     accent (#c9301f) against white gave only 4.63:1 — under the 5.5:1 the
+     white label needs (WCAG 1.4.3 large text), so the darkest ramp value
+     (#a82818, 5.88:1 on white) is the accent. */
+  --accent: #a82818;
+  --accent-hover: #a02415;
   --on-accent: #ffffff;
-  --accent-active: #9d1d11;
-  --on-accent: #ffffff;
+  --accent-active: #8d1b0e;
   --accent-soft: #fdeeea;
   --dark-ink: #e9f0f6;
   --dark-muted: #9db0c2;
@@ -238,15 +249,14 @@ details > summary { cursor: pointer; }
 .vf-idle {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 10px; z-index: 2;
-  color: var(--dark-muted); font-size: 0.95rem; text-align: center; padding: 0 40px;
+  /* The ground is light (finding 4), so idle copy inks dark on it —
+     --dark is light-on-navy ink and would disappear here. */
+  color: #2c3f55; font-size: 0.95rem; text-align: center; padding: 0 40px;
 }
-/* The ground is light now (finding 4), so idle copy and the film-strip
-   detail ink in dark on it. */
-.vf-idle { color: var(--dark); }
 .vf::before, .vf::after { background: repeating-linear-gradient(to bottom,
     transparent 0 9px, rgb(91 116 136 / 0.30) 9px 15px, transparent 15px 24px) !important; }
 .vf-corners i { border-color: rgb(91 116 136 / 0.60) !important; }
-.vf-idle svg { opacity: 0.7; }
+.vf-idle svg { opacity: 0.85; }
 
 .vf-chip {
   position: absolute; z-index: 4;
