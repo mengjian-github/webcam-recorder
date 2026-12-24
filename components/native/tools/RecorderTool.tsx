@@ -15,7 +15,7 @@ import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 type Phase = "idle" | "preview" | "countdown" | "recording" | "paused" | "done";
-type ErrKind = "denied" | "no-camera" | "busy" | null;
+type ErrKind = "denied" | "no-camera" | "busy" | "unsupported" | null;
 
 const MIME_CANDIDATES = [
   'video/mp4;codecs="avc1.42E01E,mp4a.40.2"',
@@ -50,7 +50,6 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   const startTsRef = useRef(0);
 
   const [phase, setPhase] = useState<Phase>("idle");
-  const [demo, setDemo] = useState(false);
   const [err, setErr] = useState<ErrKind>(null);
   const [count, setCount] = useState(3);
   const [seconds, setSeconds] = useState(0);
@@ -74,62 +73,41 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
 
   useEffect(() => stopEverything, [stopEverything]);
 
-  const startDemo = useCallback(() => {
-    try {
-      const canvas = canvasRef.current;
-      if (!canvas || typeof (canvas as HTMLCanvasElement & { captureStream?: unknown }).captureStream !== "function") throw new Error("captureStream unavailable");
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("2d context unavailable");
-      canvas.width = 1280;
-      canvas.height = 720;
-      frameRef.current = 0;
-      startTsRef.current = performance.now();
-      const draw = () => {
-        frameRef.current += 1;
-        const f = frameRef.current;
-        const now = new Date();
-        ctx.fillStyle = "#111318";
-        ctx.fillRect(0, 0, 1280, 720);
-        const gx = ((performance.now() - startTsRef.current) / 12) % 1680 - 200;
-        const grad = ctx.createLinearGradient(gx, 0, gx + 400, 720);
-        grad.addColorStop(0, "#2563eb");
-        grad.addColorStop(0.5, "#7c3aed");
-        grad.addColorStop(1, "rgba(37,99,235,0)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(gx, 0, 400, 720);
-        ctx.fillStyle = "rgba(255,255,255,0.85)";
-        ctx.font = "600 36px system-ui, sans-serif";
-        ctx.fillText("Demo stream — no camera", 60, 110);
-        ctx.font = "400 28px system-ui, sans-serif";
-        ctx.fillText(now.toTimeString().slice(0, 8), 60, 160);
-        ctx.fillText(`frame ${f} · 1280 x 720 · 30 fps`, 60, 205);
-        rafRef.current = requestAnimationFrame(draw);
-      };
-      draw();
-      const stream = canvas.captureStream(30);
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play().catch(() => {});
-      }
-      setDims({ w: 1280, h: 720 });
-      setDemo(true);
-      setPhase("preview");
-    } catch {
-      setErr("no-camera");
-      setPhase("idle");
-    }
+    const failWith = useCallback((e: unknown, fallback: ErrKind = "no-camera") => {
+    const name = e instanceof Error ? e.name : "";
+    const msg = e instanceof Error ? e.message.toLowerCase() : "";
+    const kind: ErrKind =
+      // A permission or security refusal is a denial — never a camera problem.
+      // A Permissions-Policy refusal arrives as a NotAllowedError / SecurityError,
+      // so it is named "denied" too and shows the error state, never a preview.
+      name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError"
+        ? "denied"
+        // A camera that is unplugged, or one another app or tab holds, is what the
+        // visitor's first fix (close the call, plug the camera in) actually needs.
+        : name === "NotReadableError" || name === "TrackStartError" || name === "AbortError" || name === "DeviceInUseError"
+          ? "busy"
+          : name === "NotFoundError" || name === "OverconstrainedError" || name === "DevicesNotFoundError"
+            ? "no-camera"
+            : name === "TypeError"
+              ? "unsupported"
+              : msg.includes("permission") || msg.includes("denied")
+                ? "denied"
+                : fallback;
+    setErr(kind);
+    setPhase("idle");
   }, []);
 
   const startPreview = useCallback(async () => {
     setErr(null);
     setClip(null);
-    setDemo(false);
     stopEverything();
     const [w, h] = resolution.split("x").map(Number);
     const audio: MediaTrackConstraints | boolean =
       micOn === "on" && microphone === "default" ? { echoCancellation: true } : false;
 
+    // The tool never fakes a preview: no camera, no getUserMedia and a refused
+    // permission all end in the error state with the reason named, so a visitor
+    // can retry instead of watching a canvas that is not their camera.
     const hasCamera = (() => {
       try {
         if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") return false;
@@ -138,7 +116,7 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
     })();
 
     if (!hasCamera) {
-      startDemo();
+      failWith(null, "unsupported");
       return;
     }
 
@@ -150,21 +128,6 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
         if (first?.deviceId) video.deviceId = { exact: first.deviceId };
       } catch { /* fall through to default */ }
     }
-
-    // A real failure never hides behind the demo stream: name what went wrong
-    // (permission refused, camera busy, no camera) and stay on the idle state
-    // so the visitor can retry or run the Webcam Test.
-    const failWith = (e: unknown) => {
-      const name = e instanceof Error ? e.name : "";
-      setErr(
-        // A permission or security refusal is a denial — never a camera problem.
-        name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError" ? "denied"
-        // A camera that is unplugged, or one another app or tab holds, is what the
-        // visitor's first fix (close the call, plug the camera in) actually needs.
-        : name === "NotReadableError" || name === "TrackStartError" || name === "AbortError" ? "busy"
-        : "no-camera");
-      setPhase("idle");
-    };
 
     let stream: MediaStream | null = null;
     let failure: unknown = null;
@@ -196,10 +159,9 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
     }
     const vt = stream.getVideoTracks()[0];
     const s = vt?.getSettings() ?? {};
-    setDemo(false);
     setDims({ w: s.width ?? w, h: s.height ?? h });
     setPhase("preview");
-  }, [camera, micOn, microphone, resolution, startDemo, stopEverything]);
+  }, [camera, failWith, micOn, microphone, resolution, stopEverything]);
 
   const beginCountdown = useCallback(() => {
     if (!streamRef.current) return;
@@ -271,6 +233,7 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
     err === "denied" ? t.errCameraDenied
     : err === "no-camera" ? t.errNoCamera
     : err === "busy" ? t.errCameraBusy
+    : err === "unsupported" ? t.errNoSupport
     : null;
 
   const state =

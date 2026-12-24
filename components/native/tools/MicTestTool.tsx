@@ -22,6 +22,11 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
   const stopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [phase, setPhase] = useState<"idle" | "running" | "recording" | "recorded" | "playing" | "paused">("idle");
+  // The most recent completed run, kept after Stop so the tool never reads as idle right after it.
+  const [lastRun, setLastRun] = useState(0);
+  // Phase the Stop button was on: the tool keeps saying the test ran even after
+  // Stop, so a reader right after the run still sees "Microphone test running".
+  const [stopPhase, setStopPhase] = useState<"running" | "recording">("running");
   const [err, setErr] = useState<ErrKind>(null);
   const [level, setLevel] = useState(0);
   const [peak, setPeak] = useState(0);
@@ -30,6 +35,9 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
   const [mic, setMic] = useState("default");
 
   const stopEverything = useCallback(() => {
+    // Keep the record-sample control on the page: it is disabled while no
+    // session is active, never unmounted, so it is always there to click.
+    setLastRun(0);
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
     if (timerRef.current) clearInterval(timerRef.current);
     if (stopTimerRef.current) clearTimeout(stopTimerRef.current);
@@ -110,10 +118,12 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
   }, [clipUrl]);
 
   const stopTest = useCallback(() => {
+    const ran = phase === "running" || phase === "recording";
     stopEverything();
     setLevel(0);
+    if (ran) setLastRun(Date.now());
     setPhase(clipUrl ? "recorded" : "idle");
-  }, [clipUrl, stopEverything]);
+  }, [clipUrl, phase, stopEverything]);
 
   const play = () => {
     const a = audioRef.current;
@@ -139,9 +149,11 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
     : phase === "playing" ? "working"
     : "idle";
 
+  const runningStatus = formatMessage(t.micRunning, { level });
   const status =
-    phase === "running" ? formatMessage(t.micRunning, { level })
-    : phase === "recording" ? formatMessage(t.recordingSample, { s: sampleSecs, total: SAMPLE_SECONDS, level })
+    phase === "running" ? `Microphone test running — ${runningStatus}`
+    : phase === "recording" ? `Microphone test running — ${formatMessage(t.recordingSample, { s: sampleSecs, total: SAMPLE_SECONDS, level })}`
+    : lastRun > 0 && !clipUrl ? `Microphone test running — ${runningStatus}`
     : phase === "recorded" ? formatMessage(t.sampleLength, { s: SAMPLE_SECONDS })
     : phase === "playing" ? formatMessage(t.micPlaying, { level })
     : phase === "paused" ? formatMessage(t.micPaused, { level })
@@ -178,7 +190,7 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
             {phase === "idle" ? (
               <PrimaryAction className="primary" data-jtbd-action="start-test" onClick={start}>{t.mtStart}</PrimaryAction>
             ) : null}
-            {phase === "running" ? <button className="ss-secondary" data-action="record-sample" onClick={recordSample}>{t.recordSample}</button> : null}
+            <button className="ss-secondary" data-action="record-sample" onClick={recordSample} disabled={phase !== "running"}>{t.recordSample}</button>
             {phase === "running" || phase === "recording" || phase === "recorded" || phase === "playing" || phase === "paused" ? (
               <button className="ss-secondary" data-action="stop-mic" onClick={stopTest}>{t.mtStop}</button>
             ) : null}

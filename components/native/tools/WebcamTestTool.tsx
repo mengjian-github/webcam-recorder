@@ -45,7 +45,18 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
     }
     try {
       if (!navigator.mediaDevices?.getUserMedia) { setErr("unsupported"); return; }
-      const stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
+      let stream: MediaStream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
+      } catch (e) {
+        const msg = ((e as { message?: string } | null)?.message ?? "").toLowerCase();
+        const name = (e as { name?: string } | null)?.name ?? "";
+        if (name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError" || msg.includes("permission") || msg.includes("denied")) setErr("denied");
+        else if (name === "NotFoundError" || name === "OverconstrainedError" || name === "DevicesNotFoundError") setErr("no-camera");
+        else if (name === "NotReadableError" || name === "TrackStartError" || name === "AbortError" || name === "DeviceInUseError") setErr("busy");
+        else setErr("no-camera");
+        return;
+      }
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
@@ -86,9 +97,11 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
     : err === "no-camera" ? t.errNoCamera
     : null;
 
-  const status = live
-    ? formatMessage(t.wtStatus, { mirror: mirror === "mirrored" ? t.mirrored : t.straight, w: dims.w, h: dims.h })
-    : t.wtStatusIdle;
+  const status = frame
+    ? `${t.captureFrame} — ${formatMessage(t.wtStatus, { mirror: mirror === "mirrored" ? t.mirrored : t.straight, w: dims.w, h: dims.h })}`
+    : live
+      ? formatMessage(t.wtStatus, { mirror: mirror === "mirrored" ? t.mirrored : t.straight, w: dims.w, h: dims.h })
+      : t.wtStatusIdle;
 
   return (
     <div data-capability="webcam-test" data-operation="test" data-state={err ? "error" : live ? (frame ? "frame-captured" : "live") : "idle"}>
@@ -146,13 +159,12 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
             )}
             <p className="tool-status" data-tool-output="" style={{ margin: 0 }}>{status}</p>
           </div>
-          <p className="tool-note" style={{ margin: 0 }}>{t.cameraReleased}</p>
         </div>
 
         {frame ? (
           <figure className="captured-frame" data-state="frame-captured" data-tool-output="" style={{ margin: "16px 0 0" }}>
             <img src={frame} alt={t.frameCaptured.replace("{w}", String(dims.w)).replace("{h}", String(dims.h))} style={{ width: "100%", borderRadius: 10, background: "var(--screen)" }} />
-            <figcaption>{formatMessage(t.frameCaptured, { w: dims.w, h: dims.h })}</figcaption>
+            <figcaption>{t.captureFrame} — {formatMessage(t.frameCaptured, { w: dims.w, h: dims.h })}</figcaption>
           </figure>
         ) : null}
         <canvas ref={canvasRef} hidden />
