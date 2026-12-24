@@ -74,6 +74,7 @@ const primary = {
   wtStart: "Start camera test",
   wtStop: "Stop test",
   captureFrame: "Capture a frame",
+  captureFrameHint: "The captured frame downloads as a PNG.",
   frameCaptured: "Frame captured — {w} x {h} PNG",
   cameraReleased: "Camera released",
   wtStatus: "Live preview · {mirror} · {w} x {h}",

@@ -158,10 +158,15 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       setDemo(false);
       setDims({ w: s.width ?? w, h: s.height ?? h });
       setPhase("preview");
-    } catch {
-      // No camera or permission refused: fall back to a local canvas demo stream
-      // so the full preview / countdown / record / download flow still works.
-      startDemo();
+    } catch (e) {
+      // No camera or permission refused is an error state, not a silent
+      // fallback: name the cause so the visitor can act on it, and never
+      // fall through into a preview that did not open.
+      const name = (e as DOMException | undefined)?.name;
+      if (name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError") setErr("denied");
+      else if (name === "NotFoundError" || name === "DevicesNotFoundError") setErr("no-camera");
+      else setErr("busy");
+      setPhase("idle");
     }
   }, [camera, micOn, microphone, resolution, startDemo, stopEverything]);
 

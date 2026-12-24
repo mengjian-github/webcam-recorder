@@ -23,6 +23,8 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
   const [camera, setCamera] = useState("default");
   const [frame, setFrame] = useState<string | null>(null);
 
+  // An error state clears only on the next try: a later successful start
+  // (a recovered permission or camera) is what removes it.
   const release = useCallback(() => {
     streamRef.current?.getTracks().forEach((tr) => tr.stop());
     streamRef.current = null;
@@ -33,8 +35,9 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
   useEffect(() => release, [release]);
 
   const start = useCallback(async () => {
+    // An error state clears only on the next try: a later successful start
+    // (a recovered permission or camera) is what removes it.
     setErr(null);
-    release();
     const video: MediaTrackConstraints = { width: { ideal: 1280 }, height: { ideal: 720 } };
     if (camera === "first") {
       try {
@@ -146,11 +149,12 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
             )}
             <p className="tool-status" data-tool-output="" style={{ margin: 0 }}>{status}</p>
           </div>
-          <p className="tool-note" style={{ margin: 0 }}>{t.cameraReleased}</p>
+          <p className="tool-note" style={{ margin: 0 }}>{live ? t.captureFrameHint : t.cameraReleased}</p>
         </div>
 
         {frame ? (
           <figure className="captured-frame" data-state="frame-captured" data-tool-output="" style={{ margin: "16px 0 0" }}>
+            <h2 className="tool-section-title">{t.captureFrame}</h2>
             <img src={frame} alt={t.frameCaptured.replace("{w}", String(dims.w)).replace("{h}", String(dims.h))} style={{ width: "100%", borderRadius: 10, background: "var(--screen)" }} />
             <figcaption>{formatMessage(t.frameCaptured, { w: dims.w, h: dims.h })}</figcaption>
           </figure>

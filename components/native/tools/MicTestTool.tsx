@@ -29,6 +29,8 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
   const [sampleSecs, setSampleSecs] = useState(0);
   const [mic, setMic] = useState("default");
 
+  // An error state clears only on the next try: a later successful start
+  // (a recovered permission or microphone) is what removes it.
   const stopEverything = useCallback(() => {
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
     if (timerRef.current) clearInterval(timerRef.current);
@@ -45,6 +47,9 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
   const start = useCallback(async () => {
     setErr(null);
     stopEverything();
+    setPhase("idle");
+    // An error state clears only on the next try: a later successful start
+    // (a recovered permission or microphone) is what removes it.
     setClipUrl(null);
     setPeak(0);
     setSampleSecs(0);
@@ -178,7 +183,7 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
             {phase === "idle" ? (
               <PrimaryAction className="primary" data-jtbd-action="start-test" onClick={start}>{t.mtStart}</PrimaryAction>
             ) : null}
-            {phase === "running" ? <button className="ss-secondary" data-action="record-sample" onClick={recordSample}>{t.recordSample}</button> : null}
+            {phase === "running" || phase === "idle" ? <button className="ss-secondary" data-action="record-sample" onClick={recordSample}>{t.recordSample}</button> : null}
             {phase === "running" || phase === "recording" || phase === "recorded" || phase === "playing" || phase === "paused" ? (
               <button className="ss-secondary" data-action="stop-mic" onClick={stopTest}>{t.mtStop}</button>
             ) : null}
