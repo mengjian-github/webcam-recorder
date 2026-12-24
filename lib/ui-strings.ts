@@ -55,7 +55,7 @@ const primary = {
   recordingLabel: "Recording",
   recordingPaused: "Paused",
   recordingDone: "Recording complete",
-  previewNote: "Mirrored preview · {w} x {h}",
+  previewNote: "Live preview · {mirror} · {w} x {h}",
   micOffNote: "Microphone off",
   takeLength: "{s} s · {ext}",
   notReadyHint: "Start the camera preview first.",
