@@ -20,6 +20,9 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleApi as handleApiRequest } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/api.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -206,6 +209,17 @@ export default {
     // contact and the analytics receiver. They run before the static asset
     // layer, which knows nothing about /api.
     if (new URL(request.url).pathname.startsWith("/api/")) {
+      // Platform auth kit (Google sign-in, session cookies) and the shared
+      // Stripe relay run before the site's own API handlers. Both return null
+      // for routes they do not own, so /api/auth/me, /api/auth/logout and
+      // /api/pay/webhook still reach handleApiRequest below.
+      const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (authResponse) return authResponse;
+      const relayResponse = await handleShipsiteRelay(request, env, {
+        projectId: env.SHIPSITE_PROJECT_ID,
+        fulfill: (event, e) => fulfillStripeEvent(event, e),
+      });
+      if (relayResponse) return relayResponse;
       return handleApiRequest(request, env, new URL(request.url).pathname);
     }
     const canonical = publicHostRedirect(request, env);
