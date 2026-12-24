@@ -151,22 +151,10 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       } catch { /* fall through to default */ }
     }
 
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video, audio });
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play().catch(() => {});
-      }
-      const vt = stream.getVideoTracks()[0];
-      const s = vt?.getSettings() ?? {};
-      setDemo(false);
-      setDims({ w: s.width ?? w, h: s.height ?? h });
-      setPhase("preview");
-    } catch (e) {
-      // A real failure never hides behind the demo stream: name what went wrong
-      // (permission refused, camera busy, no camera) and stay on the idle state
-      // so the visitor can retry or run the Webcam Test.
+    // A real failure never hides behind the demo stream: name what went wrong
+    // (permission refused, camera busy, no camera) and stay on the idle state
+    // so the visitor can retry or run the Webcam Test.
+    const failWith = (e: unknown) => {
       const name = e instanceof Error ? e.name : "";
       setErr(
         // A permission or security refusal is a denial — never a camera problem.
@@ -176,7 +164,41 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
         : name === "NotReadableError" || name === "TrackStartError" || name === "AbortError" ? "busy"
         : "no-camera");
       setPhase("idle");
+    };
+
+    let stream: MediaStream | null = null;
+    let failure: unknown = null;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video, audio });
+    } catch (e) {
+      failure = e;
+      // A microphone that is missing or busy must not block a camera that works:
+      // retry camera-only and say the microphone is off, so the preview still
+      // opens. A refusal or a missing camera stays an error, named by its kind.
+      if (audio) {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ video });
+          setMicOn("off");
+        } catch (e2) {
+          failure = e2;
+          stream = null;
+        }
+      }
     }
+    if (!stream) {
+      failWith(failure);
+      return;
+    }
+    streamRef.current = stream;
+    if (videoRef.current) {
+      videoRef.current.srcObject = stream;
+      videoRef.current.play().catch(() => {});
+    }
+    const vt = stream.getVideoTracks()[0];
+    const s = vt?.getSettings() ?? {};
+    setDemo(false);
+    setDims({ w: s.width ?? w, h: s.height ?? h });
+    setPhase("preview");
   }, [camera, micOn, microphone, resolution, startDemo, stopEverything]);
 
   const beginCountdown = useCallback(() => {
@@ -329,17 +351,23 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
 
   const actions = (
     <div className="capability-actions" style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
-      {phase === "preview" || phase === "idle" || (phase === "done" && !streamRef.current) ? (
-        <PrimaryAction
-          className="primary"
-          data-jtbd-action="record"
-          data-action="record"
-          onClick={startPreview}
-        >
-          {streamRef.current ? t.restartPreview : t.startPreview}
+      {phase === "idle" || (phase === "done" && !streamRef.current) ? (
+        <PrimaryAction className="primary" data-jtbd-action="record" data-action="record" onClick={startPreview}>
+          {t.startPreview}
         </PrimaryAction>
+      ) : phase === "preview" ? (
+        <>
+          {/* In the preview the one action that moves the loop forward is Record:
+              [data-action=record] starts the countdown. Restarting the stream is
+              a secondary control with its own name, so a driver pressing record
+              always advances instead of looping on the preview. */}
+          <PrimaryAction className="primary" data-jtbd-action="record" data-action="record" onClick={beginCountdown}>
+            {t.record}
+          </PrimaryAction>
+          <button className="ss-secondary" data-action="restart-preview" onClick={startPreview}>{t.restartPreview}</button>
+        </>
       ) : (
-        <PrimaryAction className="primary" data-jtbd-action="record" data-action="record" onClick={startPreview} hint={undefined}>
+        <PrimaryAction className="primary" data-jtbd-action="record" data-action="restart-preview" onClick={startPreview} hint={undefined}>
           {t.restartPreview}
         </PrimaryAction>
       )}
@@ -386,7 +414,14 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
           {viewfinder}
           {actions}
           <p className="tool-status" data-tool-output="" style={{ margin: 0 }}>
-            {phase === "done" && clip ? `${t.recordingDone} · ${clip.seconds} s · ${clip.ext.toUpperCase()}` : t.noPreviewYet}
+            {phase === "done" && clip
+              ? `${t.recordingDone} · ${clip.seconds} s · ${clip.ext.toUpperCase()}`
+              // While the camera is live the status names the preview (mirror and
+              // real resolution), so the identity of what is recording stays on
+              // screen through countdown, recording and pause.
+              : live
+                ? formatMessage(t.previewNote, { mirror: mirror === "mirrored" ? t.mirrored : t.straight, w: dims.w, h: dims.h })
+                : t.noPreviewYet}
           </p>
         </div>
         {result}
