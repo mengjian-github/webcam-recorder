@@ -168,7 +168,7 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
         return;
       }
       // A specific camera was asked for and none is there: report it, do not demo it.
-      if ((name === "NotFoundError" || name === "OverconstrainedError") && cameraRef.current === "first") {
+      if ((name === "NotFoundError" || name === "OverconstrainedError") && camera === "first") {
         stopEverything();
         setErr("no-camera");
         setPhase("idle");

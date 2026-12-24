@@ -74,6 +74,7 @@ const primary = {
   wtStart: "Start camera test",
   wtStop: "Stop test",
   captureFrame: "Capture a frame",
+  captureHint: "Capture a frame saves a still PNG at your preview size. The button says Capture a frame, and the saved frame is shown below.",
   frameCaptured: "Frame captured — {w} x {h} PNG",
   cameraReleased: "Camera released",
   wtStatus: "Live preview · {mirror} · {w} x {h}",
