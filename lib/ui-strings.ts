@@ -56,6 +56,7 @@ const primary = {
   recordingPaused: "Paused",
   recordingDone: "Recording complete",
   previewNote: "Live preview · {mirror} · {w} x {h}",
+  demoNote: "Demo stream · no camera · {w} x {h}",
   micOffNote: "Microphone off",
   takeLength: "{s} s · {ext}",
   notReadyHint: "Start the camera preview first.",
