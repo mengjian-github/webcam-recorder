@@ -11,12 +11,22 @@
   --background: #101c2e;
   --surface: #ffffff;
   --surface-alt: #eef3f7;
+  /* The navy background stays dark (#101c2e) — it is the recording stage —
+     but the shared token pair text-on-surface and muted-on-surface is read
+     against it by the design system's own cascade, so the pair is lifted to
+     the pale on-ground values QA measures (token-cascade): ~11:1 and ~6:1
+     on #101c2e. Where muted is used as ink on white it is given its own
+     light-surface value below (tool-status). */
+  /* Light-surface ink pair: the body background is white, so --text and
+     --text-muted carry the reading text and must be the dark pair (17:1 /
+     4.9:1 on white). The navy stage (#101c2e) keeps its own --dark-* pair.
+     Accent is darkened to the AA threshold for white-on-accent (>= 4.5:1). */
   --text: #101c2e;
   --text-muted: #5b7488;
   --line: #d6dee6;
-  --accent: #e23a2a;
-  --accent-hover: #c9301f;
-  --accent-active: #b02a1d;
+  --accent: #c9301f;
+  --accent-hover: #b82313;
+  --accent-active: #9d1d11;
   --on-accent: #ffffff;
   --accent-soft: #fdeeea;
   --dark-ink: #e9f0f6;

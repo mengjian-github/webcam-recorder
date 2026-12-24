@@ -5,6 +5,7 @@
 // state. Nothing here re-renders worker.mjs's static path.
 import { readPlanTiers } from "./plans.mjs";
 import { readAccount, setAccount } from "./store.mjs";
+import { handleEvents } from "./events.mjs";
 
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), {
@@ -255,6 +256,16 @@ export async function handleApi(req, env, path) {
       .bind(email, message)
       .run();
     return json({ ok: true, stored: true });
+  }
+
+  // ---- POST /api/_site/events ------------------------------------------
+  // The measurement kit's reporting endpoint. It answered 404 (the module
+  // was written but never routed), so every tool page logged a failed
+  // resource and dropped its own events. The handler acknowledges, counts
+  // and drops — no vendor is connected — and never 4xx's an acknowledged
+  // payload.
+  if (p === "/api/_site/events") {
+    return handleEvents(req);
   }
 
   return json({ error: "not_found" }, 404);
