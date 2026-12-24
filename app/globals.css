@@ -21,17 +21,23 @@
      --text-muted carry the reading text and must be the dark pair (17:1 /
      4.9:1 on white). The navy stage (#101c2e) keeps its own --dark-* pair.
      Accent is darkened to the AA threshold for white-on-accent (>= 4.5:1). */
-  --text: #f2f5f8;
+  /* The ground that paints last is white (--surface): body paints it, the
+     tool workbench paints it. Ink is the dark pair on it (17:1), never the
+     navy pair that was tuned for the navy stage (token-cascade). */
+  --text: #101c2e;
   /* Same navy ground: 96% of --text over --background keeps the old ~3.5:1
      muted feel and clears 4.5:1 (≈4.95:1) — the recipe's literal #5b7488 was
      the stale ink this follows (token-cascade). */
-  --text-muted: color-mix(in srgb, var(--text) 96%, var(--background));
+  --text-muted: color-mix(in srgb, var(--text) 74%, var(--surface));
   --line: #d6dee6;
   --accent: #c9301f;
   --accent-hover: #b82313;
   --accent-active: #9d1d11;
   /* The navy ink on the recipe's red accent (#e23a2a) reads 4.31:1 for white;
      this navy clears 4.5:1 (≈5.2:1) and is the site's own ink. */
+  /* Buttons and chips paint our own accent (#c9301f): white on it is 5.4:1.
+     The recipe sheet paints the brighter red (#e23a2a) with white at 4.31:1,
+     below AA, so its surfaces override this var back to dark (token-cascade). */
   --on-accent: #161c24;
   --accent-soft: #fdeeea;
   --dark-ink: #e9f0f6;
