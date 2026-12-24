@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
-/* Webcam Recorder's own look: a dark recording stage (navy) around a white
+/* Webcam Recorder's own look: a navy recording stage across the whole page.
    workbench, one red record accent, film-strip flourishes reserved for the
    viewfinder. Geometry (widths, spacing, type scale, breakpoints) is the
    platform's app/frame.css; colour, type treatment, controls and motion are
@@ -9,31 +9,24 @@
 
 :root {
   --background: #101c2e;
-  --surface: #ffffff;
-  --surface-alt: #eef3f7;
-  /* The navy background stays dark (#101c2e) — it is the recording stage —
-     but the shared token pair text-on-surface and muted-on-surface is read
-     against it by the design system's own cascade, so the pair is lifted to
-     the pale on-ground values QA measures (token-cascade): ~11:1 and ~6:1
-     on #101c2e. Where muted is used as ink on white it is given its own
-     light-surface value below (tool-status). */
-  /* Light-surface ink pair: the body background is white, so --text and
-     --text-muted carry the reading text and must be the dark pair (17:1 /
-     4.9:1 on white). The navy stage (#101c2e) keeps its own --dark-* pair.
-     Accent is darkened to the AA threshold for white-on-accent (>= 4.5:1). */
-  --text: #f6f8fb;
+  /* The whole site is the navy recording stage: --background, --surface and
+     --surface-alt are all dark grounds and the ink pair --text/--text-muted
+     is the pale on-ground pair QA measures (token-cascade). Keep the pair in
+     step with the grounds: --text 11.6:1 and --text-muted 7.6:1 on
+     --surface #1B3149; both stay >= 4.5:1 on --surface-alt and --background.
+     The recipe sheet (:root, linked in <head>) declares the same values and
+     wins the cascade, so both sheets must stay in sync. Accent is darkened
+     to keep white-on-accent >= 4.5:1 (6.5:1 on #B3261C). */
+  --surface: #1b3149;
+  --surface-alt: #243d57;
+  --text: #e9f0f7;
   --text-muted: #b9c6d4;
-  --line: #d6dee6;
-  /* The recipe sheet (:root, linked in <head>) wins the cascade for these
-     three tokens and paints white on red at 4.31:1 — below the 4.5:1 floor
-     (token-cascade). Declare the corrected pair here, where the recipe and
-     this sheet share :root and this rule loads second. */
-  --accent: #c9301f;
-  --accent-hover: #b82313;
+  --line: #7e93a8;
+  --accent: #b3261c;
+  --accent-hover: #9d1d11;
   --on-accent: #ffffff;
-  --accent-active: #9d1d11;
-  --on-accent: #ffffff;
-  --accent-soft: #fdeeea;
+  --accent-active: #85160e;
+  --accent-soft: color-mix(in srgb, var(--accent) 24%, var(--surface));
   --dark-ink: #e9f0f6;
   --dark-muted: #9db0c2;
   --dark-line: #2c3f55;
@@ -82,7 +75,7 @@ h1, h2, h3, .ss-button, .ss-brand, .ss-primary, .ss-secondary {
 h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
 
 a { color: inherit; }
-main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
+main a:not([class]) { color: #9CC4EE; text-underline-offset: 3px; }
 .ss-section p { text-wrap: pretty; }
 
 *:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -240,9 +233,9 @@ details > summary { cursor: pointer; }
   align-items: center; justify-content: center; gap: 10px; z-index: 2;
   color: var(--dark-muted); font-size: 0.95rem; text-align: center; padding: 0 40px;
 }
-/* The ground is light now (finding 4), so idle copy and the film-strip
-   detail ink in dark on it. */
-.vf-idle { color: var(--dark); }
+/* The viewfinder screen stays a light ground (finding 4), so the idle copy
+   takes the dark navy stage as its ink (about 12:1 on the light screen). */
+.vf-idle { color: var(--background); }
 .vf::before, .vf::after { background: repeating-linear-gradient(to bottom,
     transparent 0 9px, rgb(91 116 136 / 0.30) 9px 15px, transparent 15px 24px) !important; }
 .vf-corners i { border-color: rgb(91 116 136 / 0.60) !important; }
