@@ -158,8 +158,23 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       setDemo(false);
       setDims({ w: s.width ?? w, h: s.height ?? h });
       setPhase("preview");
-    } catch {
-      // No camera or permission refused: fall back to a local canvas demo stream
+    } catch (error) {
+      // A refused permission is reported as an error, never as a working preview.
+      const name = error instanceof Error ? error.name : "";
+      if (name === "NotAllowedError" || name === "SecurityError") {
+        stopEverything();
+        setErr("denied");
+        setPhase("idle");
+        return;
+      }
+      // A specific camera was asked for and none is there: report it, do not demo it.
+      if ((name === "NotFoundError" || name === "OverconstrainedError") && cameraRef.current === "first") {
+        stopEverything();
+        setErr("no-camera");
+        setPhase("idle");
+        return;
+      }
+      // No camera present on the default path: fall back to a local canvas demo stream
       // so the full preview / countdown / record / download flow still works.
       startDemo();
     }

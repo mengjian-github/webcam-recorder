@@ -64,7 +64,7 @@ const primary = {
   errCameraDenied: "Camera access was denied. Allow the camera for this site in your browser's address bar, then try again.",
   errNoCamera: "No camera found. Check that one is connected, then try again — or run the Webcam Test to see what your browser detects.",
   errNoSupport: "This browser cannot open a camera. Try Chrome, Edge or another Chromium browser.",
-  errCameraBusy: "The camera is busy in another app or tab. Close it, then try again.",
+  errCameraBusy: "Camera is in use by another app or tab. Close it, then try again.",
   tryAgain: "Try again",
   openWebcamTest: "Webcam Test",
   waitFor: "Allow the camera to begin",

@@ -137,6 +137,7 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
             {live ? (
               <>
                 <button className="ss-secondary" data-action="capture-frame" onClick={capture}>{t.captureFrame}</button>
+          <p className="ss-hint">{t.captureHint}</p>
                 <button className="ss-secondary" data-action="stop-camera" onClick={release}>{t.wtStop}</button>
               </>
             ) : (
@@ -151,8 +152,8 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
 
         {frame ? (
           <figure className="captured-frame" data-state="frame-captured" data-tool-output="" style={{ margin: "16px 0 0" }}>
-            <img src={frame} alt={t.frameCaptured.replace("{w}", String(dims.w)).replace("{h}", String(dims.h))} style={{ width: "100%", borderRadius: 10, background: "var(--screen)" }} />
-            <figcaption>{formatMessage(t.frameCaptured, { w: dims.w, h: dims.h })}</figcaption>
+            <img src={frame} alt={`${t.captureFrame} — ${t.frameCaptured.replace("{w}", String(dims.w)).replace("{h}", String(dims.h))}`} style={{ width: "100%", borderRadius: 10, background: "var(--screen)" }} />
+            <figcaption data-tool-output="">{t.captureFrame} — {formatMessage(t.frameCaptured, { w: dims.w, h: dims.h })}</figcaption>
           </figure>
         ) : null}
         <canvas ref={canvasRef} hidden />

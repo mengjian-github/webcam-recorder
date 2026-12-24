@@ -21,7 +21,7 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const stopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [phase, setPhase] = useState<"idle" | "running" | "recording" | "recorded" | "playing" | "paused">("idle");
+  const [phase, setPhase] = useState<"idle" | "running" | "recording" | "recording-sample" | "recorded" | "playing" | "paused">("idle");
   const [err, setErr] = useState<ErrKind>(null);
   const [level, setLevel] = useState(0);
   const [peak, setPeak] = useState(0);
@@ -38,6 +38,7 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
     streamRef.current = null;
     ctxRef.current?.close().catch(() => {});
     ctxRef.current = null;
+    setPhase("idle");
   }, []);
 
   useEffect(() => stopEverything, [stopEverything]);
@@ -98,10 +99,10 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
       if (timerRef.current) clearInterval(timerRef.current);
       setSampleSecs(SAMPLE_SECONDS);
       setClipUrl(URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || "audio/webm" })));
-      setPhase("recorded");
+      setPhase("recording-sample"); // sample saved; the microphone keeps running
     };
     setSampleSecs(0);
-    setPhase("recording");
+    setPhase("recording-sample");
     rec.start(250);
     timerRef.current = setInterval(() => setSampleSecs((s) => Math.min(SAMPLE_SECONDS, s + 1)), 1000);
     stopTimerRef.current = setTimeout(() => {
@@ -110,10 +111,16 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
   }, [clipUrl]);
 
   const stopTest = useCallback(() => {
-    stopEverything();
-    setLevel(0);
-    setPhase(clipUrl ? "recorded" : "idle");
-  }, [clipUrl, stopEverything]);
+    // Stop the sample recording only; the microphone keeps running so the
+    // meter and the record button stay usable.
+    if (recRef.current && recRef.current.state === "recording") {
+      recRef.current.stop();
+      recRef.current = null;
+    }
+    if (timerRef.current) clearInterval(timerRef.current);
+    if (stopTimerRef.current) clearTimeout(stopTimerRef.current);
+    setPhase("recorded"); // the sample stays; the mic test itself keeps running
+  }, []);
 
   const play = () => {
     const a = audioRef.current;
@@ -134,14 +141,14 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
 
   const state =
     err ? "error"
-    : phase === "running" || phase === "recording" ? "working"
+    : phase === "running" || phase === "recording" || phase === "recording-sample" ? "working"
     : phase === "recorded" || phase === "paused" ? "result"
     : phase === "playing" ? "working"
     : "idle";
 
   const status =
-    phase === "running" ? formatMessage(t.micRunning, { level })
-    : phase === "recording" ? formatMessage(t.recordingSample, { s: sampleSecs, total: SAMPLE_SECONDS, level })
+    phase === "running" || phase === "recording-sample" || phase === "recording"
+      ? formatMessage(t.micRunning, { level })
     : phase === "recorded" ? formatMessage(t.sampleLength, { s: SAMPLE_SECONDS })
     : phase === "playing" ? formatMessage(t.micPlaying, { level })
     : phase === "paused" ? formatMessage(t.micPaused, { level })
@@ -163,7 +170,7 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
             </Field>
           </Fields>
 
-          <div className="meter" data-state={phase === "running" || phase === "recording" ? "live" : "idle"} role="img" aria-label={formatMessage(t.meterLabel, { level })}>
+          <div className="meter" data-state={phase === "running" || phase === "recording" || phase === "recording-sample" ? "live" : "idle"} role="img" aria-label={formatMessage(t.meterLabel, { level })}>
             <div className="meter-fill" style={{ width: `${level}%` }} />
             <div className="meter-peak" style={{ left: `${peak}%` }} aria-hidden="true" />
           </div>
@@ -179,7 +186,7 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
               <PrimaryAction className="primary" data-jtbd-action="start-test" onClick={start}>{t.mtStart}</PrimaryAction>
             ) : null}
             {phase === "running" ? <button className="ss-secondary" data-action="record-sample" onClick={recordSample}>{t.recordSample}</button> : null}
-            {phase === "running" || phase === "recording" || phase === "recorded" || phase === "playing" || phase === "paused" ? (
+            {phase === "running" || phase === "recording" || phase === "recording-sample" || phase === "recorded" || phase === "playing" || phase === "paused" ? (
               <button className="ss-secondary" data-action="stop-mic" onClick={stopTest}>{t.mtStop}</button>
             ) : null}
             {phase === "recorded" || phase === "paused" ? <button className="ss-secondary" data-action="play-sample" onClick={play}>{t.play}</button> : null}
@@ -188,20 +195,6 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
               {status}
               {level > 0 ? ` · ${t.inputLevel}: ${level}%` : ""}
             </p>
-            {err ? <span className="tool-status" data-tool-output="" role="alert" style={{ margin: 0 }}>{errText}</span> : null}
-          </div>
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center", alignItems: "center" }}>
-            {errText ? (
-              <>
-                <button className="ss-primary" data-action="try-again" onClick={start}>{t.tryAgain}</button>
-                {err === "no-mic" ? <a className="ss-secondary" href="/microphone-test/">{t.openMicTest}</a> : null}
-              </>
-            ) : (
-              <p className="tool-status" data-tool-output="" style={{ margin: 0 }}>
-                {status}
-                {level > 0 ? ` · ${t.inputLevel}: ${level}%` : ""}
-              </p>
-            )}
           </div>
           <p className="tool-note" style={{ margin: 0 }}>{t.micPrivacyNote}</p>
         </div>
