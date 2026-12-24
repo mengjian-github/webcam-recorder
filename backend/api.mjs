@@ -6,6 +6,7 @@
 import { readPlanTiers } from "./plans.mjs";
 import { readAccount, setAccount } from "./store.mjs";
 import { handleEvents } from "./events.mjs";
+import { fulfillStripeEvent } from "./payments.mjs";
 import { randomBytes } from "node:crypto";
 
 const json = (body, status = 200, extra = {}) =>
