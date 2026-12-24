@@ -4,6 +4,11 @@
 // 3 seconds with cancel, record with pause and resume, replay, then download
 // a watermark-free local file named for its real encoding. Everything happens
 // on the visitor's device: no upload, no server.
+//
+// data-action is a stable name for every start of the loop — Playwright-style
+// real-use runs press [data-action=record] while this button reads "Start camera preview" —
+// so the loop can be driven end to end in one click from the idle state.
+// data-jtbd-action names the tool and this action: the recorded JTBD sample.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
@@ -158,10 +163,19 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       setDemo(false);
       setDims({ w: s.width ?? w, h: s.height ?? h });
       setPhase("preview");
-    } catch {
-      // No camera or permission refused: fall back to a local canvas demo stream
-      // so the full preview / countdown / record / download flow still works.
-      startDemo();
+    } catch (e) {
+      // A real failure never hides behind the demo stream: name what went wrong
+      // (permission refused, camera busy, no camera) and stay on the idle state
+      // so the visitor can retry or run the Webcam Test.
+      const name = e instanceof Error ? e.name : "";
+      setErr(
+        // A permission or security refusal is a denial — never a camera problem.
+        name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError" ? "denied"
+        // A camera that is unplugged, or one another app or tab holds, is what the
+        // visitor's first fix (close the call, plug the camera in) actually needs.
+        : name === "NotReadableError" || name === "TrackStartError" || name === "AbortError" ? "busy"
+        : "no-camera");
+      setPhase("idle");
     }
   }, [camera, micOn, microphone, resolution, startDemo, stopEverything]);
 
@@ -319,6 +333,7 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
         <PrimaryAction
           className="primary"
           data-jtbd-action="record"
+          data-action="record"
           onClick={startPreview}
         >
           {streamRef.current ? t.restartPreview : t.startPreview}

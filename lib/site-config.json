@@ -70,7 +70,7 @@
       ],
       "copyContractRef": "copy:7d48d318ca1dece80b98ab285a34b3e606b9d565da4025c57d068efba6370fd8",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-28"
     },
     {
       "path": "/microphone-test/",
@@ -294,6 +294,17 @@
       "copyContractRef": "copy:a0a088e2470d02af6e329397dde772ad3c6b9ea4b14957993ca1ce3014385902",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/webcam-vs-phone-camera-recording/",
+      "contentKey": "webcam-vs-phone-camera-recording",
+      "role": "compare",
+      "title": "Webcam Recorder vs Phone Camera: Which Is Better?",
+      "description": "Compare recording with a webcam in the browser and on a phone camera: setup, file transfer, retakes, and a pre-recording checklist.",
+      "index": true,
+      "navLabel": "Webcam vs phone",
+      "lastModified": "2026-12-28",
+      "canonical": "/webcam-vs-phone-camera-recording/"
     }
   ],
   "nav": [
@@ -321,6 +332,10 @@
         {
           "label": "Record Online",
           "href": "/record-video-online/"
+        },
+        {
+          "label": "Webcam vs phone",
+          "href": "/webcam-vs-phone-camera-recording/"
         }
       ]
     }
@@ -1869,6 +1884,10 @@
         {
           "label": "Record Online",
           "href": "/record-video-online/"
+        },
+        {
+          "label": "Webcam vs phone",
+          "href": "/webcam-vs-phone-camera-recording/"
         }
       ]
     },
@@ -1909,6 +1928,7 @@
   ],
   "footerNote": "Recordings are processed on your own device; nothing is uploaded. Webcam Recorder is an independent site and is not affiliated with any camera, browser or video platform it names. Prices are in USD and exclude tax where applicable.",
   "contactEmail": "hello@webcam-recorder.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1916,7 +1936,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-3X61B9D3CZ",
     "clarity": "zxkk1tbn5d",

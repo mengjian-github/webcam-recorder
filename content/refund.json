@@ -25,6 +25,10 @@
     {
       "question": "When does cancellation take effect?",
       "answer": "Immediately for the next charge: no further payment is taken after you cancel. The Pro tools themselves stay available until the end of the period you already paid for, so you lose nothing you paid for."
+    },
+    {
+      "question": "Can I record without a paid plan?",
+      "answer": "Yes. Recording in the browser is free and needs no account; the free tools stay on your device whether or not you subscribe. If you are choosing between a webcam and a phone, the [webcam vs phone camera guide](/webcam-vs-phone-camera-recording/) covers setup, transfer and retakes."
     }
   ],
   "schema": {

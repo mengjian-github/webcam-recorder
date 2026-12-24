@@ -1,0 +1,99 @@
+{
+  "title": "Webcam Recorder vs Phone Camera: Which Is Better?",
+  "description": "Compare recording with a webcam in the browser and on a phone camera: setup, file transfer, retakes, and a pre-recording checklist.",
+  "h1": "Webcam Recorder vs Phone Camera: Which Should You Record With?",
+  "heroText": "For a fixed shot at your desk and quick retakes, use a webcam with [Webcam Recorder](/). For portable angles or the better optics of your phone's rear camera, use the phone. The deciding difference is often not image quality: it is whether you want the recording to be immediately downloadable on the computer you will send it from. You can [record video online](/record-video-online/) directly in the browser, then replay and download the take without moving it from another device. If you are unsure which camera and microphone to trust, [test your camera](/webcam-test/) or [test your microphone](/microphone-test/) before you commit to a full take.",
+  "ctas": [
+    {
+      "label": "Record with my webcam",
+      "href": "/record-video-online/",
+      "primary": true
+    },
+    {
+      "label": "Test my webcam first",
+      "href": "/webcam-test/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "comparison",
+      "title": "Setup, file transfer and retakes compared",
+      "body": "The fastest choice comes from your shooting position and where the finished file needs to go. Use this comparison as the starting point, then weigh the situations in the next two sections.\n\n| Decision point | Webcam Recorder in the browser | Phone camera |\n| --- | --- | --- |\n| Setup | Open the page, allow camera and microphone access, choose your devices and record. | Open the camera app and position the phone; check storage and how the app saves clips. |\n| Getting the file onto a computer for sending | Download the finished take locally to that computer, ready to attach or play back. | Transfer it from phone to computer through a cable, wireless sync or a file-sharing service, unless you send it directly from the phone. |\n| Redoing a take | Replay in the page, discard what you do not want and record again in the same setup. | Start another clip in the camera app; review and delete unwanted clips among the rest of your library. |\n| Best fit | A stationary, repeatable shot with a direct path to a local file. | A shot that needs movement, a different viewpoint or the rear camera. |",
+      "items": [
+        {
+          "title": "Choose browser recording when delivery is the bottleneck",
+          "body": "The browser workflow is strongest when the final task is simply: record, check, download and send. There is no camera roll to sort through and no phone-to-computer handoff to troubleshoot."
+        },
+        {
+          "title": "Choose the phone when the shot itself is the problem",
+          "body": "A desk camera cannot easily become an overhead, low or doorway shot without awkward mounts. A phone can move to those positions quickly, and you can frame the scene while holding or placing it there."
+        }
+      ]
+    },
+    {
+      "id": "when-webcam-helps",
+      "title": "When a desktop webcam workflow helps",
+      "body": "Pick the webcam when the camera should stay put and you need to judge yourself while you work. A fixed desk position keeps your framing consistent between attempts, which matters for a job-application answer, a course introduction or a short client update. The preview on a larger monitor is easier to read than a small phone screen: check headroom, eye line and whether anything distracting sits behind you before recording.\n\nKeyboard access also helps once you have rehearsed. You can control the recording without leaning toward a screen or reaching off camera, which reduces the small position changes that ruin otherwise good takes. When you stop, playback stays part of the same workflow. A take that sounds rushed or has a bad opening can be redone immediately, and the keeper goes straight to a local download.\n\nThis is also the lower-friction option for repeated deliveries. Recording in Webcam Recorder is free, with no sign-up and no watermark. Paid Pro features concern local editing such as trimming and brand overlays, not the ordinary recording and download task."
+    },
+    {
+      "id": "when-phone-helps",
+      "title": "When a phone camera helps",
+      "body": "The phone wins when lens quality or camera position matters more than transfer convenience. Its rear-camera lens is usually the one to prefer over the front-facing selfie camera for a planned shot, provided you can monitor framing or take a test clip first. Do not assume the phone's specs automatically produce a better result: a clean lens, steady placement and light on your face still decide a great deal.\n\nPortability is the other clear advantage. You can record a demonstration from above a workbench, place the camera at seated eye level in a room without a desk, or shoot from a narrow spot where a laptop will not fit. Built-in stabilization is especially useful for a handheld shot while you walk or turn with the subject; a webcam on a desk offers stability by staying still, not by compensating for movement.\n\nBudget for the handoff before you choose this route. If the recipient expects an email attachment from your laptop, confirm that your phone-to-computer method preserves the original clip and gives it a filename you can recognize."
+    },
+    {
+      "id": "test-before-recording",
+      "title": "Test the camera and microphone before a full take",
+      "body": "Test on the device and in the browser you will actually record with. A successful check on your phone does not prove that the webcam or microphone connected to your computer works. Start with the site's [webcam test](/webcam-test/), then run the [microphone test](/microphone-test/). Both ask for access when you start them, and you can use the frame capture and sound playback to catch problems that a quick glance misses.\n\n**Worked example: a job-application answer from a laptop.** Suppose you choose a fixed desk shot. On the webcam test, select the intended camera rather than leaving an unexpected device selected. Press start, allow access, and read the preview's actual resolution and mirror label. Turn so the light falls on your face, then capture a test frame. Inspect it at full size for soft focus, closed-eyes expressions are irrelevant in a still, but glasses glare, a tilted camera and cluttered background edges show up clearly. Next, open the microphone test and speak at the volume you plan to use. Watch the live level response and play back the short sample, listening for room echo or a fan rather than judging only by the meter.\n\nOnly after both checks look and sound right should you open the recorder. Record a short answer with a clear beginning and end, stop, and watch it back with sound. Check three things in this order: can you be heard without strain, is your face lit and in focus, and does your framing stay consistent? If all three pass, record the full answer in the same position. If not, fix one variable and repeat the short clip instead of redoing a long take.\n\nLikely failures have direct checks. If access was denied, use the browser's address-bar camera or microphone control to allow it, then start again. If the camera is busy, fully close the video-call app or another tab using it. A missing desktop camera needs to be plugged in and recognized before refresh. For a dark picture, move the light rather than only increasing screen brightness. Leave recording or close the page when finished so the camera is released."
+    },
+    {
+      "id": "local-recording-facts",
+      "title": "What stays local when you record in the browser",
+      "body": "Recording happens in your browser on your own device. Video and audio are not uploaded as part of recording, and the file you download is produced locally. This is different from sending that downloaded file to someone later: once you attach it to an email or place it in a cloud folder, your chosen delivery service handles it.\n\nThe download's extension matches the recording's real encoding rather than being renamed to look like a different format. Keep that extension when you save or rename the file. Changing only the ending does not convert the media and can make playback fail. If a recipient cannot open the clip, first test it yourself in a current media player and confirm the file name and extension are intact; do not assume a misleading extension proves what is inside."
+    },
+    {
+      "id": "pre-recording-checklist",
+      "title": "A practical checklist before the full take",
+      "body": "Run this list whether you choose the browser or the phone. Stop at the first failure and fix it before adding the next variable.",
+      "items": [
+        {
+          "title": "Lighting",
+          "body": "Put the main light in front of you and slightly to one side, not directly behind you. Check that your face is brighter than the background and that glasses do not reflect a window or lamp."
+        },
+        {
+          "title": "Framing",
+          "body": "Place the lens near eye level and leave a little space above your head. Keep the camera stationary for a direct address, and remove bright or moving distractions from the background."
+        },
+        {
+          "title": "Microphone check",
+          "body": "Select the microphone you intend to use, then listen to a recorded sample rather than trusting a level meter alone. Move the microphone closer or reduce competing noise if your voice sounds distant."
+        },
+        {
+          "title": "Short test clip",
+          "body": "Record a few complete sentences, including the gesture or movement you plan to make. Watch the whole clip with sound, confirm the saved file plays, and only then do the full take."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I record vertically or horizontally?",
+      "answer": "Match the place where the video will be watched. Horizontal suits a wide player or a desk setup with background context; vertical suits a phone-first feed or a submission form that specifies it. Check the recipient's instructions first, because changing orientation after recording means either cropping or adding empty space."
+    },
+    {
+      "question": "Can I combine separate takes into one video on Webcam Recorder?",
+      "answer": "The recorder is built for recording, replaying and downloading individual clips, not assembling a multi-clip edit. If you need to join takes or cut between angles, finish each clip cleanly and combine them in a separate editing tool before delivery."
+    },
+    {
+      "question": "What if I need to trim the start or add branding?",
+      "answer": "Ordinary downloads remain available without those extras. Trimming and brand overlays belong to the paid Pro editing features, so choose them only when your delivery needs more than a clean, ready-to-send take."
+    },
+    {
+      "question": "Can Webcam Recorder capture my screen and webcam together?",
+      "answer": "No. It records from your camera and microphone; screen capture is outside its scope. If you need to show slides or software while presenting, a screen-recording tool is the appropriate workflow."
+    },
+    {
+      "question": "Does the device's mirror preview mean the saved video is backwards?",
+      "answer": "Not necessarily. A preview can be mirrored to feel natural to you while the output orientation is handled differently. Verify by recording a short clip containing text or an asymmetric gesture, then playing the saved file rather than judging only the live preview."
+    }
+  ]
+}
