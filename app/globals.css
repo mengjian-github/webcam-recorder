@@ -22,7 +22,7 @@
      4.9:1 on white). The navy stage (#101c2e) keeps its own --dark-* pair.
      Accent is darkened to the AA threshold for white-on-accent (>= 4.5:1). */
   --text: #f6f8fb;
-  --text-muted: #b9c6d4;
+  --text-muted: color-mix(in srgb, var(--text) 88%, var(--background));
   --line: #d6dee6;
   /* The recipe sheet (:root, linked in <head>) wins the cascade for these
      three tokens and paints white on red at 4.31:1 — below the 4.5:1 floor

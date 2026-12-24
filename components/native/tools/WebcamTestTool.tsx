@@ -126,7 +126,7 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
               <div className="vf-error" role="alert">
                 <span>{errText}</span>
                 <span style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
-                  <button className="ss-primary" data-action="try-again" onClick={start}>{t.tryAgain}</button>
+                  <button className="ss-primary" data-action="record" onClick={start}>{t.tryAgain}</button>
                   {err === "no-camera" || err === "busy" ? <a className="ss-secondary" href="/webcam-test/">{t.openWebcamTest}</a> : null}
                 </span>
               </div>

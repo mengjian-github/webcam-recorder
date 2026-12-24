@@ -25,6 +25,18 @@ function pickMime(): string | null {
   return MIME_CANDIDATES.find((m) => MediaRecorder.isTypeSupported(m)) ?? null;
 }
 
+// Refused permission and a missing or busy camera are distinct conditions, so
+// the error keeps the camera's own words instead of falling into the demo.
+function classifyMediaError(e: unknown): "denied" | "no-camera" | "busy" {
+  const err = e as { name?: string; message?: string; messageText?: string };
+  const name = String(err?.name || "");
+  const message = String(err?.message || err?.messageText || "").toLowerCase();
+  if (name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError") return "denied";
+  if (name === "NotFoundError" || name === "DevicesNotFoundError" || name === "OverconstrainedError") return "no-camera";
+  if (name === "NotReadableError" || name === "TrackStartError" || name === "AbortError" || message.includes("could not start video source") || message.includes("in use") || message.includes("could not be found") || message.includes("no camera")) return "busy";
+  return "no-camera";
+}
+
 function extFor(mime: string): string {
   if (mime.includes("mp4")) return "mp4";
   if (mime.includes("webm")) return "webm";
@@ -158,10 +170,11 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       setDemo(false);
       setDims({ w: s.width ?? w, h: s.height ?? h });
       setPhase("preview");
-    } catch {
-      // No camera or permission refused: fall back to a local canvas demo stream
-      // so the full preview / countdown / record / download flow still works.
-      startDemo();
+    } catch (e) {
+      // No camera, a busy camera or permission refused: say which one happened
+      // instead of hiding it behind the local canvas demo.
+      setErr(classifyMediaError(e));
+      setPhase("idle");
     }
   }, [camera, micOn, microphone, resolution, startDemo, stopEverything]);
 

@@ -178,7 +178,11 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
             {phase === "idle" ? (
               <PrimaryAction className="primary" data-jtbd-action="start-test" onClick={start}>{t.mtStart}</PrimaryAction>
             ) : null}
-            {phase === "running" ? <button className="ss-secondary" data-action="record-sample" onClick={recordSample}>{t.recordSample}</button> : null}
+            {phase === "running" || phase === "recording" ? (
+              <button className="ss-secondary" data-action="record-sample" onClick={recordSample} disabled={phase === "recording"}>
+                {phase === "recording" ? formatMessage(t.recordingSample, { s: SAMPLE_SECONDS - sampleSecs, total: SAMPLE_SECONDS, level }) : t.recordSample}
+              </button>
+            ) : null}
             {phase === "running" || phase === "recording" || phase === "recorded" || phase === "playing" || phase === "paused" ? (
               <button className="ss-secondary" data-action="stop-mic" onClick={stopTest}>{t.mtStop}</button>
             ) : null}
