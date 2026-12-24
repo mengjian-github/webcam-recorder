@@ -240,7 +240,7 @@ details > summary { cursor: pointer; }
   font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em;
   padding: 4px 9px; border-radius: 6px; font-variant-numeric: tabular-nums;
 }
-.vf-chip-tl { top: 12px; left: 24px; display: inline-flex; align-items: center; gap: 7px; }
+.vf-chip-tl { top: 12px; left: 24px; display: inline-flex; align-items: center; gap: 7px; max-width: calc(100% - 220px); flex-wrap: wrap; }
 .vf-chip-tr { top: 12px; right: 24px; }
 .vf-chip-bl { bottom: 12px; left: 24px; }
 .vf-chip-br { bottom: 12px; right: 24px; }

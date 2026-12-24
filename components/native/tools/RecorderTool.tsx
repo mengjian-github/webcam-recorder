@@ -286,7 +286,7 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       {phase === "recording" || phase === "paused" ? (
         <span className="vf-chip vf-chip-tl vf-rec"><i aria-hidden="true" /> {phase === "paused" ? t.recordingPaused : t.recordingLabel} {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span>
       ) : (
-        <span className="vf-chip vf-chip-tl">{demo ? formatMessage(t.demoNote, { w: 1280, h: 720 }) : formatMessage(t.previewNote, { mirror: mirror === "mirrored" ? t.mirrored : t.straight, w: dims.w, h: dims.h })}</span>
+        <span className="vf-chip vf-chip-tl">{formatMessage(t.previewNote, { mirror: mirror === "mirrored" ? t.mirrored : t.straight, w: dims.w, h: dims.h })}</span>
       )}
       <span className="vf-chip vf-chip-tr">{dims.w} x {dims.h}</span>
       <span className="vf-chip vf-chip-bl">{micOn === "on" ? `${t.micToggle} ${t.micOn.toLowerCase()}` : t.micOffNote}</span>

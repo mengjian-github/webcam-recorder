@@ -10,7 +10,7 @@
 // count is acknowledged and dropped. Events from an automated browser arrive
 // with props.probe = 1 (set in-page) and are likewise not counted.
 
-const NAME = /^[a-z][a0-9_]{0,39}$/;
+const NAME = /^[a-z][a-z0-9_]{0,39}$/;
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
