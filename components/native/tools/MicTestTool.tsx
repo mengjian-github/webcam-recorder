@@ -140,12 +140,12 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
     : "idle";
 
   const status =
-    phase === "running" ? t.micRunning
-    : phase === "recording" ? formatMessage(t.recordingSample, { s: sampleSecs, total: SAMPLE_SECONDS })
+    phase === "running" ? formatMessage(t.micRunning, { level })
+    : phase === "recording" ? formatMessage(t.recordingSample, { s: sampleSecs, total: SAMPLE_SECONDS, level })
     : phase === "recorded" ? formatMessage(t.sampleLength, { s: SAMPLE_SECONDS })
-    : phase === "playing" ? t.micPlaying
-    : phase === "paused" ? t.micPaused
-    : t.micIdle;
+    : phase === "playing" ? formatMessage(t.micPlaying, { level })
+    : phase === "paused" ? formatMessage(t.micPaused, { level })
+    : formatMessage(t.micIdle, { level });
 
   return (
     <div data-capability="microphone-test" data-operation="test" data-state={state}>
@@ -171,14 +171,10 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
           {errText ? (
             <div className="vf-error" role="alert">
               <span>{errText}</span>
-              <span style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
-                <button className="ss-primary" data-action="try-again" onClick={start}>{t.tryAgain}</button>
-                {err === "no-mic" ? <a className="ss-secondary" href="/microphone-test/">{t.openMicTest}</a> : null}
-              </span>
             </div>
           ) : null}
 
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", flexDirection: "column" }}>
             {phase === "idle" ? (
               <PrimaryAction className="primary" data-jtbd-action="start-test" onClick={start}>{t.mtStart}</PrimaryAction>
             ) : null}
@@ -193,6 +189,19 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
               {level > 0 ? ` · ${t.inputLevel}: ${level}%` : ""}
             </p>
             {err ? <span className="tool-status" data-tool-output="" role="alert" style={{ margin: 0 }}>{errText}</span> : null}
+          </div>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center", alignItems: "center" }}>
+            {errText ? (
+              <>
+                <button className="ss-primary" data-action="try-again" onClick={start}>{t.tryAgain}</button>
+                {err === "no-mic" ? <a className="ss-secondary" href="/microphone-test/">{t.openMicTest}</a> : null}
+              </>
+            ) : (
+              <p className="tool-status" data-tool-output="" style={{ margin: 0 }}>
+                {status}
+                {level > 0 ? ` · ${t.inputLevel}: ${level}%` : ""}
+              </p>
+            )}
           </div>
           <p className="tool-note" style={{ margin: 0 }}>{t.micPrivacyNote}</p>
         </div>
