@@ -95,6 +95,18 @@ main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
 }
 .skip-link:focus { left: 0; }
 
+/* ---------- steps ---------- */
+/* The numbered how-to steps (ol.ss-steps): each item is a bold phrase plus a
+   one-sentence body, so it needs room to read as its own point (0.4em, the
+   smallest gap of the spacing scale) and a scannable stack rather than a wall
+   (post-launch: "1 list of long items is packed … 0px between them at 18px").
+   The kit owns widths, the page grid and the spacing tokens; this rule only
+   gives the site's own list its rhythm. */
+ol.ss-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4em; }
+ol.ss-steps > li { text-wrap: pretty; }
+ol.ss-steps > li > strong { display: block; font-size: var(--step-1, 1.2em); font-family: var(--font-display); }
+ol.ss-steps > li > p { margin: 0.1em 0 0; }
+
 /* ---------- chrome ---------- */
 
 .ss-header { background: var(--background); color: var(--dark-ink); }

@@ -33,23 +33,23 @@
       "steps": [
         {
           "title": "Press the button and allow access",
-          "body": "Your browser shows a permission prompt asking to use your microphone. Choose Allow. This site records only while you run the test, and the audio never leaves your device — the same privacy rule the [recorder on the home page](/) follows."
+          "body": "Choose Allow in the browser prompt; the meter appears. Your audio never leaves the device."
         },
         {
           "title": "Pick your microphone",
-          "body": "If you have more than one input — a laptop mic, a headset, a USB condenser — the test lists each one by name. Select the one you plan to use; Windows and macOS sometimes set a different default than you expect, which is the most common reason a call records the wrong mic."
+          "body": "Every input is listed by name — and the OS default is often the wrong one, the usual reason a call records the wrong mic."
         },
         {
           "title": "Speak and watch the meter",
-          "body": "Talk at the volume and distance you will actually use. A healthy mic pushes the meter well up in normal speech and only touches the top at loud peaks. A meter that barely moves at your usual speaking distance points to a gain setting or a placement problem, not a broken mic."
+          "body": "Talk at your normal volume. A healthy mic sits well up the meter and touches the top only at peaks."
         },
         {
           "title": "Play back the sample",
-          "body": "When the short sample is ready, play it. Listen for clarity, hum, hiss and clipping. This is the moment you catch the problems your own ears at your own desk never hear: fans, an open window, a low battery warning in a wireless headset."
+          "body": "Listen for hum, hiss and clipping — the problems your own ears at your own desk never hear."
         },
         {
           "title": "Test with headphones if you can",
-          "body": "Play the sample through headphones. Speakers playing your playback while the mic stays live create echo, and headphones rule that out. On this site the live monitor stays muted during a test or a recording so your speakers never feed back into the mic in the first place."
+          "body": "Speakers playing your playback while the mic is live create echo; headphones rule that out. The live monitor stays muted here."
         }
       ]
     },

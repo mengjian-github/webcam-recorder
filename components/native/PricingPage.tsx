@@ -61,7 +61,7 @@ export default function PricingPage({ content }: { content: PageContent }) {
           id="try-free-first"
           title="Not sure yet? Record first"
           line="Recording and downloading a watermark-free video are free — Pro only matters once you cut a take."
-          action={<a className="ss-button ss-primary" href="/">Record a video now</a>}
+          action={<a className="ss-button ss-primary" href="/">Start camera preview</a>}
         />
       </main>
       <SiteFooter config={siteConfig} />

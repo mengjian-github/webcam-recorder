@@ -20,7 +20,7 @@ export default function RecordVideoOnlinePage({ content }: { content: PageConten
           id="try-recorder"
           title="Make another recording"
           line="Everything runs on your device — your footage never leaves it."
-          action={<a className="ss-button ss-primary" href="#recorder">Record a new video</a>}
+          action={<a className="ss-button ss-primary" href="#recorder">Start camera preview</a>}
         />
       </main>
       <SiteFooter config={siteConfig} />

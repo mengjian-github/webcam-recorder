@@ -44,88 +44,21 @@
       ]
     },
     {
-      "id": "private-by-design",
-      "title": "Your video never leaves your device",
-      "body": "The recording happens inside your own browser. Your camera and microphone feed is not uploaded anywhere: there is no server holding your video, and nothing about it goes into analytics.",
-      "items": [
-        {
-          "title": "Standard browser technology",
-          "body": "The recorder uses getUserMedia and the browser's built-in MediaRecorder interface, the same open web APIs documented by MDN. No plugin or desktop app is involved. [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/MediaRecorder)"
-        },
-        {
-          "title": "Tracks are released when you finish",
-          "body": "When you stop recording, switch cameras or leave the page, the camera and microphone are switched off at the browser level, and the temporary preview links are dropped."
-        },
-        {
-          "title": "Test without a camera",
-          "body": "A clearly labeled canvas sample recording lets you try the full record-and-download flow even when no camera is connected or permission is denied."
-        }
-      ]
-    },
-    {
-      "id": "honest-formats",
-      "title": "A file that actually plays",
-      "body": "The download's extension always matches the encoding your browser really produced. If your browser writes WebM, you get a .webm file that plays in modern browsers and most players, never a mislabeled copy that refuses to open.",
-      "items": [
-        {
-          "title": "Checked before recording starts",
-          "body": "Before the record button does anything, the tool asks the browser which recording formats it genuinely supports and records in one of them."
-        },
-        {
-          "title": "Keep audio in sync",
-          "body": "The sound track stays aligned with the picture from the first frame to the last, and the live monitor is muted while you record so you never hear an echo."
-        }
-      ]
-    },
-    {
-      "id": "mirror-preview",
-      "title": "A preview you can trust",
-      "body": "You see exactly what the recording will look like before you press record.",
-      "items": [
-        {
-          "title": "Mirror preview, clearly labeled",
-          "body": "The preview is mirrored, the way you expect from a mirror, and the on-screen label tells you when mirroring is on, so nothing about left and right surprises you."
-        },
-        {
-          "title": "Your real resolution",
-          "body": "The tool shows the actual width and height your camera delivers and lists the resolutions it can switch to, so you know what you are getting before you record."
-        }
-      ]
-    },
-    {
       "id": "what-free-and-pro-cover",
       "title": "Free where it matters",
-      "body": "Recording, replay, retake and the watermark-free download are free with no sign-up and no stated cap on this site, and Pro never locks a take you already made. Competitors put a daily cap and a file-size cap on their free plans: webcamera.io limits its free tier to 5 files a day and 500 MB per file, as of 23 Dec 2026. [webcamera.io pricing](https://webcamera.io/pricing)",
-      "items": [
-        {
-          "title": "Pro: the finishing touches",
-          "body": "Pro adds local production tools that run on your device: trim the shaky first seconds off a take, or add a text or image brand overlay before export. The normal download stays free either way."
-        },
-        {
-          "title": "No paywall on the recording itself",
-          "body": "Pro never locks the video you just made behind a payment. You record and download free; Pro is only for the extra polish step."
-        }
-      ]
+      "body": "Recording, replay, retake and the watermark-free download are free with no sign-up and no stated cap on this site, and Pro never locks a take you already made. Competitors put a daily cap and a file-size cap on their free plans: webcamera.io limits its free tier to 5 files a day and 500 MB per file, as of 23 Dec 2026. [webcamera.io pricing](https://webcamera.io/pricing) Pro's local finishing tools — trimming a take and a text or image brand overlay — are listed with their prices on the [pricing page](/pricing/).",
+      "items": []
     },
     {
       "id": "check-your-gear-first",
       "title": "Make sure your gear is ready",
       "body": "Two quick test pages let you confirm your camera and microphone before the take that counts, each with its own live tool. Start with the [webcam test](/webcam-test/) or the [microphone test](/microphone-test/).",
-      "items": [
-        {
-          "title": "Webcam test",
-          "body": "See your camera's live picture at its real resolution and grab a test frame in seconds."
-        },
-        {
-          "title": "Microphone test",
-          "body": "Watch your input level move while you speak, then play back a short sample to confirm the mic sounds right."
-        }
-      ]
+      "items": []
     },
     {
       "id": "start-recording",
       "title": "Ready when you are",
-      "body": "Scroll up, allow the camera, and press record."
+      "body": "Scroll up and press **Start camera preview**, allow the camera, and press record."
     }
   ],
   "faq": [
