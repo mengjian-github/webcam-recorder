@@ -203,7 +203,7 @@ details > summary { cursor: pointer; }
 
 .vf {
   position: relative; width: 100%; aspect-ratio: 16 / 9;
-  background: var(--screen); border-radius: 10px; overflow: hidden;
+  background: #f4f7fa; border-radius: 10px; overflow: hidden;
   border: 1px solid var(--dark-line);
 }
 .vf video, .vf canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

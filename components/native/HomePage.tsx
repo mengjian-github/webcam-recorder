@@ -24,7 +24,7 @@ export default function HomePage({ content }: { content: PageContent }) {
           id="start-recording-now"
           title="Record a video now"
           line="Your camera, your browser, your file — nothing is uploaded anywhere."
-          action={<a className="ss-button ss-primary" href="#recorder">Start recording</a>}
+          action={<a className="ss-button ss-primary" href="#recorder">Start camera preview</a>}
         />
       </main>
       <SiteFooter config={siteConfig} />

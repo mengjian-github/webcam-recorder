@@ -134,9 +134,9 @@ const primary = {
 
   // Microphone test extras
   micRunning: "Microphone test running · Input level {level}%",
-  micIdle: "Idle · Input level {level}% · the test runs in your browser. Nothing you say or record is uploaded.",
+  micIdle: "Idle · Input level {level}% · the test runs in your browser.",
   micPlaying: "Playing your sample · Input level {level}%",
-  micPaused: "Paused · Input level {level}% · the test runs in your browser. Nothing you say or record is uploaded.",
+  micPaused: "Paused · Input level {level}% · the test runs in your browser.",
   meterLabel: "Input level meter",
   micPrivacyNote: "The test runs in your browser. Nothing you say or record is uploaded.",
   errMicUnsupported: "This browser cannot open a microphone. Try Chrome, Edge or another Chromium browser.",

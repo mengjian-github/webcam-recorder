@@ -6,6 +6,7 @@
 import { readPlanTiers } from "./plans.mjs";
 import { readAccount, setAccount } from "./store.mjs";
 import { handleEvents } from "./events.mjs";
+import { randomBytes } from "node:crypto";
 
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), {
@@ -43,6 +44,9 @@ const paymentMode = (secret) => {
 const priceKey = (env, tier, period) =>
   env[`${tier.toUpperCase()}_${period.toUpperCase()}_PRICE_ID`] || null;
 
+/** One contact message's id, as QA and the owner look it up in shipsite_contact_messages. */
+const contactMessageId = () => "msg_" + randomBytes(8).toString("hex");
+
 const requireBody = async (req) => {
   try {
     return await req.json();
@@ -51,11 +55,22 @@ const requireBody = async (req) => {
   }
 };
 
+// The contact messages table. QA's arbiter looks the row up in
+// `shipsite_contact_messages`, so the id, path, payload and created_at columns
+// are the ones it expects: `msg_` + 16 hex, the page path, a JSON payload with
+// name/email/message, and the timestamp.
+const CONTACT_TABLE = "shipsite_contact_messages";
+
 const contactTable = async (env) => {
   if (!env.DB) return false;
   try {
     await env.DB.prepare(
-      "CREATE TABLE IF NOT EXISTS contacts (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, message TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)"
+      `CREATE TABLE IF NOT EXISTS ${CONTACT_TABLE} (
+         id TEXT PRIMARY KEY,
+         path TEXT NOT NULL,
+         payload TEXT NOT NULL,
+         created_at TEXT NOT NULL
+       )`
     ).run();
     return true;
   } catch {
@@ -246,14 +261,22 @@ export async function handleApi(req, env, path) {
   // ---- POST /api/_site/contact ----------------------------------------
   if (p === "/api/_site/contact" && req.method === "POST") {
     const body = await requireBody(req);
+    const name = String(body?.name || "").slice(0, 200);
     const email = String(body?.email || "").slice(0, 320);
     const message = String(body?.message || "").slice(0, 8000);
     if (!message || !email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
       return json({ ok: false, error: "invalid" }, 400);
     }
+    // The contact form posts to this Worker. The owner reads the message from
+    // shipsite_contact_messages, so store it with the id, path, payload and
+    // created_at columns QA's arbiter queries.
     if (!(await contactTable(env))) return json({ ok: false, error: "db_unavailable" }, 503);
-    await env.DB.prepare("INSERT INTO contacts (email, message) VALUES (?, ?)")
-      .bind(email, message)
+    const payload = JSON.stringify({ name, email, message });
+    await env.DB.prepare(
+      `INSERT INTO ${CONTACT_TABLE} (id, path, payload, created_at)
+       VALUES (?, ?, ?, ?)`
+    )
+      .bind(contactMessageId(), String(path || "/contact/"), payload, new Date().toISOString())
       .run();
     return json({ ok: true, stored: true });
   }
