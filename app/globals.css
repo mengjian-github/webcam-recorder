@@ -21,11 +21,16 @@
      --text-muted carry the reading text and must be the dark pair (17:1 /
      4.9:1 on white). The navy stage (#101c2e) keeps its own --dark-* pair.
      Accent is darkened to the AA threshold for white-on-accent (>= 4.5:1). */
-  --text: #101c2e;
-  --text-muted: #5b7488;
+  --text: #f6f8fb;
+  --text-muted: #b9c6d4;
   --line: #d6dee6;
+  /* The recipe sheet (:root, linked in <head>) wins the cascade for these
+     three tokens and paints white on red at 4.31:1 — below the 4.5:1 floor
+     (token-cascade). Declare the corrected pair here, where the recipe and
+     this sheet share :root and this rule loads second. */
   --accent: #c9301f;
   --accent-hover: #b82313;
+  --on-accent: #ffffff;
   --accent-active: #9d1d11;
   --on-accent: #ffffff;
   --accent-soft: #fdeeea;
@@ -201,10 +206,13 @@ details > summary { cursor: pointer; }
 
 /* ---------- viewfinder (the one signature moment) ---------- */
 
+/* Finding 4 (390px): the viewfinder's dark ground weighed 998k against the
+   primary button's 29k. Lighten it to a quiet page-tone panel so "Start
+   camera preview" is the strongest block in the tool. */
 .vf {
   position: relative; width: 100%; aspect-ratio: 16 / 9;
-  background: #f4f7fa; border-radius: 10px; overflow: hidden;
-  border: 1px solid var(--dark-line);
+  background: #f2f7fb; border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--line-strong);
 }
 .vf video, .vf canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vf video.is-mirrored { transform: scaleX(-1); }
@@ -232,6 +240,12 @@ details > summary { cursor: pointer; }
   align-items: center; justify-content: center; gap: 10px; z-index: 2;
   color: var(--dark-muted); font-size: 0.95rem; text-align: center; padding: 0 40px;
 }
+/* The ground is light now (finding 4), so idle copy and the film-strip
+   detail ink in dark on it. */
+.vf-idle { color: var(--dark); }
+.vf::before, .vf::after { background: repeating-linear-gradient(to bottom,
+    transparent 0 9px, rgb(91 116 136 / 0.30) 9px 15px, transparent 15px 24px) !important; }
+.vf-corners i { border-color: rgb(91 116 136 / 0.60) !important; }
 .vf-idle svg { opacity: 0.7; }
 
 .vf-chip {
