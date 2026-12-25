@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-25 · On this site, only wire the sign-in, payment and worker/D1 configuration the operator specified; create no new pages and leave pricing unchanged. — owner's words: "never create pages or change pricing, and set the verified isolated preview and production D1 bindings and worker-first API handling in wrangler.toml." — examples, not rules: never create pages; change pricing — why: The change is a wiring and configuration pass, not a content or pricing change. (from owner)
 
 ## Never do
 _(none yet)_
@@ -17,8 +17,15 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-- 2026-12-24 · QA keeps finding: route-4:jtbd-e2e-failed:tool-spec:webcam-recorder:sample:preview-and-record:acceptance_failed:webcam-recorder:preview-and-record: click "[data-action=record]": nothing on the page matches it, 10 s after — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_4dafe189-c30-infra-qa)
-- 2026-12-24 · QA keeps finding: real-use-run:webcam-recorder: the tool showed its error state 0.6 s after the start with its inputs ("No camera found. Check that one is connected, then try again — or run the Webcam Test to see what yo — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_7511e64f-ee1-infra-qa)
+- 2026-12-25 · QA keeps finding: route-4:jtbd-e2e-failed:tool-spec:webcam-recorder:sample:preview-and-record:acceptance_failed:webcam-recorder:preview-and-record: click "[data-action=record]": nothing on the page matches it, 10 s after — why: it blocked 6 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 6×] (from run_5d477e40-d82)
+- 2026-12-25 · QA keeps finding: route-4:jtbd-e2e-failed:tool-spec:webcam-recorder:sample:preview-and-record:acceptance_failed:webcam-recorder:preview-and-record: camera_preview_not_ready: no live camera device frame — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_5d477e40-d82)
+- 2026-12-25 · QA keeps finding: real-use-run:webcam-recorder: the tool showed its error state 0.6 s after the start with its inputs ("No camera found. Check that one is connected, then try again — or run the Webcam Test to see what yo — why: it blocked 6 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 6×] (from run_5d477e40-d82)
+- 2026-12-25 · QA keeps finding: real-use-regressed:webcam-recorder:run: the live version's real-use run of this tool passed and this change fails it. Put that run back. — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_5d477e40-d82)
+- 2026-12-25 · QA keeps finding: site-outcome:unreachable: / did not open (navigation timeout) — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_96e05e67-162-infra-qa)
+- 2026-12-25 · QA keeps finding: build-gate:/:tool-sample-failing:webcam-recorder/recover-denied-permission: the built tool does not give what this acceptance sample expects (expected state error, observed none) — the tool shows "click — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_503ba60e-48d-infra-qa)
+- 2026-12-25 · QA keeps finding: build-gate:/:tool-sample-failing:webcam-test/recover-busy-camera: the built tool does not give what this acceptance sample expects (expected state error, observed none) — the tool shows "clicked <button — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_503ba60e-48d-infra-qa)
+- 2026-12-25 · QA keeps finding: build-gate:/:tool-sample-failing:microphone-test/live-meter: the built tool does not give what this acceptance sample expects (contains: expected output to include Input level; saw: 0% Idle The test run — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_503ba60e-48d-infra-qa)
+- 2026-12-25 · QA keeps finding: build-gate:/:tool-sample-failing:microphone-test/record-and-replay-sample: the built tool does not give what this acceptance sample expects (click "[data-action=record-sample]": nothing on the page matc — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_503ba60e-48d-infra-qa)
 
 ## Lessons
 _(none yet)_
