@@ -19,7 +19,9 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { handleApi as handleApiRequest } from "./backend/api.mjs";
+import { handleApi as handleApiRequest, fulfillStripeEvent } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -202,6 +204,15 @@ export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // The platform's sign-in bridge and the owner relay mount first, before
+    // the site's own /api layer, the static asset fallback and any 404. They
+    // answer only their own routes (or a verified relay) and return null for
+    // everything else, so /api/auth/me, /api/auth/logout and /api/pay/webhook
+    // still reach the site's handlers below.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     // The site's own API routes (backend-contract.md): auth, checkout,
     // contact and the analytics receiver. They run before the static asset
     // layer, which knows nothing about /api.
