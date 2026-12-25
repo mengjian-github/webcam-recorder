@@ -20,6 +20,9 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleApi as handleApiRequest } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/pay.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -202,6 +205,21 @@ export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // Platform-owned routes, mounted before every site route (owner-accounts
+    // "Sign-in and sessions"): the broker sign-in receiver answers only the
+    // /api/auth/* paths it owns, and the relay only a signed relay POST;
+    // both return null for everything else, which falls through to the site's
+    // own handlers below. Never fall back on a broker error — a non-null
+    // answer (including a 503) is returned as-is.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
+
     // The site's own API routes (backend-contract.md): auth, checkout,
     // contact and the analytics receiver. They run before the static asset
     // layer, which knows nothing about /api.

@@ -1909,6 +1909,7 @@
   ],
   "footerNote": "Recordings are processed on your own device; nothing is uploaded. Webcam Recorder is an independent site and is not affiliated with any camera, browser or video platform it names. Prices are in USD and exclude tax where applicable.",
   "contactEmail": "hello@webcam-recorder.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1916,7 +1917,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-3X61B9D3CZ",
     "clarity": "zxkk1tbn5d",
