@@ -90,6 +90,11 @@
       }
     },
     {
+      "id": "worked-example",
+      "title": "What Pro actually does — a worked example",
+      "body": "Take a 90-second recording of a mock interview answer. Free, you record it and download it clean. On Pro, the same take becomes a finished clip in three reproducible steps: trim it to the strongest 22 seconds with the trim tool, put a text brand overlay reading your name and title in the lower-left corner, and export — the result is the same file, cut and branded, every time you follow those steps. Nothing about the example is generated or staged: each step runs on your own recording, in your browser, so you can repeat it on the next take. If a plan gets you there and you have a thought to share, tell us through the [contact page](/contact/) — we read every note."
+    },
+    {
       "id": "faq",
       "title": "Billing questions",
       "body": "Answers on charges, cancellation and what happens when you stop paying."
