@@ -8,31 +8,22 @@
    ours. */
 
 :root {
-  --background: #101c2e;
+  /* The page ground is white (the workbench); the navy recording stage keeps
+     its own token (--stage) so one ground pair serves the whole page.
+     --text / --text-muted are the dark pair on white (13.6:1 / 5.6:1);
+     --dark-* is the pale pair on --stage. Accent is darkened to #c9301f so
+     white-on-accent clears 4.5:1 (token-cascade). */
+  --background: #ffffff;
+  --stage: #101c2e;
   --surface: #ffffff;
   --surface-alt: #eef3f7;
-  /* The navy background stays dark (#101c2e) — it is the recording stage —
-     but the shared token pair text-on-surface and muted-on-surface is read
-     against it by the design system's own cascade, so the pair is lifted to
-     the pale on-ground values QA measures (token-cascade): ~11:1 and ~6:1
-     on #101c2e. Where muted is used as ink on white it is given its own
-     light-surface value below (tool-status). */
-  /* Light-surface ink pair: the body background is white, so --text and
-     --text-muted carry the reading text and must be the dark pair (17:1 /
-     4.9:1 on white). The navy stage (#101c2e) keeps its own --dark-* pair.
-     Accent is darkened to the AA threshold for white-on-accent (>= 4.5:1). */
-  --text: #f6f8fb;
-  --text-muted: #b9c6d4;
+  --text: #101c2e;
+  --text-muted: #4e637b;
   --line: #d6dee6;
-  /* The recipe sheet (:root, linked in <head>) wins the cascade for these
-     three tokens and paints white on red at 4.31:1 — below the 4.5:1 floor
-     (token-cascade). Declare the corrected pair here, where the recipe and
-     this sheet share :root and this rule loads second. */
   --accent: #c9301f;
   --accent-hover: #b82313;
   --on-accent: #ffffff;
   --accent-active: #9d1d11;
-  --on-accent: #ffffff;
   --accent-soft: #fdeeea;
   --dark-ink: #e9f0f6;
   --dark-muted: #9db0c2;
@@ -97,7 +88,7 @@ main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
 
 /* ---------- chrome ---------- */
 
-.ss-header { background: var(--background); color: var(--dark-ink); }
+.ss-header { background: var(--stage); color: var(--dark-ink); }
 .ss-header-row { color: var(--dark-ink); }
 .ss-header a { color: var(--dark-ink); text-decoration: none; }
 .ss-header a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
@@ -119,7 +110,7 @@ main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
 }
 .ss-header-cta:hover { background: var(--accent-hover); color: var(--on-accent) !important; text-decoration: none !important; }
 
-.ss-footer { background: var(--background); color: var(--dark-muted); margin-top: 64px; padding: 48px 0 32px; }
+.ss-footer { background: var(--stage); color: var(--dark-muted); margin-top: 64px; padding: 48px 0 32px; }
 .ss-footer h2, .ss-footer h3 { color: var(--dark-ink); font-size: 1.05rem; margin: 0 0 12px; }
 .ss-footer a { color: var(--dark-muted); text-decoration: none; }
 .ss-footer a:hover { color: var(--dark-ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -127,7 +118,7 @@ main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
 
 /* ---------- dark hero stage ---------- */
 
-.band-dark { background: var(--background); color: var(--dark-ink); }
+.band-dark { background: var(--stage); color: var(--dark-ink); }
 .band-dark h1, .band-dark h2, .band-dark h3 { color: #ffffff; }
 .band-dark p { color: var(--dark-ink); }
 .band-dark .muted { color: var(--dark-muted); }
@@ -212,7 +203,7 @@ details > summary { cursor: pointer; }
 .vf {
   position: relative; width: 100%; aspect-ratio: 16 / 9;
   background: #f2f7fb; border-radius: 10px; overflow: hidden;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
 }
 .vf video, .vf canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vf video.is-mirrored { transform: scaleX(-1); }
@@ -238,11 +229,11 @@ details > summary { cursor: pointer; }
 .vf-idle {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 10px; z-index: 2;
-  color: var(--dark-muted); font-size: 0.95rem; text-align: center; padding: 0 40px;
+  color: var(--text-muted); font-size: 0.95rem; text-align: center; padding: 0 40px;
 }
 /* The ground is light now (finding 4), so idle copy and the film-strip
    detail ink in dark on it. */
-.vf-idle { color: var(--dark); }
+.vf-idle { color: var(--text-muted); }
 .vf::before, .vf::after { background: repeating-linear-gradient(to bottom,
     transparent 0 9px, rgb(91 116 136 / 0.30) 9px 15px, transparent 15px 24px) !important; }
 .vf-corners i { border-color: rgb(91 116 136 / 0.60) !important; }
@@ -298,22 +289,17 @@ th { font-family: var(--font-display); font-weight: 600; background: var(--surfa
 .ss-faq-item { border-bottom: 1px solid var(--line); }
 .ss-faq-item summary { font-family: var(--font-display); font-weight: 600; padding: 14px 0; }
 
-.ss-closing { background: var(--background); color: var(--dark-ink); }
+.ss-closing { background: var(--stage); color: var(--dark-ink); }
 .ss-closing h2 { color: #ffffff; }
 .ss-closing .ss-hint, .ss-closing p { color: var(--dark-ink); }
 
 /* ---------- plans ---------- */
 
-.ss-plan { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--surface); }
-.ss-plan[data-featured] { border: 2px solid var(--accent); position: relative; }
-.ss-plan-name { font-size: 1.2rem; margin: 0 0 8px; }
-.ss-plan-amount { font-family: var(--font-display); font-weight: 600; font-size: 2.4rem; }
-.ss-plan-features { margin: 16px 0 0; padding: 0; list-style: none; }
-.ss-plan-features li { padding: 6px 0 6px 26px; position: relative; }
-.ss-plan-features li::before { content: ""; position: absolute; left: 4px; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+/* Plan cards are the kit's (frame.css); only the badge and the checked
+   billing state are site additions. */
 .ss-plan-rec { position: absolute; top: -13px; left: 20px; background: var(--accent); color: var(--on-accent); font-family: var(--font-display); font-weight: 600; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; }
 .ss-plan-periods label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 9px 16px; cursor: pointer; }
-.ss-plan-periods label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.ss-plan-periods label:has(input:checked) { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
