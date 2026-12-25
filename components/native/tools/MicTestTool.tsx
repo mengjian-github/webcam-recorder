@@ -55,13 +55,17 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: mic === "default" ? { echoCancellation: true } : { deviceId: { ideal: mic } } });
       streamRef.current = stream;
-      const ctx = new AudioContext();
-      ctxRef.current = ctx;
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 512;
-      ctx.createMediaStreamSource(stream).connect(analyser);
-      const buf = new Uint8Array(analyser.frequencyBinCount);
-      const tick = () => {
+      // Show the running state as soon as the mic is open; the level meter
+      // setup below must never keep the tool in idle or fail the start.
+      setPhase("running");
+      try {
+        const ctx = new AudioContext();
+        ctxRef.current = ctx;
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 512;
+        ctx.createMediaStreamSource(stream).connect(analyser);
+        const buf = new Uint8Array(analyser.frequencyBinCount);
+        const tick = () => {
         analyser.getByteTimeDomainData(buf);
         let sum = 0;
         for (let i = 0; i < buf.length; i++) {
@@ -75,7 +79,11 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
         rafRef.current = requestAnimationFrame(tick);
       };
       tick();
-      setPhase("running");
+        ctx.resume().catch(() => {});
+      } catch {
+        // The level meter is optional: the running state and the sample
+        // recorder still work without an AudioContext.
+      }
     } catch (e) {
       const name = (e as DOMException).name;
       if (name === "NotAllowedError" || name === "SecurityError") setErr("denied");

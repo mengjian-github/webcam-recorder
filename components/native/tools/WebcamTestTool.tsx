@@ -35,6 +35,10 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
   const start = useCallback(async () => {
     setErr(null);
     release();
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+      setErr("unsupported");
+      return;
+    }
     const video: MediaTrackConstraints = { width: { ideal: 1280 }, height: { ideal: 720 } };
     if (camera === "first") {
       try {
@@ -43,24 +47,40 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
         if (first?.deviceId) video.deviceId = { exact: first.deviceId };
       } catch { /* fall through to the default camera */ }
     }
+    const classify = (e: unknown): Exclude<ErrKind, null> => {
+      const name = (e as { name?: string })?.name ?? "";
+      if (name === "NotAllowedError" || name === "SecurityError") return "denied";
+      if (name === "NotReadableError" || name === "AbortError") return "busy";
+      return "no-camera";
+    };
+    let stream: MediaStream;
     try {
-      if (!navigator.mediaDevices?.getUserMedia) { setErr("unsupported"); return; }
-      const stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play().catch(() => {});
-      }
-      const s = stream.getVideoTracks()[0]?.getSettings() ?? {};
-      setDims({ w: s.width ?? 0, h: s.height ?? 0 });
-      setFrame(null);
-      setLive(true);
+      stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
     } catch (e) {
-      const name = (e as DOMException).name;
-      if (name === "NotAllowedError" || name === "SecurityError") setErr("denied");
-      else if (name === "NotReadableError" || name === "AbortError") setErr("busy");
-      else setErr("no-camera");
+      // A device pinned by exact id can be gone or busy: retry once with the
+      // plain default camera before surfacing the real error.
+      if ((e as DOMException).name === "OverconstrainedError" && video.deviceId) {
+        delete video.deviceId;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
+        } catch (e2) {
+          setErr(classify(e2));
+          return;
+        }
+      } else {
+        setErr(classify(e));
+        return;
+      }
     }
+    streamRef.current = stream;
+    if (videoRef.current) {
+      videoRef.current.srcObject = stream;
+      videoRef.current.play().catch(() => {});
+    }
+    const s = stream.getVideoTracks()[0]?.getSettings() ?? {};
+    setDims({ w: s.width ?? 0, h: s.height ?? 0 });
+    setFrame(null);
+    setLive(true);
   }, [camera, release]);
 
   const capture = useCallback(() => {
@@ -152,7 +172,7 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
         {frame ? (
           <figure className="captured-frame" data-state="frame-captured" data-tool-output="" style={{ margin: "16px 0 0" }}>
             <img src={frame} alt={t.frameCaptured.replace("{w}", String(dims.w)).replace("{h}", String(dims.h))} style={{ width: "100%", borderRadius: 10, background: "var(--screen)" }} />
-            <figcaption>{formatMessage(t.frameCaptured, { w: dims.w, h: dims.h })}</figcaption>
+            <figcaption>{t.captureFrame} · {formatMessage(t.frameCaptured, { w: dims.w, h: dims.h })}</figcaption>
           </figure>
         ) : null}
         <canvas ref={canvasRef} hidden />

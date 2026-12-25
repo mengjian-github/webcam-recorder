@@ -39,13 +39,7 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   const mimeRef = useRef<string>("video/webm");
   const countTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const rafRef = useRef<number>(0);
-  const frameRef = useRef(0);
-  const startTsRef = useRef(0);
-
   const [phase, setPhase] = useState<Phase>("idle");
-  const [demo, setDemo] = useState(false);
   const [err, setErr] = useState<ErrKind>(null);
   const [count, setCount] = useState(3);
   const [seconds, setSeconds] = useState(0);
@@ -58,7 +52,6 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   const [microphone, setMicrophone] = useState("default");
 
   const stopEverything = useCallback(() => {
-    cancelAnimationFrame(rafRef.current);
     if (countTimerRef.current) clearInterval(countTimerRef.current);
     if (tickRef.current) clearInterval(tickRef.current);
     if (recRef.current && recRef.current.state !== "inactive") recRef.current.stop();
@@ -69,71 +62,25 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
 
   useEffect(() => stopEverything, [stopEverything]);
 
-  const startDemo = useCallback(() => {
-    try {
-      const canvas = canvasRef.current;
-      if (!canvas || typeof (canvas as HTMLCanvasElement & { captureStream?: unknown }).captureStream !== "function") throw new Error("captureStream unavailable");
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("2d context unavailable");
-      canvas.width = 1280;
-      canvas.height = 720;
-      frameRef.current = 0;
-      startTsRef.current = performance.now();
-      const draw = () => {
-        frameRef.current += 1;
-        const f = frameRef.current;
-        const now = new Date();
-        ctx.fillStyle = "#111318";
-        ctx.fillRect(0, 0, 1280, 720);
-        const gx = ((performance.now() - startTsRef.current) / 12) % 1680 - 200;
-        const grad = ctx.createLinearGradient(gx, 0, gx + 400, 720);
-        grad.addColorStop(0, "#2563eb");
-        grad.addColorStop(0.5, "#7c3aed");
-        grad.addColorStop(1, "rgba(37,99,235,0)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(gx, 0, 400, 720);
-        ctx.fillStyle = "rgba(255,255,255,0.85)";
-        ctx.font = "600 36px system-ui, sans-serif";
-        ctx.fillText("Demo stream — no camera", 60, 110);
-        ctx.font = "400 28px system-ui, sans-serif";
-        ctx.fillText(now.toTimeString().slice(0, 8), 60, 160);
-        ctx.fillText(`frame ${f} · 1280 x 720 · 30 fps`, 60, 205);
-        rafRef.current = requestAnimationFrame(draw);
-      };
-      draw();
-      const stream = canvas.captureStream(30);
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play().catch(() => {});
-      }
-      setDims({ w: 1280, h: 720 });
-      setDemo(true);
-      setPhase("preview");
-    } catch {
-      setErr("no-camera");
-      setPhase("idle");
-    }
-  }, []);
-
   const startPreview = useCallback(async () => {
     setErr(null);
     setClip(null);
-    setDemo(false);
     stopEverything();
     const [w, h] = resolution.split("x").map(Number);
     const audio: MediaTrackConstraints | boolean =
       micOn === "on" && microphone === "default" ? { echoCancellation: true } : false;
 
-    const hasCamera = (() => {
-      try {
-        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") return false;
-        return true;
-      } catch { return false; }
-    })();
+    const classify = (e: unknown): Exclude<ErrKind, null> => {
+      const name = (e as { name?: string })?.name ?? "";
+      if (name === "NotAllowedError" || name === "SecurityError") return "denied";
+      if (name === "NotFoundError" || name === "OverconstrainedError") return "no-camera";
+      if (name === "NotReadableError" || name === "AbortError") return "busy";
+      return "no-camera";
+    };
 
-    if (!hasCamera) {
-      startDemo();
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+      setErr("no-camera");
+      setPhase("idle");
       return;
     }
 
@@ -155,15 +102,14 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       }
       const vt = stream.getVideoTracks()[0];
       const s = vt?.getSettings() ?? {};
-      setDemo(false);
       setDims({ w: s.width ?? w, h: s.height ?? h });
       setPhase("preview");
-    } catch {
-      // No camera or permission refused: fall back to a local canvas demo stream
-      // so the full preview / countdown / record / download flow still works.
-      startDemo();
+    } catch (e) {
+      // No demo fallback: surface the real camera error to the visitor.
+      setErr(classify(e));
+      setPhase("idle");
     }
-  }, [camera, micOn, microphone, resolution, startDemo, stopEverything]);
+  }, [camera, micOn, microphone, resolution, stopEverything]);
 
   const beginCountdown = useCallback(() => {
     if (!streamRef.current) return;
@@ -281,7 +227,6 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   const viewfinder = (
     <div className="vf" data-state={phase === "done" ? "result" : phase === "idle" ? "empty" : "live"}>
       <video ref={videoRef} className={mirror === "mirrored" ? "is-mirrored" : ""} muted playsInline autoPlay />
-      <canvas ref={canvasRef} width={1280} height={720} hidden aria-hidden="true" />
       <div className="vf-corners" aria-hidden="true"><i /><i /><i /><i /></div>
       {phase === "recording" || phase === "paused" ? (
         <span className="vf-chip vf-chip-tl vf-rec"><i aria-hidden="true" /> {phase === "paused" ? t.recordingPaused : t.recordingLabel} {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span>
