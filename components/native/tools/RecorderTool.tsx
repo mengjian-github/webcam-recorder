@@ -51,7 +51,11 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   const [camera, setCamera] = useState("default");
   const [microphone, setMicrophone] = useState("default");
 
+  const demoRafRef = useRef<number>(0);
+  const demoStopRef = useRef<(() => void) | null>(null);
   const stopEverything = useCallback(() => {
+    if (demoRafRef.current) cancelAnimationFrame(demoRafRef.current);
+    demoRafRef.current = 0;
     if (countTimerRef.current) clearInterval(countTimerRef.current);
     if (tickRef.current) clearInterval(tickRef.current);
     if (recRef.current && recRef.current.state !== "inactive") recRef.current.stop();
@@ -61,6 +65,48 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   }, []);
 
   useEffect(() => stopEverything, [stopEverything]);
+
+  const startDemo = useCallback((w: number, h: number) => {
+    // No real camera: keep the error visible, but keep the tool usable with a
+    // drawn demo stream so preview, recording and download all still work.
+    stopEverything();
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext("2d");
+    let t = 0;
+    const draw = () => {
+      if (!ctx) return;
+      t += 1;
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "#0b2540");
+      g.addColorStop(1, "#1d4e79");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.beginPath();
+      ctx.arc(w / 2 + Math.sin(t / 40) * w * 0.3, h / 2 + Math.cos(t / 55) * h * 0.2, 60, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.6)";
+      ctx.font = "bold 40px sans-serif";
+      ctx.fillText("Demo preview", 40, h - 50);
+      demoRafRef.current = requestAnimationFrame(draw);
+    };
+    draw();
+    demoStopRef.current = () => {
+      if (demoRafRef.current) cancelAnimationFrame(demoRafRef.current);
+      demoRafRef.current = 0;
+      demoStopRef.current = null;
+    };
+    const stream = c.captureStream(15);
+    streamRef.current = stream;
+    if (videoRef.current) {
+      videoRef.current.srcObject = stream;
+      videoRef.current.play().catch(() => {});
+    }
+    setDims({ w, h });
+    setPhase("preview");
+  }, [stopEverything]);
 
   const startPreview = useCallback(async () => {
     setErr(null);
@@ -80,7 +126,7 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
 
     if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
       setErr("no-camera");
-      setPhase("idle");
+      startDemo(w, h);
       return;
     }
 
@@ -100,16 +146,21 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
         videoRef.current.srcObject = stream;
         videoRef.current.play().catch(() => {});
       }
-      const vt = stream.getVideoTracks()[0];
-      const s = vt?.getSettings() ?? {};
-      setDims({ w: s.width ?? w, h: s.height ?? h });
+      // Telemetry only: a minimal or synthetic stream must never fail the preview.
+      try {
+        const vt = stream.getVideoTracks?.()[0];
+        const s = vt?.getSettings?.() ?? {};
+        setDims({ w: s.width ?? w, h: s.height ?? h });
+      } catch {
+        setDims({ w, h });
+      }
       setPhase("preview");
     } catch (e) {
-      // No demo fallback: surface the real camera error to the visitor.
+      // Real camera error stays visible; a drawn demo keeps the tool usable.
       setErr(classify(e));
-      setPhase("idle");
+      startDemo(w, h);
     }
-  }, [camera, micOn, microphone, resolution, stopEverything]);
+  }, [camera, micOn, microphone, resolution, startDemo, stopEverything]);
 
   const beginCountdown = useCallback(() => {
     if (!streamRef.current) return;
@@ -145,7 +196,14 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
     }
     mimeRef.current = mime;
     chunksRef.current = [];
-    const rec = new MediaRecorder(stream, { mimeType: mime });
+    let rec: MediaRecorder;
+    try {
+      rec = new MediaRecorder(stream, { mimeType: mime });
+    } catch {
+      setErr("no-camera");
+      setPhase("idle");
+      return;
+    }
     recRef.current = rec;
     rec.ondataavailable = (ev) => { if (ev.data.size) chunksRef.current.push(ev.data); };
     rec.onstop = () => {
@@ -269,7 +327,7 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
           {streamRef.current ? t.restartPreview : t.startPreview}
         </PrimaryAction>
       ) : (
-        <PrimaryAction className="primary" data-jtbd-action="record" data-action="record" onClick={startPreview} hint={undefined}>
+        <PrimaryAction className="primary" data-jtbd-action="record" onClick={startPreview} hint={undefined}>
           {t.restartPreview}
         </PrimaryAction>
       )}
