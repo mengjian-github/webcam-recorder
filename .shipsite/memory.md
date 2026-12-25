@@ -17,7 +17,8 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-- 2026-12-24 · QA keeps finding: real-use-run:webcam-recorder: the tool showed its error state 0.6 s after the start with its inputs ("No camera found. Check that one is connected, then try again — or run the Webcam Test to see what yo — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_0605135b-e7d-infra-qa)
+- 2026-12-24 · QA keeps finding: route-4:jtbd-e2e-failed:tool-spec:webcam-recorder:sample:preview-and-record:acceptance_failed:webcam-recorder:preview-and-record: click "[data-action=record]": nothing on the page matches it, 10 s after — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_4dafe189-c30-infra-qa)
+- 2026-12-24 · QA keeps finding: real-use-run:webcam-recorder: the tool showed its error state 0.6 s after the start with its inputs ("No camera found. Check that one is connected, then try again — or run the Webcam Test to see what yo — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_7511e64f-ee1-infra-qa)
 
 ## Lessons
 _(none yet)_
