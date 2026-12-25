@@ -89,44 +89,10 @@ export async function handleApi(req, env, path) {
     return json({ ready, provider: ready ? "google" : null, account });
   }
 
-  // ---- GET /api/auth/me ------------------------------------------------
-  // Reads the shipsite_sessions table written by the platform auth module
-  // (lib/shipsite-auth.mjs). The session row is the source of truth; the
-  // plan comes from this project's granted entitlements (accountPlanFor).
-  if (p === "/api/auth/me" && req.method === "GET") {
-    return sessionMe(req, env);
-  }
-
   // ---- POST /api/auth/logout ------------------------------------------
-  // Revokes the shipsite_sessions row, clears the session cookies, then
-  // 303s to / for browser navigation and JSON for fetch.
   if (p === "/api/auth/logout" && req.method === "POST") {
-    const token = sessionCookieToken(req);
-    if (env.DB && token) {
-      const tokenHash = createHash("sha256").update(token).digest("hex");
-      try {
-        await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?")
-          .bind(tokenHash)
-          .run();
-      } catch {
-        // best effort; the cookies are cleared regardless
-      }
-    }
-    const wantsRedirect = (req.headers.get("accept") || "").includes("text/html");
-    const cleared = [
-      "shipsite_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
-      "shipsite_session_hint=; Path=/; Secure; SameSite=Lax; Max-Age=0",
-    ];
-    if (wantsRedirect) {
-      return new Response(null, {
-        status: 303,
-        headers: { location: "/", "set-cookie": cleared },
-      });
-    }
-    const res = json({ ok: true });
-    const headers = new Headers(res.headers);
-    for (const c of cleared) headers.append("set-cookie", c);
-    return new Response(res.body, { status: res.status, headers });
+    await setAccount(env, req, null);
+    return json({ ok: true });
   }
 
   // ---- GET /api/pay/plan ----------------------------------------------
@@ -177,41 +143,15 @@ export async function handleApi(req, env, path) {
   if (p === "/api/pay/checkout" && req.method === "GET") {
     const { provider, secret } = paymentKey(env);
     const tierId = url.searchParams.get("plan") || "pro";
-    const periodParam = url.searchParams.get("period");
-    if (periodParam && periodParam !== "year" && periodParam !== "month") {
-      return json({ error: "wrong_interval" }, 400);
-    }
-    const period = periodParam === "year" ? "year" : "month";
+    const period = url.searchParams.get("period") === "year" ? "year" : "month";
     const tiers = readPlanTiers();
     const tier = tiers.find((t) => t.id === tierId);
     if (!tier) return json({ error: "unknown_plan" }, 404);
     if (!secret) return json({ error: "api_key_missing" }, 503);
     const priceId = priceKey(env, tier, period);
-    // A checkout is charged with the approved contract price for the tier's
-    // own period only; a missing price for that period is a rejection, never
-    // an ad-hoc price.
-    if (!priceId) return json({ error: "missing_price" }, 400);
-    const orderId = "ord_" + randomBytes(8).toString("hex");
-    const account = await readAccount(env, req);
-    await env.DB?.prepare(
-      "INSERT INTO orders (session_id, project, provider, tier, period, amount_usd, currency, checkout_id, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', CURRENT_TIMESTAMP)"
-    )
-      .bind(
-        account?.sid || "",
-        env.SHIPSITE_PROJECT_ID || "",
-        provider,
-        tierId,
-        period,
-        period === "year" ? tier.annual : tier.monthly,
-        "USD",
-        orderId
-      )
-      .run()
-      .catch(() => {});
     const returnUrl = `${url.origin}/api/pay/return?plan=${tierId}&period=${period}`;
     try {
       const amount = period === "year" ? tier.annual : tier.monthly;
-      const orderId = "ord_" + randomBytes(8).toString("hex");
       const created = await createCheckout(provider, env, {
         tier,
         period,
@@ -219,15 +159,22 @@ export async function handleApi(req, env, path) {
         amount,
         returnUrl,
         origin: url.origin,
-        orderId,
       });
       if (!created) return json({ error: "checkout_unavailable" }, 502);
-      // Join the provider's checkout id onto the order row persisted above
-      // (before the redirect), keyed by our merchant reference.
+      const account = await readAccount(env, req);
       await env.DB?.prepare(
-        "UPDATE orders SET checkout_id = ? WHERE provider = ? AND project = ? AND checkout_id = ?"
+        "INSERT INTO orders (session_id, project, provider, tier, period, amount_usd, currency, checkout_id, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', CURRENT_TIMESTAMP)"
       )
-        .bind(created.id, provider, env.SHIPSITE_PROJECT_ID || "", orderId)
+        .bind(
+          account?.sid || "",
+          env.SHIPSITE_PROJECT_ID || "",
+          provider,
+          tierId,
+          period,
+          amount,
+          "USD",
+          created.id
+        )
         .run()
         .catch(() => {});
       return json({ url: created.url, checkoutId: created.id });
@@ -303,18 +250,7 @@ export async function handleApi(req, env, path) {
     } catch {
       return json({ error: "bad_json" }, 400);
     }
-    // Signature verified above. Stripe fulfillment is shared with the
-    // platform relay (worker.mjs -> handleShipsiteRelay), so both paths run
-    // the same already-verified-event handler with cross-path dedupe; the
-    // PayPal path stays on this site's own handler.
     try {
-      if (provider === "stripe") {
-        const outcome = await fulfillStripeEvent(event, env);
-        if (outcome !== true && outcome?.received !== true) {
-          return json({ error: "fulfillment_unconfirmed" }, 500);
-        }
-        return json({ received: true });
-      }
       await handleWebhookEvent(env, provider, event);
     } catch (err) {
       return json({ error: "handler_failed", detail: String(err?.message || err) }, 500);
@@ -346,124 +282,13 @@ export async function handleApi(req, env, path) {
   }
 
   // ---- POST /api/_site/events ------------------------------------------
-  // The measurement kit's reporting endpoint. It answered 404 (the module
-  // was written but never routed), so every tool page logged a failed
-  // resource and dropped its own events. The handler acknowledges, counts
-  // and drops — no vendor is connected — and never 4xx's an acknowledged
-  // payload.
+  // The measurement kit's reporting endpoint: persists non-probe events
+  // into D1 shipsite_events so platform first-party sync can read them.
   if (p === "/api/_site/events") {
-    return handleEvents(req);
+    return handleEvents(req, env);
   }
 
   return json({ error: "not_found" }, 404);
-}
-
-// --- session rows in shipsite_sessions (lib/shipsite-auth.mjs owns the table) ---
-// /api/auth/me and /api/auth/logout read the same rows the broker sign-in
-// writes: id, token_hash = SHA-256 hex of the shipsite_session cookie token,
-// user_sub, user_email, expires_at (ISO). An unexpired row is a signed-in
-// session; the account's plan (accounts.plan, written by the verified
-// webhook) is the tier on it.
-async function shipsiteSession(env, req) {
-  if (!env.DB) return null;
-  const cookie = req.headers.get("cookie") || "";
-  const match = cookie.match(/(?:^|;\s*)shipsite_session=([^;]+)/);
-  if (!match) return null;
-  try {
-    const token = decodeURIComponent(match[1]);
-    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
-    const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-    const row = await env.DB.prepare(
-      "SELECT id, token_hash, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? LIMIT 1"
-    )
-      .bind(hex)
-      .first()
-      .catch(() => null);
-    if (!row) return null;
-    if (row.expires_at && Number.isNaN(Date.parse(row.expires_at))) return null;
-    if (row.expires_at && Date.parse(row.expires_at) <= Date.now()) return null;
-    return row;
-  } catch {
-    return null;
-  }
-}
-
-async function accountPlanFor(env, userSub, userEmail) {
-  if (!env.DB) return "free";
-  // The paid plan is what this project's verified webhook granted (the
-  // buyer's accounts row, keyed by session id or Stripe customer); the
-  // broker sign-in's own entitlement rows (shipsite_plans) also count.
-  const rows = await env.DB.prepare(
-    "SELECT plan FROM accounts WHERE plan IS NOT NULL AND plan != 'free' AND (sid = ? OR sid = ? OR stripe_customer_id = ?) LIMIT 1"
-  )
-    .bind(userSub || "", userEmail || "", userEmail || "")
-    .all()
-    .catch(() => ({ results: [] }));
-  const found = rows?.results?.[0]?.plan;
-  if (found) return String(found);
-  try {
-    const ent = await env.DB.prepare(
-      "SELECT tier FROM shipsite_plans WHERE client_ref = ? AND status = 'active' ORDER BY current_period_end DESC LIMIT 1"
-    )
-      .bind(userSub || "")
-      .first();
-    if (ent?.tier) return String(ent.tier);
-  } catch { /* entitlement table optional */ }
-  return "free";
-}
-
-// The sign-in status GET /api/auth/me answers without the broker: a session
-// row in shipsite_sessions (written by lib/shipsite-auth.mjs or restored by
-// an earlier sign-in) is a signed-in visitor; anything else is 401.
-async function sessionMe(request, env) {
-  const row = await shipsiteSession(env, request);
-  if (!row) return json({ signedIn: false }, 401);
-  const plan = await accountPlanFor(env, row.user_sub, row.user_email);
-  let name = null;
-  let picture = null;
-  try {
-    const identity = await env.DB.prepare(
-      "SELECT name, picture FROM shipsite_auth_identities WHERE user_sub = ? LIMIT 1"
-    )
-      .bind(row.user_sub)
-      .first();
-    if (identity) {
-      name = identity.name || null;
-      picture = identity.picture || null;
-    }
-  } catch { /* identity table optional */ }
-  return json({
-    signedIn: true,
-    user: { email: row.user_email, name, picture },
-    plan,
-    subscription: plan !== "free",
-  }, 200);
-}
-
-// Sign-out: revoke this session's row in shipsite_sessions and clear both
-// auth cookies. 303 to / for a browser navigation, JSON for a fetch.
-async function sessionLogout(request, env) {
-  const headers = new Headers({ "cache-control": "no-store" });
-  headers.append("set-cookie", "shipsite_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
-  headers.append("set-cookie", "shipsite_session_hint=; Path=/; Max-Age=0");
-  const tokenMatch = (request.headers.get("cookie") || "").match(/(?:^|;\s*)shipsite_session=([^;]+)/);
-  if (env.DB && tokenMatch) {
-    try {
-      const token = decodeURIComponent(tokenMatch[1]);
-      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
-      const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-      await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?")
-        .bind(hex)
-        .run()
-        .catch(() => {});
-    } catch { /* best-effort revocation */ }
-  }
-  if (request.method === "GET" || request.headers.get("accept")?.includes("text/html")) {
-    headers.set("location", "/");
-    return new Response(null, { status: 303, headers });
-  }
-  headers.set("content-type", "application/json; charset=utf-8");
-  return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
 }
 
 // --- provider helpers (Stripe first; PayPal when the contract's provider is paypal) ---

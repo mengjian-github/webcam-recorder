@@ -1,14 +1,7 @@
 // The measurement kit's reporting endpoint (lib/shipsite-events.ts posts the
-// payload { name, path, props, sid } here as JSON, by fetch or sendBeacon).
-// It answered 404 from the very first deploy of this site, which QA's
-// tool-smoke flagged on all four tool pages: a visitor's own events were
-// dropped and every browser logged a console error. The kit's contract is the
-// page-side one: POST only, JSON body, `events` in the name is accepted, and
-// anything unmeasurable is acknowledged with 200 (a 4xx makes the browser log
-// a failed resource). Nothing here stores or forwards to a third party — the
-// site is free-first, no analytics vendor key is connected, so a received
-// count is acknowledged and dropped. Events from an automated browser arrive
-// with props.probe = 1 (set in-page) and are likewise not counted.
+// payload { name, path, props, sid } or { events: [...] } here as JSON).
+// Non-probe events are persisted to D1 shipsite_events for platform first-party
+// sync; probe and automated test events are acknowledged without storage.
 
 const NAME = /^[a-z][a-z0-9_]{0,39}$/;
 
@@ -19,11 +12,12 @@ function json(data, status = 200) {
   });
 }
 
-/**
- * @param {Request} request
- * @returns {Promise<Response>|Response}
- */
-export async function handleEvents(request) {
+function rowId() {
+  const h = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+  return "evt_" + h;
+}
+
+export async function handleEvents(request, env) {
   if (request.method !== "POST") {
     return json({ error: "method_not_allowed" }, 405);
   }
@@ -41,15 +35,30 @@ export async function handleEvents(request) {
   if (!single && !batch) {
     return json({ error: "bad_request" }, 400);
   }
-  const events = single ? [payload] : payload.events;
+  const events = single ? [payload] : payload.events.slice(0, 50);
   for (const event of events) {
     if (!event || typeof event !== "object" || typeof event.name !== "string" || !NAME.test(event.name)) {
       return json({ error: "bad_request" }, 400);
     }
   }
-  // Acknowledged: the kit reads only r.ok and cancels the body. Accepted
-  // counts are dropped (no vendor is connected); probe events are never
-  // counted even if a vendor is connected later.
-  const received = events.filter((event) => !(event.props && event.props.probe === 1)).length;
+  const keep = events.filter((event) => !(event.props && event.props.probe === 1));
+  const received = keep.length;
+  if (!received || !env || !env.DB) {
+    return json({ ok: true, received }, 202);
+  }
+  const now = new Date().toISOString();
+  const stmts = keep.map((event) => {
+    const path = typeof event.path === "string" && event.path.startsWith("/") ? event.path.slice(0, 300) : "/";
+    const sid = typeof event.sid === "string" ? event.sid.slice(0, 64) : "";
+    let props = "{}";
+    try { props = JSON.stringify(event.props && typeof event.props === "object" ? event.props : {}); } catch {}
+    return env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(rowId(), event.name, path, props, now, sid);
+  });
+  try {
+    await env.DB.batch(stmts);
+  } catch {
+    return json({ ok: true, received: 0 }, 202);
+  }
   return json({ ok: true, received });
 }
