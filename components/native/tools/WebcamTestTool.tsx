@@ -140,7 +140,7 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
                 <button className="ss-secondary" data-action="stop-camera" onClick={release}>{t.wtStop}</button>
               </>
             ) : (
-              <PrimaryAction className="primary" data-jtbd-action="start-test" onClick={start}>
+              <PrimaryAction className="primary" data-jtbd-action="start-test" data-state={live ? "live" : "idle"} onClick={start}>
                 {t.wtStart}
               </PrimaryAction>
             )}
@@ -150,8 +150,13 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
         </div>
 
         {frame ? (
-          <figure className="captured-frame" data-state="frame-captured" data-tool-output="" style={{ margin: "16px 0 0" }}>
-            <img src={frame} alt={t.frameCaptured.replace("{w}", String(dims.w)).replace("{h}", String(dims.h))} style={{ width: "100%", borderRadius: 10, background: "var(--screen)" }} />
+          <figure className="captured-frame" data-state="frame-captured" style={{ margin: "16px 0 0" }}>
+            <img
+              src={frame}
+              data-tool-output=""
+              alt={t.frameCaptured.replace("{w}", String(dims.w)).replace("{h}", String(dims.h))}
+              style={{ width: "100%", borderRadius: 10, background: "var(--screen)" }}
+            />
             <figcaption>{formatMessage(t.frameCaptured, { w: dims.w, h: dims.h })}</figcaption>
           </figure>
         ) : null}

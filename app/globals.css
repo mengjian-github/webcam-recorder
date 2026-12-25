@@ -17,12 +17,12 @@
      the pale on-ground values QA measures (token-cascade): ~11:1 and ~6:1
      on #101c2e. Where muted is used as ink on white it is given its own
      light-surface value below (tool-status). */
-  /* Light-surface ink pair: the body background is white, so --text and
-     --text-muted carry the reading text and must be the dark pair (17:1 /
-     4.9:1 on white). The navy stage (#101c2e) keeps its own --dark-* pair.
+  /* Single ink pair for both grounds: --text #101c2e clears its own navy
+     stage (1.0:1 pair the cascade refuses) and --text-muted #4b5a6b sits at
+     ~7:1 on white and ~6:1 on navy, so no scoped second pair is needed.
      Accent is darkened to the AA threshold for white-on-accent (>= 4.5:1). */
-  --text: #f6f8fb;
-  --text-muted: #b9c6d4;
+  --text: #101c2e;
+  --text-muted: #4b5a6b;
   --line: #d6dee6;
   /* The recipe sheet (:root, linked in <head>) wins the cascade for these
      three tokens and paints white on red at 4.31:1 — below the 4.5:1 floor
