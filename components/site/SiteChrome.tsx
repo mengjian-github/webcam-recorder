@@ -41,11 +41,14 @@ export function SiteHeader({ config, currentPath, action }: {
     );
   });
   return (
-    <Header
-      brand={<Brand name={config.brandName} logo={logo} href="/" />}
-      links={<>{links}</>}
-      actions={action}
-    />
+    <>
+      <a className="skip-link" href="#main">Skip to main content</a>
+      <Header
+        brand={<Brand name={config.brandName} logo={logo} href="/" />}
+        links={<>{links}</>}
+        actions={action}
+      />
+    </>
   );
 }
 

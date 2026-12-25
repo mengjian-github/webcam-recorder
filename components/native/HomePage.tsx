@@ -26,6 +26,7 @@ export default function HomePage({ content }: { content: PageContent }) {
           line="Your camera, your browser, your file — nothing is uploaded anywhere."
           action={<a className="ss-button ss-primary" href="#recorder">Start camera preview</a>}
         />
+        <p className="ss-hint" style={{ textAlign: "center" }}>Last updated: 2026-12-25</p>
       </main>
       <SiteFooter config={siteConfig} />
     </>

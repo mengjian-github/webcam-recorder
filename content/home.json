@@ -160,6 +160,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "Webcam Recorder",
+        "dateModified": "2026-12-25",
         "url": "https://webcam-recorder.com/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any (browser-based)",
