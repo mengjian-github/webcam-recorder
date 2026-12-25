@@ -352,7 +352,7 @@ export async function handleApi(req, env, path) {
   // and drops — no vendor is connected — and never 4xx's an acknowledged
   // payload.
   if (p === "/api/_site/events") {
-    return handleEvents(req);
+    return handleEvents(req, env);
   }
 
   return json({ error: "not_found" }, 404);

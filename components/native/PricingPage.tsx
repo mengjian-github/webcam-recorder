@@ -1,5 +1,6 @@
 import { Plans, PlanCard, Section, Closing, Faq } from "@/components/Layout";
-import { Sections, ContentSection } from "./Sections";
+import { ContentSection } from "./Sections";
+import { ProSampleFrames } from "./ProSampleFrames";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
@@ -51,12 +52,30 @@ export default function PricingPage({ content }: { content: PageContent }) {
         <Section id="plans" title={content.h1} lead={content.heroText}>
           {plans ? <PlanCards items={plans.items ?? []} /> : null}
         </Section>
-        <Sections sections={rest.filter((s) => s.id !== "faq")} />
+        {rest
+          .filter((s) => s.id === "pro-sample")
+          .map((s) => (
+            <ContentSection
+              key={s.id}
+              s={s}
+              band={false}
+              after={<ProSampleFrames />}
+            />
+          ))}
         {rest.find((s) => s.id === "faq") ? (
           <Section id="faq" title="Billing questions" lead={rest.find((s) => s.id === "faq")?.body} band>
             {content.faq?.length ? <Faq items={content.faq.map((q) => ({ question: q.question, answer: q.answer }))} /> : null}
           </Section>
         ) : null}
+        {rest
+          .filter((s) => s.id !== "faq" && s.id !== "pro-sample")
+          .map((s, i) => (
+            <ContentSection
+              key={s.id}
+              s={s}
+              band={i % 2 === 0}
+            />
+          ))}
         <Closing
           id="try-free-first"
           title="Not sure yet? Record first"

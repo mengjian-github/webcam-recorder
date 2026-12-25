@@ -304,3 +304,70 @@ th { font-family: var(--font-display); font-weight: 600; background: var(--surfa
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Pro sample (pricing page) ---------- */
+
+.pro-sample {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pro-sample-pair {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.pro-sample-frame {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pro-sample-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--screen);
+}
+
+.pro-sample-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.pro-sample-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--text-muted);
+  border-radius: 999px;
+}
+
+.pro-sample-range-pro {
+  background: var(--accent);
+}
+
+.pro-sample-frame figcaption {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.pro-sample-frame figcaption strong {
+  color: var(--text);
+}
+
+.pro-sample-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 70ch;
+}

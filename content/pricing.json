@@ -36,6 +36,11 @@
       ]
     },
     {
+      "id": "pro-sample",
+      "title": "What Pro adds: a real before-and-after sample",
+      "body": "See what Pro finishing changes on a recording: a trimmed clip with a brand label burned in. The frames below are rendered locally in your browser by the same canvas overlay drawing the Pro trim tool runs, using a synthetic scene so you can check the result yourself before buying anything."
+    },
+    {
       "id": "comparison",
       "title": "Plan comparison",
       "body": "Both paid tiers unlock the same local production tools and monthly allowances. What changes is how often you pay and which export counts apply on the free tier.",
@@ -97,24 +102,16 @@
   ],
   "faq": [
     {
-      "question": "What will I be charged, and how often?",
-      "answer": "You are charged only if you choose a paid Pro plan and complete checkout through Stripe. The monthly plan renews each month, and the yearly plan renews once a year at the yearly rate shown on its card. Recording and normal downloads never trigger a charge, and there are no per-minute fees for the recorder."
+      "question": "How do I cancel Webcam Recorder Pro?",
+      "answer": "Cancel any time from your subscription settings or by writing through the [contact form](/contact/) with the email address you paid with. Cancelling stops the next charge; the Pro tools stay available until the end of the current month or year you paid for, then the account returns to the free tools. Full details are in the [refund policy](/refund/)."
     },
     {
-      "question": "How do I cancel a Pro subscription?",
-      "answer": "Cancel from your billing management page before the next renewal date. Once cancelled, Pro access continues until the end of the paid period you already paid for, and your account does not renew after that. Your locally saved video files are unaffected because they are already on your device."
+      "question": "Do I get a refund if I cancel?",
+      "answer": "If a charge was made in error, or the Pro tools do not work for you, write to us through the [contact form](/contact/) with the email address you paid with and what went wrong. Each request is reviewed individually; there is no automatic refund, but clear cases of error or a Pro tool that cannot be made to work on your device are refunded. Payments are processed by Stripe, and approved refunds are issued through it. Read the full [refund and cancellation policy](/refund/)."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "Refunds are handled under the terms published for this site. Before requesting one, check the [terms of service](/terms/) for eligibility and timing, then send your purchase details through the contact page so the charge can be located in Stripe without delay."
-    },
-    {
-      "question": "What happens to my exports if I hit the monthly limit?",
-      "answer": "The monthly export counts apply to finishing tools such as trimming and brand overlays. When a count runs out for the current cycle, you can still record and download a normal watermark-free video on the free tier. Export capacity resets with the next monthly cycle rather than rolling unused exports over."
-    },
-    {
-      "question": "Do I need a subscription just to download a recording?",
-      "answer": "No. Recording, replay and the standard download of a clean, watermark-free file are free and never ask for a card. Paying only adds the local finishing tools for visitors who trim clips or place brand overlays on them, so casual recording never turns into a paid checkout."
+      "question": "What is not refundable?",
+      "answer": "A period you used the Pro tools in is not refunded after the fact, and partial months at cancellation are not repaid, because the plan stays active until the period ends. Full plan details and prices are on the [pricing page](/pricing/), and the rules of use are in the [terms of service](/terms/)."
     }
   ],
   "schema": {
@@ -178,7 +175,7 @@
             "name": "How do I cancel a Pro subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from your billing management page before the next renewal date. Once cancelled, Pro access continues until the end of the paid period you already paid for, and your account does not renew after that. Your locally saved video files are unaffected because they are already on your device."
+              "text": "You can cancel any time before your next renewal date. After you cancel, Pro runs to the end of the paid month or year you already paid for and does not renew again. Your downloaded video files are unaffected because they are already on your device. The full wording is in the refund and cancellation policy."
             }
           },
           {
@@ -186,7 +183,7 @@
             "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refunds are handled under the terms published for this site. Before requesting one, check the terms of service for eligibility and timing, then send your purchase details through the contact page so the charge can be located in Stripe without delay."
+              "text": "There is no automatic refund guarantee: every request is reviewed case by case under the refund policy. Payments are processed by Stripe, and approved refunds are issued back through Stripe to the original payment method. Send your purchase details through the contact page so the charge can be located without delay."
             }
           },
           {

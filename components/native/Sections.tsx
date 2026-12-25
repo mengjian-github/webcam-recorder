@@ -18,7 +18,7 @@ export function SectionImage({ image }: { image: NonNullable<PageSection["image"
 }
 
 /** One content section, rendered in the order its copy lists. */
-export function ContentSection({ s, band }: { s: PageSection; band?: boolean }) {
+export function ContentSection({ s, band, after }: { s: PageSection; band?: boolean; after?: ReactNode }) {
   return (
     <Section id={s.id} title={s.title} band={band}>
       {paragraphs(s.body)}
@@ -53,6 +53,7 @@ export function ContentSection({ s, band }: { s: PageSection; band?: boolean }) 
       ) : null}
       {s.image ? <SectionImage image={s.image} /> : null}
       {s.video ? <video src={s.video.src} controls preload="none" style={{ width: "100%", borderRadius: "var(--radius)" }} /> : null}
+      {after ?? null}
     </Section>
   );
 }
