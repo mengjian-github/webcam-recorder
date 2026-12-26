@@ -1,0 +1,188 @@
+{
+  "title": "Webcam Recorder vs Phone Camera: Which Should You Use?",
+  "description": "Phone camera or webcam recorder? Compare desk setup, framing, audio, storage and workflow to pick the faster way to record yourself at your computer.",
+  "h1": "Webcam Recorder vs Phone Camera: Which Should You Use?",
+  "heroText": "Both devices can record you, so the question is not which one works — it is which one finishes the job faster for the situation you are actually in. This page compares a phone camera and a browser [webcam recorder](/) for one situation only: recording yourself at your computer, when the end result needs to be a file you can send from that same computer. If you are away from your desk, the phone wins and the section below says so plainly. If you are sitting in front of the screen right now, the comparison shows why the browser route gets you a finished, sendable file sooner. Not sure your camera is working before you commit either way? A quick [webcam test](/webcam-test/) settles it in under a minute.",
+  "ctas": [
+    {
+      "label": "Record with the webcam recorder",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Test my camera first",
+      "href": "/webcam-test/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-a-phone-wins",
+      "title": "Where the phone camera wins",
+      "body": "There are real situations where the phone is simply the right tool, and pretending otherwise would not help you decide. A phone camera wins when any of these describe your task.",
+      "items": [
+        {
+          "title": "You are not at the desk",
+          "body": "A phone records wherever you are — standing in a hallway, sitting in a car, walking through a site. A browser webcam recorder needs the computer in front of you, because that is where the camera and the browser live. If your location matters and your desk is not available, the phone is the only option of the two."
+        },
+        {
+          "title": "You need framing you control",
+          "body": "The phone's rear camera points wherever you point it, with whatever framing, distance and background you choose. That matters when you are showing a space, recording yourself from further away, or composing a shot the way a camera operator would. The webcam on your computer faces one direction and sits where your screen sits."
+        },
+        {
+          "title": "There is no computer in front of you",
+          "body": "When no computer exists in the scene — a field visit, a walk-through, a moment that will not wait — the phone records and the browser tool cannot. This is the clearest case, and it needs no further argument."
+        },
+        {
+          "title": "One cost to know about: the transfer step",
+          "body": "A phone recording ends up on the phone. To send it from your computer — attaching it to an application email, uploading it to a class portal, handing it to a client through your work machine — it first has to move there by cable, cloud sync or AirDrop. That transfer step is the phone's one workflow cost, and it is the fact the rest of this page turns into a comparison."
+        }
+      ]
+    },
+    {
+      "id": "where-the-recorder-wins",
+      "title": "Where the browser webcam recorder wins",
+      "body": "At the desk, the picture inverts. The webcam is already pointed at your face and already connected to the machine the file needs to end up on. Everything between \"I need to record something\" and \"I have a file I can send\" happens in one browser tab on [Webcam Recorder](/): grant the browser permission, pick your camera, let the countdown run, record with pause and resume if you need to gather your thoughts mid-take, replay it, retake it if it was not right, and download. The finished file lands on your computer as a local download, named after its real encoding — so there is no transfer from another device, no cable hunt, and no waiting for a cloud copy to arrive. Nothing is uploaded anywhere in the process, the recording carries no watermark, and there is no sign-up to sit through: the recorder is usable the moment the page opens.",
+      "items": [
+        {
+          "title": "The camera is already aimed at you",
+          "body": "Your webcam sits at eye level facing the chair you are in. There is no propping the phone against a stack of books, no checking the angle afterwards, no repositioning because the shot cut off the top of your head."
+        },
+        {
+          "title": "Every step lives in one tab",
+          "body": "Permission, device pick, countdown, record, pause and resume, replay, retake, download — the whole chain happens in the same browser tab you have open. The phone route asks you to leave the desk, hold a different device, then bring the file back."
+        },
+        {
+          "title": "The file is already where you need it",
+          "body": "Because the recording downloads straight to your computer, it can be attached, uploaded or sent the moment you have checked it. The phone's transfer step simply does not exist here."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: the same five-minute task two ways",
+      "body": "Say you have been asked to record a two-minute self-introduction and email it before a deadline, and you are sitting at your computer. Here is what each route actually involves, step by step, with where things can go wrong.",
+      "items": [
+        {
+          "title": "Route A: the phone",
+          "body": "You prop the phone on something at face height, open the camera app, switch to the front camera (or walk away from the desk to use the rear one with framing you like), record the take, replay it, re-record because the angle was off, and finally get a good take — on the phone. Now comes the part people forget: move the file to the computer. Plug in a cable and hunt for the file in a folder structure you rarely open, or upload it to cloud storage and wait for the sync, or AirDrop it and hope the handoff completes. Only then can you write the email. If any step fails — a cable that only charges, a sync that stalls — the deadline is the thing at risk."
+        },
+        {
+          "title": "Route B: the browser recorder",
+          "body": "Open [Webcam Recorder](/), allow the camera when the browser asks, confirm the right device is selected, watch the countdown, record the take — pause and resume if you lose your thread — and replay it. If it is not right, one click retakes it. When it is right, download: the file appears in your downloads folder on the very computer you will send the email from. Attach, send, done. The failure modes the phone route carries — the transfer, the cable, the sync — are absent, because the file never lived anywhere else."
+        },
+        {
+          "title": "Verifying the output",
+          "body": "In both cases the check is the same: play the file back from your computer, listen for the mic level, and confirm the file plays in a normal player. Route B's download is named after its actual encoding, so what the filename says is what the file is — no mislabeled container that a player or an upload portal later refuses. Before either recording, a quick live check on the [webcam test](/webcam-test/) confirms the camera the browser sees, and the mic level on the recorder itself shows your audio is live."
+        },
+        {
+          "title": "When the phone route was actually right",
+          "body": "If the brief had asked you to film the introduction standing in your workspace, showing the room, Route A wins and Route B cannot do the job at all. The example is not an argument that the recorder is always better — it is an argument that at the desk, for a sendable file, the recorder's chain is shorter."
+        }
+      ]
+    },
+    {
+      "id": "decision-criteria",
+      "title": "How to decide in ten seconds",
+      "body": "Three questions settle it. Answer them in order and the decision makes itself.",
+      "items": [
+        {
+          "title": "Question 1: Are you at your computer?",
+          "body": "If no, the decision is already made — use the phone. A browser recorder cannot follow you down the hallway. If yes, move to question 2."
+        },
+        {
+          "title": "Question 2: Does the framing need to move?",
+          "body": "If you need to walk through a space, film from across the room, or compose a shot the webcam cannot reach, the phone's rear camera wins. If you are recording your face and voice for a person on the other end — an interview answer, a class submission, a client reply — the fixed webcam framing is exactly right, and question 3 decides."
+        },
+        {
+          "title": "Question 3: Does the file need to leave from the computer?",
+          "body": "If the recording is being attached to an email, uploaded to a portal, or submitted through your work machine, the browser route ends with the file already there and the phone route adds a transfer. If the video lives its whole life on the phone — a social post, a message thread — the transfer step never applies and the phone is equally fine. For desk-to-sendable-file, the recorder is the shorter chain."
+        },
+        {
+          "title": "The one-line rule",
+          "body": "Away from the desk or framing on the move: phone. Already at the computer and the file must be sendable now: [record with the webcam recorder](/)."
+        }
+      ]
+    },
+    {
+      "id": "five-axes",
+      "title": "The five axes, side by side",
+      "body": "Read the row that matters most to your task first — in most desk situations, the workflow and storage rows are where the decision actually lands.",
+      "items": [
+        {
+          "title": "Desk setup",
+          "body": "Phone: prop or mount a separate device at face height, keep it charged, keep enough free storage. Webcam recorder: nothing to set up — the camera is already part of the computer you are sitting at, and the page opens straight into the tool."
+        },
+        {
+          "title": "Screen framing",
+          "body": "Phone: full control of angle and distance with the rear camera, but only if you are away from the desk; the front camera at arm's length is the usual desk compromise. Webcam recorder: fixed framing at eye level, which is precisely what an interview answer, a class submission or a client reply calls for."
+        },
+        {
+          "title": "Audio",
+          "body": "Phone: the mic travels with the phone, which is an advantage on the move and a liability at the desk, where the mic ends up wherever the phone is propped. Webcam recorder: mic and camera travel together in one fixed position, and the recorder's own mic level shows you the audio is live before you start — the pairing is built in."
+        },
+        {
+          "title": "Storage",
+          "body": "Both produce a local file, and neither requires you to keep a cloud copy. The difference is location: the phone's file starts on the phone, the recorder's file starts on your computer — already on the machine it needs to end up on."
+        },
+        {
+          "title": "Workflow",
+          "body": "Phone: set up, record, review, transfer by cable, cloud or AirDrop, then send. Webcam recorder: allow, pick device, countdown, record with pause and resume, replay, retake if needed, download, send. One of these chains contains a transfer; the other does not."
+        }
+      ]
+    },
+    {
+      "id": "check-first",
+      "title": "Check before you record, either way",
+      "body": "Whichever device you pick, a thirty-second check beats a wasted take. If you lean towards the browser route, run the [webcam test](/webcam-test/) first: it shows the live picture at the camera's real resolution, labels whether the image is mirrored, and lets you capture a test frame — so you know the camera the browser sees is the one you meant to use. Then, on the recorder itself, watch the mic level while you speak: if it moves, your audio is live and you can press record with confidence. If you lean towards the phone, the same discipline applies — play back two seconds before committing to the full take, and confirm the sound is not wind noise or a pocket-muffled murmur."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting the desk route",
+      "body": "The recorder's chain is short, but the things that can interrupt it are the same ones that interrupt any browser camera use. Each fix below takes under a minute.",
+      "items": [
+        {
+          "title": "The browser will not ask for permission",
+          "body": "The browser remembers a past denial. Click the lock or camera icon in the address bar, set the camera to Allow, and reload the page. The recorder tells you when this is the problem rather than showing a black box."
+        },
+        {
+          "title": "The camera is busy",
+          "body": "A video call client or another tab can hold the webcam. Close the other app or tab fully and retry — the recorder reports a busy camera instead of leaving you guessing."
+        },
+        {
+          "title": "No camera appears in the device list",
+          "body": "On a desktop without a built-in camera, connect one and refresh the page. The [webcam test](/webcam-test/) is a fast way to confirm the browser can see it before you return to record."
+        },
+        {
+          "title": "The take was wrong",
+          "body": "That is what replay and retake are for. Watch the take back in the tab, and if it is not right, retake immediately — no transfer, no re-setup, nothing to clean up."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use a phone as a webcam?",
+      "answer": "Some phones and operating systems offer a mode that feeds the phone's camera into a computer as if it were a webcam. It can work, but it adds setup — a cable or companion app, and a battery draining all the while. If you are already at a computer with a working webcam, recording directly in the browser with Webcam Recorder is the simpler path; the phone's camera is best saved for when you are away from the desk."
+    },
+    {
+      "question": "Which is better for an interview or class submission?",
+      "answer": "If you are submitting from your computer — attaching the video to an email or uploading it to a portal, which is how almost all of these arrive — the browser webcam recorder is the better fit. The webcam framing at eye level is what the viewer expects, and the finished file downloads straight to the computer you are submitting from, with no watermark and no sign-up in the way."
+    },
+    {
+      "question": "Do I have to move files from my phone?",
+      "answer": "Yes, if the file needs to be sent from your computer. A phone recording stays on the phone until you move it by cable, cloud sync or AirDrop. That transfer step is the phone's main extra cost in the desk workflow. A recording made with the webcam recorder downloads directly to your computer, so no move is needed."
+    },
+    {
+      "question": "Does a webcam recording on this site have a watermark?",
+      "answer": "No. Recordings made with Webcam Recorder carry no watermark and nothing is overlaid on your video — the file you download is your take, as recorded."
+    },
+    {
+      "question": "Where is the recording stored?",
+      "answer": "On your own device, as a local file downloaded to your computer. Nothing is uploaded to a server at any point in the recording — the video and audio never leave your browser. That also means nothing sits in an account somewhere: the file is yours, in your downloads folder, the moment you save it."
+    },
+    {
+      "question": "Do I need to install anything or create an account to record?",
+      "answer": "No. The recorder runs entirely in your browser tab: no download to install, no sign-up, no account. The page opens ready to use, the browser asks for camera permission only when you start, and the recording is yours locally as soon as you download it."
+    }
+  ]
+}

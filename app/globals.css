@@ -87,7 +87,10 @@ main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
 .skip-link:focus { left: 0; }
 
 /* ---------- chrome ---------- */
+/* These chrome rules must sit in the same @layer components as the layout kit,
+   so the kit's narrow-screen container-query rules can hide the inline nav. */
 
+@layer components {
 .ss-header { background: var(--stage); color: var(--dark-ink); }
 .ss-header-row { color: var(--dark-ink); }
 .ss-header a { color: var(--dark-ink); text-decoration: none; }
@@ -109,6 +112,7 @@ main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
   text-decoration: none !important; border: 1px solid transparent;
 }
 .ss-header-cta:hover { background: var(--accent-hover); color: var(--on-accent) !important; text-decoration: none !important; }
+}
 
 .ss-footer { background: var(--stage); color: var(--dark-muted); margin-top: 64px; padding: 48px 0 32px; }
 .ss-footer h2, .ss-footer h3 { color: var(--dark-ink); font-size: 1.05rem; margin: 0 0 12px; }
