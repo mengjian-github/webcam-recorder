@@ -9,13 +9,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
-type ErrKind = "denied" | "no-camera" | "busy" | "unsupported" | null;
+type ErrKind = "denied" | "no-camera" | "busy" | "unsupported" | "policy" | null;
 
 export default function WebcamTestTool({ t }: { t: UiStrings }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
+  const requestRef = useRef(0);
+  const [opening, setOpening] = useState(false);
   const [live, setLive] = useState(false);
   const [err, setErr] = useState<ErrKind>(null);
   const [dims, setDims] = useState({ w: 0, h: 0 });
@@ -24,6 +26,7 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
   const [frame, setFrame] = useState<string | null>(null);
 
   const release = useCallback(() => {
+    requestRef.current++;
     streamRef.current?.getTracks().forEach((tr) => tr.stop());
     streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
@@ -32,11 +35,24 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
 
   useEffect(() => release, [release]);
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (selected: string) => {
+    if (opening) return;
     setErr(null);
     release();
+    setFrame(null);
+    const token = requestRef.current;
+    const policy = (document as Document & { featurePolicy?: { allowsFeature: (feature: string) => boolean } }).featurePolicy;
+    if (policy && !policy.allowsFeature("camera")) { setErr("policy"); return; }
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") { setErr("unsupported"); return; }
+    setOpening(true);
+    const classify = (e: unknown): Exclude<ErrKind, null> => {
+      const name = (e as { name?: string })?.name ?? "";
+      if (name === "NotAllowedError" || name === "SecurityError") return "denied";
+      if (name === "NotReadableError" || name === "AbortError") return "busy";
+      return "no-camera";
+    };
     const video: MediaTrackConstraints = { width: { ideal: 1280 }, height: { ideal: 720 } };
-    if (camera === "first") {
+    if (selected === "first") {
       try {
         const devs = await navigator.mediaDevices.enumerateDevices();
         const first = devs.find((d) => d.kind === "videoinput");
@@ -44,24 +60,58 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
       } catch { /* fall through to the default camera */ }
     }
     try {
-      if (!navigator.mediaDevices?.getUserMedia) { setErr("unsupported"); return; }
-      const stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play().catch(() => {});
+      if (token !== requestRef.current) return;
+      let stream: MediaStream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
+      } catch (e) {
+        if (token !== requestRef.current) return;
+        if ((e as DOMException | null)?.name !== "OverconstrainedError" || !video.deviceId) throw e;
+        const fallback = { ...video };
+        delete fallback.deviceId;
+        stream = await navigator.mediaDevices.getUserMedia({ video: fallback, audio: false });
       }
-      const s = stream.getVideoTracks()[0]?.getSettings() ?? {};
-      setDims({ w: s.width ?? 0, h: s.height ?? 0 });
-      setFrame(null);
+      if (token !== requestRef.current) { stream.getTracks().forEach((tr) => tr.stop()); return; }
+      streamRef.current = stream;
+      const el = videoRef.current;
+      const cameraTrack = stream.getVideoTracks().find(track => track.readyState === "live" && track.enabled);
+      if (!el || !cameraTrack) throw new DOMException("Camera unavailable", "NotFoundError");
+      cameraTrack.addEventListener("ended", () => {
+        if (requestRef.current !== token) return;
+        release();
+        setOpening(false);
+        setErr("no-camera");
+      }, { once: true });
+      el.srcObject = stream;
+      let timeout: ReturnType<typeof setTimeout> | undefined;
+      try {
+        await Promise.race([el.play(), new Promise<never>((_, reject) => {
+          timeout = setTimeout(() => reject(new DOMException("No camera frames", "NotReadableError")), 6000);
+        })]);
+      } finally { if (timeout !== undefined) clearTimeout(timeout); }
+      if (requestRef.current !== token) return;
+      if (!el.videoWidth || !el.videoHeight || el.readyState < 2 || cameraTrack.readyState !== "live") {
+        throw new DOMException("No camera frames", "NotReadableError");
+      }
+      const updateSize = () => {
+        if (token !== requestRef.current) return;
+        const el = videoRef.current;
+        let settings: MediaTrackSettings = {};
+        try { settings = stream.getVideoTracks()[0]?.getSettings?.() ?? {}; } catch { /* use decoded dimensions */ }
+        setDims({ w: el?.videoWidth || settings.width || 0, h: el?.videoHeight || settings.height || 0 });
+      };
+      updateSize();
+      videoRef.current?.addEventListener("loadedmetadata", updateSize, { once: true });
       setLive(true);
     } catch (e) {
-      const name = (e as DOMException).name;
-      if (name === "NotAllowedError" || name === "SecurityError") setErr("denied");
-      else if (name === "NotReadableError" || name === "AbortError") setErr("busy");
-      else setErr("no-camera");
+      if (token !== requestRef.current) return;
+      setOpening(false);
+      release();
+      setErr(classify(e));
+    } finally {
+      if (token === requestRef.current) setOpening(false);
     }
-  }, [camera, release]);
+  }, [opening, release]);
 
   const capture = useCallback(() => {
     const v = videoRef.current;
@@ -76,19 +126,21 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
       ctx.scale(-1, 1);
     }
     ctx.drawImage(v, 0, 0);
+    setDims({ w: c.width, h: c.height });
     setFrame(c.toDataURL("image/png"));
   }, [mirror]);
 
   const errText =
-    err === "denied" ? t.errCameraDenied
+    err === "policy" ? t.recorderPolicy
+    : err === "denied" ? t.errCameraDenied
     : err === "busy" ? t.errCameraBusy
     : err === "unsupported" ? t.errNoSupport
-    : err === "no-camera" ? t.errNoCamera
+    : err === "no-camera" ? t.wtMissing
     : null;
 
   const status = live
     ? formatMessage(t.wtStatus, { mirror: mirror === "mirrored" ? t.mirrored : t.straight, w: dims.w, h: dims.h })
-    : t.wtStatusIdle;
+    : opening ? t.wtOpening : t.wtStatusIdle;
 
   return (
     <div data-capability="webcam-test" data-operation="test" data-state={err ? "error" : live ? (frame ? "frame-captured" : "live") : "idle"}>
@@ -96,7 +148,7 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
         <div style={{ display: "grid", gap: 16 }}>
           <Fields columns={2}>
             <Field label={t.camera} htmlFor="wt-camera">
-              <select id="wt-camera" data-tool-input="camera" value={camera} onChange={(e) => { setCamera(e.target.value); if (streamRef.current) start(); }}>
+              <select disabled={opening} id="wt-camera" data-tool-input="camera" value={camera} onChange={(e) => { setCamera(e.target.value); if (streamRef.current) void start(e.target.value); }}>
                 <option value="default">{t.cameraDefault}</option>
                 <option value="first">{t.cameraFirst}</option>
               </select>
@@ -122,16 +174,8 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
                 <span>{t.noPreviewYet}</span>
               </div>
             ) : null}
-            {errText ? (
-              <div className="vf-error" role="alert">
-                <span>{errText}</span>
-                <span style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
-                  <button className="ss-primary" data-action="try-again" onClick={start}>{t.tryAgain}</button>
-                  {err === "no-camera" || err === "busy" ? <a className="ss-secondary" href="/webcam-test/">{t.openWebcamTest}</a> : null}
-                </span>
-              </div>
-            ) : null}
           </div>
+          {errText ? <p className="tool-status" role="alert">{errText}</p> : null}
 
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
             {live ? (
@@ -140,13 +184,13 @@ export default function WebcamTestTool({ t }: { t: UiStrings }) {
                 <button className="ss-secondary" data-action="stop-camera" onClick={release}>{t.wtStop}</button>
               </>
             ) : (
-              <PrimaryAction className="primary" data-jtbd-action="start-test" onClick={start}>
-                {t.wtStart}
+              <PrimaryAction className="primary" data-jtbd-action="start-test" data-action={err ? "try-again" : undefined} disabled={opening} onClick={() => void start(camera)}>
+                {err ? t.tryAgain : t.wtStart}
               </PrimaryAction>
             )}
-            <p className="tool-status" data-tool-output="" style={{ margin: 0 }}>{status}</p>
+            {!err && <p className="tool-status" data-tool-output="" style={{ margin: 0 }}>{status}</p>}
           </div>
-          <p className="tool-note" style={{ margin: 0 }}>{t.cameraReleased}</p>
+          {live || frame ? <p className="tool-note" style={{ margin: 0 }}>{live ? t.wtFrame : t.cameraReleased}</p> : null}
         </div>
 
         {frame ? (

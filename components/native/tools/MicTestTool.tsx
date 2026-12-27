@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
-type ErrKind = "denied" | "no-mic" | "unsupported" | null;
+type ErrKind = "denied" | "no-mic" | "busy" | "encoder" | "unsupported" | null;
 
 const SAMPLE_SECONDS = 5;
 
@@ -27,13 +27,21 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
   const [peak, setPeak] = useState(0);
   const [clipUrl, setClipUrl] = useState<string | null>(null);
   const [sampleSecs, setSampleSecs] = useState(0);
+  const generation = useRef(0);
+  const startedAt = useRef(0);
+  const [summary, setSummary] = useState("");
+  const [meterMissing, setMeterMissing] = useState(false);
+  const [opening, setOpening] = useState(false);
   const [mic, setMic] = useState("default");
 
   const stopEverything = useCallback(() => {
+    generation.current += 1;
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
     if (timerRef.current) clearInterval(timerRef.current);
     if (stopTimerRef.current) clearTimeout(stopTimerRef.current);
-    if (recRef.current && recRef.current.state !== "inactive") recRef.current.stop();
+    const rec = recRef.current;
+    recRef.current = null;
+    if (rec && rec.state !== "inactive") rec.stop();
     streamRef.current?.getTracks().forEach((tr) => tr.stop());
     streamRef.current = null;
     ctxRef.current?.close().catch(() => {});
@@ -42,7 +50,13 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
 
   useEffect(() => stopEverything, [stopEverything]);
 
+  useEffect(() => () => { if (clipUrl) URL.revokeObjectURL(clipUrl); }, [clipUrl]);
+
   const start = useCallback(async () => {
+    if (opening) return;
+    setLevel(0);
+    setMeterMissing(false);
+    setSummary("");
     setErr(null);
     stopEverything();
     setClipUrl(null);
@@ -52,9 +66,41 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
       setErr("unsupported");
       return;
     }
+    const token = generation.current;
+    setOpening(true);
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: mic === "default" ? { echoCancellation: true } : { deviceId: { ideal: mic } } });
+      const audio: MediaTrackConstraints = { echoCancellation: true };
+      if (mic === "first") {
+        const devices = await navigator.mediaDevices.enumerateDevices().catch(() => []);
+        if (token !== generation.current) return;
+        const first = devices.find(d => d.kind === "audioinput" && d.deviceId && d.deviceId !== "default");
+        if (first) audio.deviceId = { ideal: first.deviceId };
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({ audio });
+      if (token !== generation.current) { stream.getTracks().forEach(track => track.stop()); return; }
       streamRef.current = stream;
+      const input = stream.getAudioTracks().find(track => track.readyState === "live" && track.enabled);
+      if (!input) throw new DOMException("No microphone", "NotFoundError");
+      input.addEventListener("ended", () => {
+        if (token !== generation.current) return;
+        stopEverything(); setLevel(0); setPeak(0); setErr("no-mic"); setPhase("idle");
+      }, { once: true });
+    } catch (e) {
+      if (token !== generation.current) return;
+      stopEverything();
+      setOpening(false);
+      const name = (e as DOMException | null)?.name;
+      setErr(name === "NotAllowedError" || name === "SecurityError" ? "denied"
+        : name === "NotReadableError" || name === "AbortError" ? "busy" : "no-mic");
+      return;
+    } finally {
+      if (token === generation.current) setOpening(false);
+    }
+    const stream = streamRef.current;
+    startedAt.current = performance.now();
+    setPhase("running");
+    // Recording does not depend on the optional meter.
+    try {
       const ctx = new AudioContext();
       ctxRef.current = ctx;
       const analyser = ctx.createAnalyser();
@@ -62,6 +108,7 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
       ctx.createMediaStreamSource(stream).connect(analyser);
       const buf = new Uint8Array(analyser.frequencyBinCount);
       const tick = () => {
+        if (token !== generation.current) return;
         analyser.getByteTimeDomainData(buf);
         let sum = 0;
         for (let i = 0; i < buf.length; i++) {
@@ -75,59 +122,68 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
         rafRef.current = requestAnimationFrame(tick);
       };
       tick();
-      setPhase("running");
-    } catch (e) {
-      const name = (e as DOMException).name;
-      if (name === "NotAllowedError" || name === "SecurityError") setErr("denied");
-      else if (name === "NotFoundError" || name === "OverconstrainedError") setErr("no-mic");
-      else setErr("no-mic");
+      void ctx.resume().catch(() => {
+        if (token === generation.current) setMeterMissing(true);
+      });
+    } catch {
+      setMeterMissing(true);
     }
-  }, [mic, stopEverything]);
+  }, [mic, opening, stopEverything]);
+
+  const recordSampleFailure = useCallback(() => {
+    stopEverything();
+    setErr("encoder");
+    setLevel(0);
+    setPhase("idle");
+  }, [stopEverything]);
 
   const recordSample = useCallback(() => {
     const stream = streamRef.current;
     if (!stream) return;
-    if (clipUrl) URL.revokeObjectURL(clipUrl);
-    setClipUrl(null);
-    const mime = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "";
-    const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    if (recRef.current) return;
+    let rec: MediaRecorder;
+    try {
+      const mime = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "";
+      rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    } catch { recordSampleFailure(); return; }
     recRef.current = rec;
     const chunks: Blob[] = [];
-    rec.ondataavailable = (ev) => { if (ev.data.size) chunks.push(ev.data); };
+    rec.ondataavailable = (ev) => { if (recRef.current === rec && ev.data.size) chunks.push(ev.data); };
+    rec.onerror = () => { if (recRef.current === rec) recordSampleFailure(); };
     rec.onstop = () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-      setSampleSecs(SAMPLE_SECONDS);
+      if (recRef.current !== rec) return;
+      if (!chunks.length) { recordSampleFailure(); return; }
+      stopEverything();
+      setLevel(0);
+      setPeak(0);
       setClipUrl(URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || "audio/webm" })));
       setPhase("recorded");
     };
     setSampleSecs(0);
+    try { rec.start(250); } catch { recordSampleFailure(); return; }
     setPhase("recording");
-    rec.start(250);
     timerRef.current = setInterval(() => setSampleSecs((s) => Math.min(SAMPLE_SECONDS, s + 1)), 1000);
     stopTimerRef.current = setTimeout(() => {
-      if (rec.state !== "inactive") rec.stop();
+      if (recRef.current === rec && rec.state !== "inactive") rec.stop();
     }, SAMPLE_SECONDS * 1000);
-  }, [clipUrl]);
+  }, [stopEverything, recordSampleFailure]);
 
-  const stopTest = useCallback(() => {
+  const stopTest = () => {
+    setSummary(phase === "running" ? formatMessage(meterMissing ? t.testNoMeter : t.testSummary, { time: ((performance.now() - startedAt.current) / 1000).toFixed(1), peak }) : "");
     stopEverything();
+    setClipUrl(null);
+    setPeak(0);
     setLevel(0);
-    setPhase(clipUrl ? "recorded" : "idle");
-  }, [clipUrl, stopEverything]);
-
-  const play = () => {
-    const a = audioRef.current;
-    if (!a) return;
-    a.play().catch(() => {});
-    setPhase("playing");
+    setMeterMissing(false);
+    setPhase("idle");
   };
-  const pause = () => {
-    audioRef.current?.pause();
-    setPhase("paused");
-  };
+  const play = () => { audioRef.current?.play().catch(() => {}); };
+  const pause = () => audioRef.current?.pause();
 
   const errText =
     err === "denied" ? t.errMicDenied
+    : err === "encoder" ? t.sampleFailed
+    : err === "busy" ? t.errMicBusy
     : err === "no-mic" ? t.errNoMic
     : err === "unsupported" ? t.errMicUnsupported
     : null;
@@ -140,12 +196,10 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
     : "idle";
 
   const status =
-    phase === "running" ? formatMessage(t.micRunning, { level })
-    : phase === "recording" ? formatMessage(t.recordingSample, { s: sampleSecs, total: SAMPLE_SECONDS, level })
-    : phase === "recorded" ? formatMessage(t.sampleLength, { s: SAMPLE_SECONDS })
-    : phase === "playing" ? formatMessage(t.micPlaying, { level })
-    : phase === "paused" ? formatMessage(t.micPaused, { level })
-    : formatMessage(t.micIdle, { level });
+    phase === "running" ? meterMissing ? t.meterMissing : formatMessage(t.micRunning, { level })
+    : phase === "recording" ? formatMessage(meterMissing ? t.sampleTimer : t.recordingSample, { s: sampleSecs, total: SAMPLE_SECONDS, level })
+    : clipUrl ? formatMessage(t.sampleLength, { s: SAMPLE_SECONDS }) + " · " + t.sampleStopped
+    : summary || formatMessage(t.micIdle, { level });
 
   return (
     <div data-capability="microphone-test" data-operation="test" data-state={state}>
@@ -153,13 +207,13 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
         <div style={{ display: "grid", gap: 16 }}>
           <Fields columns={2}>
             <Field label={t.microphone} htmlFor="mt-mic">
-              <select id="mt-mic" data-tool-input="microphone" value={mic} onChange={(e) => { setMic(e.target.value); if (streamRef.current) start(); }}>
+              <select id="mt-mic" data-tool-input="microphone" value={mic} disabled={opening || phase !== "idle"} onChange={(e) => setMic(e.target.value)}>
                 <option value="default">{t.micDefault}</option>
-                <option value="any">{t.micDefault}</option>
+                <option value="first">{t.micFirst}</option>
               </select>
             </Field>
             <Field label={t.inputLevel} htmlFor="mt-level-out">
-              <output id="mt-level-out" className="mt-readout" aria-live="off">{level}%</output>
+              <output id="mt-level-out" className="mt-readout" aria-live="off">{meterMissing && !clipUrl && !err ? "—" : level + "%"}</output>
             </Field>
           </Fields>
 
@@ -168,47 +222,26 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
             <div className="meter-peak" style={{ left: `${peak}%` }} aria-hidden="true" />
           </div>
 
-          {errText ? (
-            <div className="vf-error" role="alert">
-              <span>{errText}</span>
-            </div>
-          ) : null}
-
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", flexDirection: "column" }}>
-            {phase === "idle" ? (
-              <PrimaryAction className="primary" data-jtbd-action="start-test" onClick={start}>{t.mtStart}</PrimaryAction>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", justifyContent: "center" }}>
+            {phase === "idle" && !err ? (
+              <PrimaryAction className="primary" data-jtbd-action="start-test" disabled={opening} onClick={start}>{opening ? t.askMic : t.mtStart}</PrimaryAction>
             ) : null}
             {phase === "running" ? <button className="ss-secondary" data-action="record-sample" onClick={recordSample}>{t.recordSample}</button> : null}
-            {phase === "running" || phase === "recording" || phase === "recorded" || phase === "playing" || phase === "paused" ? (
+            {phase === "running" || phase === "recording" ? (
               <button className="ss-secondary" data-action="stop-mic" onClick={stopTest}>{t.mtStop}</button>
             ) : null}
+            {clipUrl ? <button className="ss-secondary" data-action="new-test" onClick={stopTest}>{t.newTest}</button> : null}
             {phase === "recorded" || phase === "paused" ? <button className="ss-secondary" data-action="play-sample" onClick={play}>{t.play}</button> : null}
-            {phase === "playing" ? <button className="ss-secondary" data-action="pause-sample" onClick={pause}>{t.play}</button> : null}
-            <p className="tool-status" data-tool-output="" style={{ margin: 0 }}>
-              {status}
-              {level > 0 ? ` · ${t.inputLevel}: ${level}%` : ""}
-            </p>
-            {err ? <span className="tool-status" data-tool-output="" role="alert" style={{ margin: 0 }}>{errText}</span> : null}
+            {phase === "playing" ? <button className="ss-secondary" data-action="pause-sample" onClick={pause}>{t.pause}</button> : null}
+            {err ? <button className="ss-primary" data-action="try-again" onClick={start} disabled={opening}>{t.tryAgain}</button> : null}
           </div>
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center", alignItems: "center" }}>
-            {errText ? (
-              <>
-                <button className="ss-primary" data-action="try-again" onClick={start}>{t.tryAgain}</button>
-                {err === "no-mic" ? <a className="ss-secondary" href="/microphone-test/">{t.openMicTest}</a> : null}
-              </>
-            ) : (
-              <p className="tool-status" data-tool-output="" style={{ margin: 0 }}>
-                {status}
-                {level > 0 ? ` · ${t.inputLevel}: ${level}%` : ""}
-              </p>
-            )}
-          </div>
+          <p className="tool-status" data-tool-output="" role={err ? "alert" : undefined} style={{ margin: 0 }}>{errText ?? status}</p>
           <p className="tool-note" style={{ margin: 0 }}>{t.micPrivacyNote}</p>
         </div>
 
         {clipUrl ? (
           <div className="sample-playback" data-state={phase === "paused" ? "paused" : "recorded"} data-tool-output="" style={{ marginTop: 16 }}>
-            <audio ref={audioRef} src={clipUrl} onEnded={() => setPhase("recorded")} controls style={{ width: "100%" }} />
+            <audio ref={audioRef} src={clipUrl} onPlay={() => setPhase("playing")} onPause={() => setPhase("paused")} onEnded={() => setPhase("recorded")} controls style={{ width: "100%" }} />
           </div>
         ) : null}
       </ToolFrame>

@@ -13,7 +13,7 @@
     {
       "id": "refund-requests",
       "title": "Refund requests",
-      "body": "If a charge was made in error, or the Pro tools do not work for you, write to us through the [contact form](/contact/) with the email address you paid with and what went wrong. Each request is reviewed individually; there is no automatic refund, but clear cases of error or a Pro tool that cannot be made to work on your device are refunded. Payments are processed by Stripe, and approved refunds are issued through it."
+      "body": "If a charge was made in error, or the Pro tools do not work for you, write to us through the [contact form](/contact/) with the email address you paid with and what went wrong. Each request is reviewed individually; there is no automatic refund, but clear cases of error or a Pro tool that cannot be made to work on your device are refunded. Payments are processed by Stripe, and approved refunds are issued through it. If the problem is with the free recording tools themselves rather than a charge, [Webcam Recorder vs Phone Camera: Which Should You Use?](/webcam-recorder-vs-phone-camera/) may point you to a setup that works on your device."
     },
     {
       "id": "what-is-not-refundable",

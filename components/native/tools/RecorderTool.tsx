@@ -10,7 +10,7 @@ import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 type Phase = "idle" | "preview" | "countdown" | "recording" | "paused" | "done";
-type ErrKind = "denied" | "no-camera" | "busy" | null;
+type ErrKind = "denied" | "no-camera" | "busy" | "unsupported" | "policy" | "recorder" | null;
 
 const MIME_CANDIDATES = [
   'video/mp4;codecs="avc1.42E01E,mp4a.40.2"',
@@ -22,7 +22,7 @@ const MIME_CANDIDATES = [
 
 function pickMime(): string | null {
   if (typeof MediaRecorder === "undefined") return null;
-  return MIME_CANDIDATES.find((m) => MediaRecorder.isTypeSupported(m)) ?? null;
+  return MIME_CANDIDATES.find((m) => MediaRecorder.isTypeSupported?.(m)) ?? null;
 }
 
 function extFor(mime: string): string {
@@ -39,13 +39,15 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   const mimeRef = useRef<string>("video/webm");
   const countTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const rafRef = useRef<number>(0);
-  const frameRef = useRef(0);
-  const startTsRef = useRef(0);
+  const demoRafRef = useRef(0);
+  const [demo, setDemo] = useState(false);
+  const requestRef = useRef(0);
+  const elapsed = useRef(0);
+  const startedAt = useRef(0);
+  const [opening, setOpening] = useState(false);
+  const [hasAudio, setHasAudio] = useState(false);
 
   const [phase, setPhase] = useState<Phase>("idle");
-  const [demo, setDemo] = useState(false);
   const [err, setErr] = useState<ErrKind>(null);
   const [count, setCount] = useState(3);
   const [seconds, setSeconds] = useState(0);
@@ -58,84 +60,50 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   const [microphone, setMicrophone] = useState("default");
 
   const stopEverything = useCallback(() => {
-    cancelAnimationFrame(rafRef.current);
+    requestRef.current++;
+    if (demoRafRef.current) cancelAnimationFrame(demoRafRef.current);
+    demoRafRef.current = 0;
     if (countTimerRef.current) clearInterval(countTimerRef.current);
+    countTimerRef.current = null;
     if (tickRef.current) clearInterval(tickRef.current);
-    if (recRef.current && recRef.current.state !== "inactive") recRef.current.stop();
-    streamRef.current?.getTracks().forEach((tr) => tr.stop());
+    const rec = recRef.current;
+    recRef.current = null;
+    if (rec && rec.state !== "inactive") rec.stop();
+    streamRef.current?.getTracks?.().forEach((tr) => tr.stop());
     streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
   }, []);
 
   useEffect(() => stopEverything, [stopEverything]);
 
-  const startDemo = useCallback(() => {
-    try {
-      const canvas = canvasRef.current;
-      if (!canvas || typeof (canvas as HTMLCanvasElement & { captureStream?: unknown }).captureStream !== "function") throw new Error("captureStream unavailable");
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("2d context unavailable");
-      canvas.width = 1280;
-      canvas.height = 720;
-      frameRef.current = 0;
-      startTsRef.current = performance.now();
-      const draw = () => {
-        frameRef.current += 1;
-        const f = frameRef.current;
-        const now = new Date();
-        ctx.fillStyle = "#111318";
-        ctx.fillRect(0, 0, 1280, 720);
-        const gx = ((performance.now() - startTsRef.current) / 12) % 1680 - 200;
-        const grad = ctx.createLinearGradient(gx, 0, gx + 400, 720);
-        grad.addColorStop(0, "#2563eb");
-        grad.addColorStop(0.5, "#7c3aed");
-        grad.addColorStop(1, "rgba(37,99,235,0)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(gx, 0, 400, 720);
-        ctx.fillStyle = "rgba(255,255,255,0.85)";
-        ctx.font = "600 36px system-ui, sans-serif";
-        ctx.fillText("Demo stream — no camera", 60, 110);
-        ctx.font = "400 28px system-ui, sans-serif";
-        ctx.fillText(now.toTimeString().slice(0, 8), 60, 160);
-        ctx.fillText(`frame ${f} · 1280 x 720 · 30 fps`, 60, 205);
-        rafRef.current = requestAnimationFrame(draw);
-      };
-      draw();
-      const stream = canvas.captureStream(30);
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play().catch(() => {});
-      }
-      setDims({ w: 1280, h: 720 });
-      setDemo(true);
-      setPhase("preview");
-    } catch {
-      setErr("no-camera");
-      setPhase("idle");
-    }
-  }, []);
+  useEffect(() => () => { if (clip) URL.revokeObjectURL(clip.url); }, [clip]);
 
   const startPreview = useCallback(async () => {
+    if (opening) return;
     setErr(null);
     setClip(null);
+    setHasAudio(false);
     setDemo(false);
     stopEverything();
+    const token = requestRef.current;
+    setPhase("idle");
+    const policy = (document as Document & { featurePolicy?: { allowsFeature: (feature: string) => boolean } }).featurePolicy;
+    if (policy && !policy.allowsFeature("camera")) { setErr("policy"); return; }
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) { setErr("unsupported"); return; }
+    } catch { setErr("unsupported"); return; }
+    setOpening(true);
     const [w, h] = resolution.split("x").map(Number);
     const audio: MediaTrackConstraints | boolean =
       micOn === "on" && microphone === "default" ? { echoCancellation: true } : false;
 
-    const hasCamera = (() => {
-      try {
-        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") return false;
-        return true;
-      } catch { return false; }
-    })();
-
-    if (!hasCamera) {
-      startDemo();
-      return;
-    }
+    const classify = (e: unknown): Exclude<ErrKind, null> => {
+      const name = (e as { name?: string })?.name ?? "";
+      if (name === "NotAllowedError" || name === "SecurityError") return "denied";
+      if (name === "NotFoundError" || name === "OverconstrainedError") return "no-camera";
+      if (name === "NotReadableError" || name === "AbortError") return "busy";
+      return "no-camera";
+    };
 
     const video: MediaTrackConstraints = { width: { ideal: w }, height: { ideal: h } };
     if (camera === "first") {
@@ -147,92 +115,216 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
     }
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video, audio });
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play().catch(() => {});
+      if (token !== requestRef.current) return;
+      let stream: MediaStream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video, audio });
+      } catch (error) {
+        if (requestRef.current !== token) return;
+        if ((error as DOMException | null)?.name !== "OverconstrainedError" || !video.deviceId) throw error;
+        const fallback = { ...video };
+        delete fallback.deviceId;
+        stream = await navigator.mediaDevices.getUserMedia({ video: fallback, audio });
       }
-      const vt = stream.getVideoTracks()[0];
-      const s = vt?.getSettings() ?? {};
-      setDemo(false);
-      setDims({ w: s.width ?? w, h: s.height ?? h });
+      if (token !== requestRef.current) { stream.getTracks().forEach((tr) => tr.stop()); return; }
+      streamRef.current = stream;
+      const el = videoRef.current;
+      const cameraTrack = stream.getVideoTracks().find(track => track.readyState === "live" && track.enabled);
+      if (!el || !cameraTrack) throw new DOMException("Camera unavailable", "NotFoundError");
+      cameraTrack.addEventListener("ended", () => {
+        if (requestRef.current !== token) return;
+        stopEverything(); setPhase("idle");
+        setOpening(false);
+        setErr("no-camera");
+      }, { once: true });
+      el.srcObject = stream;
+      let timeout: ReturnType<typeof setTimeout> | undefined;
+      try {
+        await Promise.race([el.play(), new Promise<never>((_, reject) => {
+          timeout = setTimeout(() => reject(new DOMException("No camera frames", "NotReadableError")), 6000);
+        })]);
+      } finally { if (timeout !== undefined) clearTimeout(timeout); }
+      if (requestRef.current !== token) return;
+      if (!el.videoWidth || !el.videoHeight || el.readyState < 2 || cameraTrack.readyState !== "live") {
+        throw new DOMException("No camera frames", "NotReadableError");
+      }
+      setDims({ w: el.videoWidth, h: el.videoHeight });
+      setHasAudio(!!stream.getAudioTracks?.().some((tr) => tr.enabled && tr.readyState === "live"));
       setPhase("preview");
-    } catch {
-      // No camera or permission refused: fall back to a local canvas demo stream
-      // so the full preview / countdown / record / download flow still works.
-      startDemo();
+    } catch (e) {
+      if (token !== requestRef.current) return;
+      stopEverything();
+      setOpening(false);
+      setErr(classify(e));
+      setPhase("idle");
+    } finally {
+      if (token === requestRef.current) setOpening(false);
     }
-  }, [camera, micOn, microphone, resolution, startDemo, stopEverything]);
+  }, [camera, micOn, microphone, resolution, opening, stopEverything]);
 
-  const beginCountdown = useCallback(() => {
-    if (!streamRef.current) return;
-    setClip(null);
-    setCount(3);
-    setPhase("countdown");
-    countTimerRef.current = setInterval(() => {
-      setCount((c) => {
-        if (c <= 1) {
-          if (countTimerRef.current) clearInterval(countTimerRef.current);
-          startRecording();
-          return 0;
-        }
-        return c - 1;
+  const failRecording = useCallback(() => {
+    stopEverything();
+    setDemo(false);
+    setErr("recorder");
+    setPhase("idle");
+  }, [stopEverything]);
+
+  const exitDemo = () => {
+    stopEverything();
+    setDemo(false);
+    setPhase("idle");
+  };
+
+  // Camera failures stay failures until the visitor explicitly asks to use the silent example.
+  const startDemo = () => {
+    if (opening || !err || phase !== "idle") return;
+    stopEverything();
+    try {
+      const canvas = document.createElement("canvas");
+      if (!videoRef.current) { failRecording(); return; }
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("2d context unavailable");
+      canvas.width = 1280;
+      canvas.height = 720;
+      let frame = 0;
+      const started = performance.now();
+      const draw = () => {
+        const f = ++frame;
+        const now = new Date();
+        ctx.fillStyle = "#111318";
+        ctx.fillRect(0, 0, 1280, 720);
+        const gx = ((performance.now() - started) / 12) % 1680 - 200;
+        const grad = ctx.createLinearGradient(gx, 0, gx + 400, 720);
+        grad.addColorStop(0, "#2563eb");
+        grad.addColorStop(0.5, "#7c3aed");
+        grad.addColorStop(1, "rgba(37,99,235,0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(gx, 0, 400, 720);
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        ctx.textAlign = "right";
+        ctx.font = "700 64px system-ui, sans-serif";
+        ctx.fillText(t.demoTitle, 1200, 115);
+        ctx.textAlign = "left";
+        ctx.fillText(t.demoNoCamera, 60, 364);
+        ctx.font = "400 28px system-ui, sans-serif";
+        ctx.fillText(now.toTimeString().slice(0, 8), 60, 430);
+        ctx.fillText(`frame ${f} · 1280 x 720 · 30 fps`, 60, 475);
+        demoRafRef.current = requestAnimationFrame(draw);
+      };
+      draw();
+      const stream = canvas.captureStream(30);
+      streamRef.current = stream;
+      videoRef.current.srcObject = stream;
+      const token = requestRef.current;
+      videoRef.current.play().catch(() => {
+        if (requestRef.current === token) failRecording();
       });
-    }, 1000);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const cancelCountdown = useCallback(() => {
-    if (countTimerRef.current) clearInterval(countTimerRef.current);
-    setPhase("preview");
-  }, []);
+      setErr(null);
+      setHasAudio(false);
+      setDims({ w: canvas.width, h: canvas.height });
+      setDemo(true);
+      setPhase("preview");
+    } catch { failRecording(); }
+  };
 
   const startRecording = useCallback(() => {
     const stream = streamRef.current;
     if (!stream) return;
     const mime = pickMime();
-    if (!mime) {
-      setErr("no-camera");
-      setPhase("idle");
+    if (!mime || !stream.getVideoTracks?.().some((tr) => tr.readyState === "live")) {
+      failRecording();
       return;
     }
     mimeRef.current = mime;
     chunksRef.current = [];
-    const rec = new MediaRecorder(stream, { mimeType: mime });
+    let rec: MediaRecorder;
+    try {
+      rec = new MediaRecorder(stream, { mimeType: mime });
+    } catch { failRecording(); return; }
+    rec.onerror = () => { if (recRef.current === rec) failRecording(); };
     recRef.current = rec;
-    rec.ondataavailable = (ev) => { if (ev.data.size) chunksRef.current.push(ev.data); };
+    rec.ondataavailable = (ev) => { if (recRef.current === rec && ev.data.size) chunksRef.current.push(ev.data); };
     rec.onstop = () => {
+      if (recRef.current !== rec) return;
+      if (startedAt.current) elapsed.current += performance.now() - startedAt.current;
+      startedAt.current = 0;
+      recRef.current = null;
       const type = rec.mimeType || mimeRef.current;
       const blob = new Blob(chunksRef.current, { type });
-      if (tickRef.current) clearInterval(tickRef.current);
-      setClip({ url: URL.createObjectURL(blob), ext: extFor(type), seconds: secondsRef.current });
+      stopEverything();
+      if (!blob.size) { failRecording(); return; }
+      const seconds = Math.round(elapsed.current / 10) / 100;
+      setClip({ url: URL.createObjectURL(blob), ext: extFor(type), seconds });
       setPhase("done");
     };
     setSeconds(0);
-    secondsRef.current = 0;
-    rec.start(250);
+    elapsed.current = 0;
+    try { rec.start(250); } catch { failRecording(); return; }
+    startedAt.current = performance.now();
     setPhase("recording");
     tickRef.current = setInterval(() => {
-      secondsRef.current += 1;
-      setSeconds(secondsRef.current);
+      const current = startedAt.current ? performance.now() - startedAt.current : 0;
+      setSeconds(Math.floor((elapsed.current + current) / 1000));
+    }, 200);
+  }, [failRecording, stopEverything]);
+
+  const beginCountdown = useCallback(() => {
+    if (!streamRef.current || countTimerRef.current || recRef.current) return;
+    let left = 3;
+    setCount(left);
+    setPhase("countdown");
+    countTimerRef.current = setInterval(() => {
+      left -= 1;
+      if (left > 0) { setCount(left); return; }
+      if (countTimerRef.current) clearInterval(countTimerRef.current);
+      countTimerRef.current = null;
+      startRecording();
     }, 1000);
-  }, []);
+  }, [startRecording]);
 
-  const secondsRef = useRef(0);
+  const cancelCountdown = () => {
+    if (!countTimerRef.current) return;
+    clearInterval(countTimerRef.current);
+    countTimerRef.current = null;
+    setPhase("preview");
+  };
 
-  const pauseRecording = () => { recRef.current?.state === "recording" && recRef.current.pause(); setPhase("paused"); };
-  const resumeRecording = () => { recRef.current?.state === "paused" && recRef.current.resume(); setPhase("recording"); };
-  const stopRecording = () => { if (recRef.current && recRef.current.state !== "inactive") recRef.current.stop(); };
+  const holdClock = () => {
+    if (startedAt.current) elapsed.current += performance.now() - startedAt.current;
+    startedAt.current = 0;
+  };
+  const pauseRecording = () => {
+    const rec = recRef.current;
+    if (rec?.state !== "recording") return;
+    rec.pause();
+    holdClock();
+    setPhase("paused");
+  };
+  const resumeRecording = () => {
+    const rec = recRef.current;
+    if (rec?.state !== "paused") return;
+    rec.resume();
+    startedAt.current = performance.now();
+    setPhase("recording");
+  };
+  const stopRecording = () => {
+    const rec = recRef.current;
+    if (!rec || rec.state === "inactive") return;
+    holdClock();
+    rec.stop();
+  };
 
-  const retake = useCallback(() => {
-    if (clip) URL.revokeObjectURL(clip.url);
-    setClip(null);
-    setPhase(streamRef.current ? "preview" : "idle");
-  }, [clip]);
+  const retake = () => { setDemo(false); setClip(null); setPhase("idle"); };
+  const resetPreview = () => {
+    if (phase === "preview") { stopEverything(); setPhase("idle"); }
+  };
+  const locked = opening || phase === "countdown" || phase === "recording" || phase === "paused";
 
   const errText =
-    err === "denied" ? t.errCameraDenied
+    err === "policy" ? t.recorderPolicy
+    : err === "unsupported" ? t.recorderUnavailable
+    : err === "recorder" ? t.recorderFailed
+    : err === "denied" ? t.errCameraDenied
     : err === "no-camera" ? t.errNoCamera
     : err === "busy" ? t.errCameraBusy
     : null;
@@ -246,31 +338,31 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   const settings = (
     <Fields columns={3}>
       <Field label={t.camera} htmlFor="rec-camera">
-        <select id="rec-camera" data-tool-input="camera" value={camera} onChange={(e) => { setCamera(e.target.value); if (streamRef.current) startPreview(); }}>
+        <select disabled={locked} id="rec-camera" data-tool-input="camera" value={camera} onChange={(e) => { setCamera(e.target.value); resetPreview(); }}>
           <option value="default">{t.cameraDefault}</option>
           <option value="first">{t.cameraFirst}</option>
         </select>
       </Field>
       <Field label={t.microphone} htmlFor="rec-mic">
-        <select id="rec-mic" data-tool-input="microphone" value={microphone} onChange={(e) => { setMicrophone(e.target.value); if (streamRef.current) startPreview(); }}>
+        <select disabled={locked} id="rec-mic" data-tool-input="microphone" value={microphone} onChange={(e) => { setMicrophone(e.target.value); setMicOn(e.target.value === "none" ? "off" : "on"); resetPreview(); }}>
           <option value="default">{t.micDefault}</option>
           <option value="none">{t.micNone}</option>
         </select>
       </Field>
       <Field label={t.resolution} htmlFor="rec-res">
-        <select id="rec-res" data-tool-input="resolution" value={resolution} onChange={(e) => { setResolution(e.target.value); if (streamRef.current) startPreview(); }}>
+        <select disabled={locked} id="rec-res" data-tool-input="resolution" value={resolution} onChange={(e) => { setResolution(e.target.value); resetPreview(); }}>
           <option value="1280x720">{t.res720}</option>
           <option value="1920x1080">{t.res1080}</option>
         </select>
       </Field>
       <Field label={t.mirrorPreview} htmlFor="rec-mirror">
-        <select id="rec-mirror" data-tool-input="mirror" value={mirror} onChange={(e) => setMirror(e.target.value)}>
+        <select disabled={locked} id="rec-mirror" data-tool-input="mirror" value={mirror} onChange={(e) => setMirror(e.target.value)}>
           <option value="mirrored">{t.mirrored}</option>
           <option value="straight">{t.straight}</option>
         </select>
       </Field>
       <Field label={t.micToggle} htmlFor="rec-micon">
-        <select id="rec-micon" data-tool-input="mic-on" value={micOn} onChange={(e) => { setMicOn(e.target.value); if (streamRef.current) startPreview(); }}>
+        <select disabled={locked} id="rec-micon" data-tool-input="mic-on" value={micOn} onChange={(e) => { setMicOn(e.target.value); setMicrophone(e.target.value === "off" ? "none" : "default"); resetPreview(); }}>
           <option value="on">{t.micOn}</option>
           <option value="off">{t.micOff}</option>
         </select>
@@ -279,57 +371,46 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   );
 
   const viewfinder = (
-    <div className="vf" data-state={phase === "done" ? "result" : phase === "idle" ? "empty" : "live"}>
-      <video ref={videoRef} className={mirror === "mirrored" ? "is-mirrored" : ""} muted playsInline autoPlay />
-      <canvas ref={canvasRef} width={1280} height={720} hidden aria-hidden="true" />
+    <div className="vf" data-demo={demo || undefined} data-state={phase === "done" ? "result" : phase === "idle" ? "empty" : "live"}>
+      <video ref={videoRef} className={!demo && mirror === "mirrored" ? "is-mirrored" : ""} muted playsInline autoPlay />
       <div className="vf-corners" aria-hidden="true"><i /><i /><i /><i /></div>
       {phase === "recording" || phase === "paused" ? (
         <span className="vf-chip vf-chip-tl vf-rec"><i aria-hidden="true" /> {phase === "paused" ? t.recordingPaused : t.recordingLabel} {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span>
       ) : (
-        <span className="vf-chip vf-chip-tl">{formatMessage(t.previewNote, { mirror: mirror === "mirrored" ? t.mirrored : t.straight, w: dims.w, h: dims.h })}</span>
+        <span className="vf-chip vf-chip-tl">{formatMessage(demo ? t.demoNote : t.previewNote, { mirror: mirror === "mirrored" ? t.mirrored : t.straight, w: dims.w, h: dims.h })}</span>
       )}
-      <span className="vf-chip vf-chip-tr">{dims.w} x {dims.h}</span>
-      <span className="vf-chip vf-chip-bl">{micOn === "on" ? `${t.micToggle} ${t.micOn.toLowerCase()}` : t.micOffNote}</span>
+      {phase === "recording" || phase === "paused" ? <span className="vf-chip vf-chip-tr">{dims.w} × {dims.h}</span> : null}
+      <span className="vf-chip vf-chip-bl">{(phase === "idle" ? micOn === "on" && microphone !== "none" : hasAudio) ? `${t.micToggle} ${t.micOn.toLowerCase()}` : t.micOffNote}</span>
       {phase === "countdown" ? (
         <div className="vf-countdown" role="status">{formatMessage(t.countdownLabel, { n: count })}</div>
       ) : null}
-      {phase === "idle" || phase === "done" ? (
+      {phase === "idle" && !err ? (
         <div className="vf-idle">
           <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M15 10l5-3v10l-5-3M3 6h12a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V7a1 1 0 011-1z" /></svg>
           <span>{t.noPreviewYet}</span>
         </div>
       ) : null}
-      {errText ? (
-        <div className="vf-error" role="alert">
-          <span>{errText}</span>
-          <span style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
-            <button className="ss-primary" data-action="try-again" onClick={startPreview}>{t.tryAgain}</button>
-            {err === "no-camera" ? <a className="ss-secondary" href="/webcam-test/" style={{ minHeight: 44 }}>{t.openWebcamTest}</a> : null}
-          </span>
-        </div>
-      ) : null}
     </div>
   );
 
-  const live = phase === "preview" || phase === "countdown" || phase === "recording" || phase === "paused";
-
   const actions = (
-    <div className="capability-actions" style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
-      {phase === "preview" || phase === "idle" || (phase === "done" && !streamRef.current) ? (
-        <PrimaryAction
-          className="primary"
-          data-jtbd-action="record"
-          onClick={startPreview}
-        >
-          {streamRef.current ? t.restartPreview : t.startPreview}
+    <div className="capability-actions" style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+      {errText ? <p role="alert" className="tool-status" data-tool-output="">{errText}</p> : null}
+      {phase === "preview" ? <button data-action="record" onClick={beginCountdown} className="ss-primary">{demo ? t.recordDemo : t.record}</button> : null}
+      {demo && phase === "preview" ? (
+        <button className="ss-secondary" data-action="exit-demo" onClick={exitDemo}>{t.exitDemo}</button>
+      ) : phase === "preview" ? (
+        <button className="ss-secondary" data-action="stop-preview" onClick={resetPreview}>{t.stopPreview}</button>
+      ) : phase === "idle" ? (
+        <PrimaryAction className="primary" data-jtbd-action="record" onClick={startPreview} disabled={opening}>
+          {opening ? t.waiting : err ? t.tryAgain : t.startPreview}
         </PrimaryAction>
-      ) : (
-        <PrimaryAction className="primary" data-jtbd-action="record" data-action="record" onClick={startPreview} hint={undefined}>
-          {t.restartPreview}
-        </PrimaryAction>
-      )}
-      {err ? <span className="tool-status" data-tool-output="" role="alert" style={{ margin: 0 }}>{errText}</span> : null}
-      {phase === "preview" ? <button className="ss-secondary" data-action="record" onClick={beginCountdown}>{t.record}</button> : null}
+      ) : null}
+      {err && err !== "recorder" && err !== "policy" && typeof HTMLCanvasElement !== "undefined" &&
+        typeof HTMLCanvasElement.prototype.captureStream === "function" && typeof MediaRecorder !== "undefined" ? (
+        <button className="ss-secondary" data-action="try-demo" onClick={startDemo}>{t.tryDemo}</button>
+      ) : null}
+      {err === "no-camera" ? <a className="ss-secondary" href="/webcam-test/">{t.openWebcamTest}</a> : null}
       {phase === "countdown" ? <button className="ss-secondary" data-action="cancel-countdown" onClick={cancelCountdown}>{t.cancelCountdown}</button> : null}
       {phase === "recording" ? (
         <>
@@ -349,11 +430,11 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   const result = clip ? (
     <div data-tool-output="" data-state="result" style={{ display: "grid", gap: 12 }}>
       <p className="tool-status" style={{ margin: 0 }}>
-        {t.recordingDone} · {formatMessage(t.takeLength, { s: clip.seconds, ext: clip.ext.toUpperCase() })}
+        {demo ? t.demoDone : t.recordingDone} · {formatMessage(t.takeLength, { s: clip.seconds, ext: clip.ext.toUpperCase() })}
       </p>
       <video src={clip.url} controls playsInline style={{ width: "100%", borderRadius: 10, background: "var(--screen)" }} />
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-        <a className="ss-primary" data-action="download" href={clip.url} download={`webcam-recording.${clip.ext}`}>{t.download}</a>
+        <a className="ss-primary" data-action="download" href={clip.url} download={`${demo ? "silent-demo" : "webcam-recording"}.${clip.ext}`}>{demo ? t.downloadDemo : t.download}</a>
         <button className="ss-secondary" data-action="retake" onClick={retake}>{t.retake}</button>
       </div>
     </div>
@@ -366,14 +447,13 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       data-state={state}
     >
       <ToolFrame id="recorder" label={t.recorderLabel} state={state === "result" ? "success" : state === "working" ? "working" : state === "error" ? "error" : "idle"} error={err ?? undefined}>
-        <div style={{ display: "grid", gap: 16 }}>
-          {settings}
+        {phase !== "done" ? <div className="camera-stage">
+          {demo ? <p role="status" className="tool-status" style={{ margin: 0 }}>{t.demoStatus}</p> : null}
           {viewfinder}
           {actions}
-          <p className="tool-status" data-tool-output="" style={{ margin: 0 }}>
-            {phase === "done" && clip ? `${t.recordingDone} · ${clip.seconds} s · ${clip.ext.toUpperCase()}` : t.noPreviewYet}
-          </p>
-        </div>
+          {phase === "preview" ? <p className="tool-status" style={{ margin: 0 }}>{t.beforeRecording}</p> : null}
+          {!demo && settings}
+        </div> : null}
         {result}
       </ToolFrame>
     </div>

@@ -87,7 +87,10 @@ main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
 .skip-link:focus { left: 0; }
 
 /* ---------- chrome ---------- */
+/* These chrome rules must sit in the same @layer components as the layout kit,
+   so the kit's narrow-screen container-query rules can hide the inline nav. */
 
+@layer components {
 .ss-header { background: var(--stage); color: var(--dark-ink); }
 .ss-header-row { color: var(--dark-ink); }
 .ss-header a { color: var(--dark-ink); text-decoration: none; }
@@ -109,6 +112,7 @@ main a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
   text-decoration: none !important; border: 1px solid transparent;
 }
 .ss-header-cta:hover { background: var(--accent-hover); color: var(--on-accent) !important; text-decoration: none !important; }
+}
 
 .ss-footer { background: var(--stage); color: var(--dark-muted); margin-top: 64px; padding: 48px 0 32px; }
 .ss-footer h2, .ss-footer h3 { color: var(--dark-ink); font-size: 1.05rem; margin: 0 0 12px; }
@@ -303,4 +307,103 @@ th { font-family: var(--font-display); font-weight: 600; background: var(--surfa
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+}
+
+[data-capability="webcam-recorder"] .ss-tool select:disabled { color: #475a6e; opacity: 1; background: #eef3f7; }
+:is([data-capability="webcam-recorder"], [data-capability="webcam-test"]) .ss-tool .ss-secondary { color: var(--text); border-color: #8291a3; }
+:is([data-capability="webcam-recorder"], [data-capability="webcam-test"]) .ss-tool .ss-secondary:hover { background: #eef3f7; }
+/* Keep the countdown inside the viewfinder, including narrow tool columns. */
+[data-capability="webcam-recorder"] .vf { container-type: inline-size; }
+[data-capability="webcam-recorder"] .vf-countdown {
+  font-size: clamp(1rem, 9cqw, 4rem);
+  line-height: 1.15;
+  text-align: center;
+  padding-inline: 12px;
+  background: rgb(10 18 32 / 0.76);
+}
+[data-capability="webcam-recorder"] .vf:has(.vf-countdown) .vf-chip,
+[data-capability="webcam-recorder"] .vf[data-state="empty"] .vf-chip { display: none; }
+[data-capability="webcam-recorder"] .tool-status { color: #26374a; }
+[data-capability="webcam-recorder"] .capability-actions [role="alert"] {
+  color: #90281b;
+  flex-basis: 100%;
+  margin: 0;
+}
+@container (max-width: 32rem) {
+  [data-capability="webcam-recorder"] .vf .vf-chip-tr,
+  [data-capability="webcam-recorder"] .vf .vf-chip-tl:not(.vf-rec) { display: none; }
+  [data-capability="webcam-recorder"] .vf .vf-chip-tl { right: auto; }
+  [data-capability="webcam-recorder"] .vf .vf-idle { padding: 10px 26px; font-size: 0.875rem; }
+}
+@media (min-width: 60rem) {
+  [data-capability="webcam-recorder"] .ss-tool > div:has(> .vf):has(> .ss-fields) {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 26%);
+    align-items: start;
+  }
+  [data-capability="webcam-recorder"] .ss-tool > div:has(> .vf):has(> .ss-fields) > .ss-fields {
+    grid-column: 2; grid-row: 1 / span 3;
+    grid-template-columns: 1fr;
+  }
+  [data-capability="webcam-recorder"] .ss-tool > div:has(> .vf):has(> .ss-fields) > :not(.ss-fields) { grid-column: 1; }
+  [data-capability="webcam-test"] .ss-tool { max-width: 48rem; margin-inline: auto; }
+}
+@media (max-width: 30rem) {
+  [data-capability="webcam-recorder"] .ss-tool { padding: 14px; }
+  [data-capability="webcam-recorder"] .capability-actions button:only-child { width: 100%; }
+  [data-capability="webcam-recorder"] .ss-fields { row-gap: 7px; }
+  [data-capability="webcam-recorder"] .ss-field { gap: 2px; }
+}
+.ss-header .ss-header-drawer, .ss-header .ss-header-drop {
+  --text: #101c2e;
+  --surface: #fff;
+  --surface-alt: #eef3f7;
+}
+.ss-header .ss-header-drawer a[aria-current="page"] { color: var(--text); }
+[data-capability="webcam-test"] .vf { container-type: inline-size; }
+[data-capability="webcam-test"] .tool-status { color: #26374a; }
+[data-capability="webcam-test"] .tool-status[role="alert"] { margin: 0; color: #90281b; }
+[data-capability="webcam-test"] .vf[data-state="empty"] .vf-chip { display: none; }
+[data-capability="webcam-test"] .captured-frame { min-width: 0; max-width: 100%; }
+@container (max-width: 32rem) {
+  [data-capability="webcam-test"] .vf .vf-chip { display: none; }
+  [data-capability="webcam-test"] .vf .vf-idle { padding: 10px 26px; font-size: 0.875rem; }
+}
+[data-capability="webcam-recorder"] .ss-tool > div:has(> .vf):not(:has(> .ss-fields)) { max-inline-size: 48rem; margin-inline: auto; width: 100%; }
+[data-capability="webcam-recorder"] .ss-tool [role="status"].tool-status { text-align: center; font-weight: 600; }
+[data-capability="webcam-recorder"] .vf[data-demo] .vf-chip:not(.vf-rec) { display: none; }
+[data-capability="webcam-recorder"] .vf[data-demo] ~ .capability-actions { justify-content: center; }
+[data-capability="webcam-recorder"] .vf[data-state="empty"]:has(+ .capability-actions [role="alert"]) { display: none; }
+@media (max-width: 30rem) {
+  [data-capability="webcam-recorder"] :is(.vf[data-demo],.vf[data-state="empty"]) ~ .capability-actions > :is(button,a) { width: 100%; }
+}
+[data-capability="microphone-test"] .ss-tool { max-inline-size: 48rem; margin-inline: auto; }
+[data-capability="microphone-test"] .tool-status { text-align: center; color: #26374a; }
+[data-capability="microphone-test"] .tool-status[role="alert"] { color: #90281b; }
+[data-capability="microphone-test"] .ss-tool .ss-secondary { color: var(--text); border-color: #8291a3; }
+[data-capability="microphone-test"] .meter { overflow: hidden; }
+
+.camera-stage { display: grid; gap: 16px; }
+/* Give the active task priority on compact screens and keep every state legible. */
+:is([data-capability="webcam-recorder"], [data-capability="webcam-test"], [data-capability="microphone-test"]) .ss-tool :is(button, a[download]) { min-block-size: 44px; }
+[data-capability="webcam-recorder"] [data-action="record"] { order: -1; }
+[data-capability="webcam-recorder"] .ss-tool .capability-actions { align-items: center; }
+[data-capability="webcam-recorder"] .ss-tool .capability-actions [role="alert"] { text-align: start; }
+[data-capability="webcam-recorder"] .ss-tool > div:has(> .vf) .tool-status { line-height: 1.5; margin-block: 0; }
+[data-capability="webcam-recorder"] .vf-idle { max-inline-size: 100%; }
+[data-capability="microphone-test"] .tool-status { text-wrap: balance; line-height: 1.5; }
+@media (max-width: 26rem) {
+  [data-capability="webcam-recorder"] .ss-tool .capability-actions > :is(button, a),
+  [data-capability="microphone-test"] .ss-tool button { width: 100%; justify-content: center; }
+}
+[data-capability="webcam-test"] .vf:has(+ [role="alert"]) { display: none; }
+[data-capability="webcam-recorder"] .camera-stage:has([role="alert"]) { align-content: start; }
+[data-capability="webcam-recorder"] .ss-tool > [data-state="result"] { width: min(100%,48rem); margin-inline: auto; }
+[data-capability="webcam-recorder"] .ss-tool > [data-state="result"] video { max-height: 55dvh; }
+@media (max-width: 30rem) { [data-capability="webcam-recorder"] .ss-tool .capability-actions button { inline-size: 100%; max-inline-size: none; } }
+
+[data-capability="webcam-recorder"] .camera-stage .vf-chip-tl { right: auto; max-inline-size: calc(100% - 3rem); }
+@media (min-width:60rem) {
+  [data-capability="webcam-recorder"] .ss-tool > .camera-stage:has([role="alert"]):has(> .ss-fields) { display: flex; flex-direction: column; align-items: stretch; }
+  [data-capability="webcam-recorder"] .ss-tool > .camera-stage:has([role="alert"]):has(> .ss-fields) > .ss-fields { grid-template-columns: repeat(auto-fit,minmax(min(10rem,100%),1fr)); }
+  [data-capability="webcam-recorder"] .camera-stage .capability-actions:has([role="alert"]) { padding: 1rem; background: #fff6f0; border-inline-start: 3px solid #ac3821; border-radius: .5rem; }
 }

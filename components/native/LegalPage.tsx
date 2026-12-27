@@ -13,15 +13,10 @@ export default function LegalPage({ content, active }: { content: PageContent; a
       <SiteHeader config={siteConfig} />
       <main id="main">
         <Section id="top" title={content.h1} lead={content.heroText} />
-        <Sections sections={rest} />
+        <Sections sections={rest} faq={content.faq} />
         {last ? (
           <Section id={last.id} title={last.title} band>
             <a className="ss-button ss-primary" href="/">Open the recorder</a>
-          </Section>
-        ) : null}
-        {content.faq?.length ? (
-          <Section id="faq" title="Questions people ask">
-            <Sections sections={[]} faq={content.faq} />
           </Section>
         ) : null}
       </main>
