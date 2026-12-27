@@ -147,14 +147,42 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
         setErr("no-camera");
       }, { once: true });
       el.srcObject = stream;
-      let timeout: ReturnType<typeof setTimeout> | undefined;
-      try {
-        await Promise.race([el.play(), new Promise<never>((_, reject) => {
-          timeout = setTimeout(() => reject(new DOMException("No camera frames", "NotReadableError")), 6000);
-        })]);
-      } finally { if (timeout !== undefined) clearTimeout(timeout); }
+      // Muted: a camera preview never plays sound, and a muted stream keeps
+      // autoplay allowed in engines that drop the click gesture after the
+      // async permission prompt (WebKit).
+      el.muted = true;
+      el.playsInline = true;
+      // Autoplay is best-effort: what must arrive is the picture. Wait for a
+      // real frame on events, with a poll fallback, instead of failing on the
+      // play() promise.
+      void el.play().catch(() => {});
+      const hasFrame = () => el.videoWidth > 0 && el.videoHeight > 0 && el.readyState >= 2;
+      if (!hasFrame()) {
+        await new Promise<void>((resolve, reject) => {
+          let timeout: ReturnType<typeof setTimeout> | undefined;
+          const done = () => {
+            if (timeout !== undefined) clearTimeout(timeout);
+            el.removeEventListener("loadeddata", onFrame);
+            el.removeEventListener("timeupdate", onFrame);
+            clearInterval(poll);
+            resolve();
+          };
+          const onFrame = () => { if (hasFrame()) done(); };
+          const fail = () => {
+            if (timeout !== undefined) clearTimeout(timeout);
+            el.removeEventListener("loadeddata", onFrame);
+            el.removeEventListener("timeupdate", onFrame);
+            clearInterval(poll);
+            reject(new DOMException("No camera frames", "NotReadableError"));
+          };
+          el.addEventListener("loadeddata", onFrame);
+          el.addEventListener("timeupdate", onFrame);
+          const poll = setInterval(onFrame, 250);
+          timeout = setTimeout(fail, 8000);
+        });
+      }
       if (requestRef.current !== token) return;
-      if (!el.videoWidth || !el.videoHeight || el.readyState < 2 || cameraTrack.readyState !== "live") {
+      if (!hasFrame() || cameraTrack.readyState !== "live") {
         throw new DOMException("No camera frames", "NotReadableError");
       }
       setDims({ w: el.videoWidth, h: el.videoHeight });
