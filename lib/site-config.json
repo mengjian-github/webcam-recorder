@@ -294,6 +294,17 @@
       "copyContractRef": "copy:a0a088e2470d02af6e329397dde772ad3c6b9ea4b14957993ca1ce3014385902",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/webcam-recorder-vs-phone-camera/",
+      "contentKey": "webcam-recorder-vs-phone-camera",
+      "role": "compare",
+      "title": "Webcam Recorder vs Phone Camera: Which Should You Use?",
+      "description": "Phone camera or webcam recorder? Compare desk setup, framing, audio, storage and workflow to pick the faster way to record yourself at your computer.",
+      "index": true,
+      "navLabel": "Webcam vs Phone",
+      "lastModified": "2026-12-26",
+      "canonical": "/webcam-recorder-vs-phone-camera/"
     }
   ],
   "nav": [
@@ -321,6 +332,10 @@
         {
           "label": "Record Online",
           "href": "/record-video-online/"
+        },
+        {
+          "label": "Webcam vs Phone",
+          "href": "/webcam-recorder-vs-phone-camera/"
         }
       ]
     }
@@ -1869,6 +1884,10 @@
         {
           "label": "Record Online",
           "href": "/record-video-online/"
+        },
+        {
+          "label": "Webcam vs Phone",
+          "href": "/webcam-recorder-vs-phone-camera/"
         }
       ]
     },
