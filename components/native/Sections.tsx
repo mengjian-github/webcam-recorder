@@ -59,13 +59,14 @@ export function ContentSection({ s, band }: { s: PageSection; band?: boolean }) 
 
 /** A page's long copy: its sections in order, then its FAQ. */
 export function Sections({ sections, faq, faqTitle = "Questions people ask" }: { sections: PageSection[]; faq?: PageContent["faq"]; faqTitle?: string }) {
+  const faqId = sections.some((s) => s.id === "faq") ? "faq-answers" : "faq";
   return (
     <>
       {sections.map((s, i) => (
         <ContentSection key={s.id} s={s} band={i % 2 === 1} />
       ))}
       {faq?.length ? (
-        <Section id="faq" title={faqTitle} band={sections.length % 2 === 1}>
+        <Section id={faqId} title={faqTitle} band={sections.length % 2 === 1}>
           <Faq items={faq.map((q) => ({ question: q.question, answer: q.answer }))} />
         </Section>
       ) : null}

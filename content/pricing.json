@@ -107,11 +107,11 @@
     },
     {
       "question": "How do I cancel a Pro subscription?",
-      "answer": "Cancel from your billing management page before the next renewal date. Once cancelled, Pro access continues until the end of the paid period you already paid for, and your account does not renew after that. Your locally saved video files are unaffected because they are already on your device."
+      "answer": "Cancel any time from your subscription settings or by writing through the [contact form](/contact/) with the email address you paid with, before the next renewal date. Cancelling stops the next charge; Pro access continues until the end of the paid period you already paid for and does not renew after that. Your locally saved video files are unaffected because they are already on your device."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds are handled under the terms published for this site. Before requesting one, check the [terms of service](/terms/) for eligibility and timing, then send your purchase details through the contact page so the charge can be located in Stripe without delay."
+      "answer": "Refunds are handled case by case under the [refund and cancellation policy](/refund/): there is no automatic refund, but a charge made in error or a Pro tool that cannot be made to work on your device is refunded. Send your purchase details through the [contact form](/contact/) so the charge can be located in Stripe without delay."
     },
     {
       "question": "What happens to my exports if I hit the monthly limit?",
@@ -183,7 +183,7 @@
             "name": "How do I cancel a Pro subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from your billing management page before the next renewal date. Once cancelled, Pro access continues until the end of the paid period you already paid for, and your account does not renew after that. Your locally saved video files are unaffected because they are already on your device."
+              "text": "Cancel any time from your subscription settings or by writing through the contact form with the email address you paid with, before the next renewal date. Cancelling stops the next charge; Pro access continues until the end of the paid period you already paid for and does not renew after that. Your locally saved video files are unaffected because they are already on your device."
             }
           },
           {
@@ -191,7 +191,7 @@
             "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refunds are handled under the terms published for this site. Before requesting one, check the terms of service for eligibility and timing, then send your purchase details through the contact page so the charge can be located in Stripe without delay."
+              "text": "Refunds are handled case by case under the refund and cancellation policy: there is no automatic refund, but a charge made in error or a Pro tool that cannot be made to work on your device is refunded. Send your purchase details through the contact form so the charge can be located in Stripe without delay."
             }
           },
           {

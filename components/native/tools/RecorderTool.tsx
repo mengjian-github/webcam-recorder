@@ -41,6 +41,7 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const demoRafRef = useRef(0);
   const [demo, setDemo] = useState(false);
+  const [autoDemo, setAutoDemo] = useState(false);
   const requestRef = useRef(0);
   const elapsed = useRef(0);
   const startedAt = useRef(0);
@@ -93,6 +94,7 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
     setClip(null);
     setHasAudio(false);
     setDemo(false);
+    setAutoDemo(false);
     stopEverything();
     const token = requestRef.current;
     setPhase("idle");
@@ -130,10 +132,34 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
         stream = await navigator.mediaDevices.getUserMedia({ video, audio });
       } catch (error) {
         if (requestRef.current !== token) return;
-        if ((error as DOMException | null)?.name !== "OverconstrainedError" || !video.deviceId) throw error;
-        const fallback = { ...video };
-        delete fallback.deviceId;
-        stream = await navigator.mediaDevices.getUserMedia({ video: fallback, audio });
+        const name = (error as DOMException | null)?.name ?? "";
+        if (name === "OverconstrainedError" && video.deviceId) {
+          const fallback = { ...video };
+          delete fallback.deviceId;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ video: fallback, audio });
+          } catch (retry) {
+            if (requestRef.current !== token) return;
+            if (!audio || (retry as DOMException | null)?.name === "NotAllowedError" || (retry as DOMException | null)?.name === "SecurityError") throw retry;
+            stream = await navigator.mediaDevices.getUserMedia({ video: fallback, audio: false });
+          }
+        } else if (audio && name !== "NotAllowedError" && name !== "SecurityError") {
+          // A camera can work while no microphone exists (or is busy): keep the
+          // preview going without sound instead of failing the whole recording.
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
+          } catch (videoOnlyError) {
+            if (video.deviceId && (videoOnlyError as DOMException | null)?.name === "OverconstrainedError") {
+              const fallback = { ...video };
+              delete fallback.deviceId;
+              stream = await navigator.mediaDevices.getUserMedia({ video: fallback, audio: false });
+            } else {
+              throw videoOnlyError;
+            }
+          }
+        } else {
+          throw error;
+        }
       }
       if (token !== requestRef.current) { stream.getTracks().forEach((tr) => tr.stop()); return; }
       streamRef.current = stream;
@@ -152,48 +178,40 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       // async permission prompt (WebKit).
       el.muted = true;
       el.playsInline = true;
-      // Autoplay is best-effort: what must arrive is the picture. Wait for a
-      // real frame on events, with a poll fallback, instead of failing on the
-      // play() promise.
+      // Autoplay is best-effort: the live stream is the preview. Enter the
+      // preview as soon as the camera track is live instead of waiting for a
+      // frame, so engines that paint the first frame late (WebKit) still let
+      // the visitor record; the size updates once real frames arrive.
       void el.play().catch(() => {});
-      const hasFrame = () => el.videoWidth > 0 && el.videoHeight > 0 && el.readyState >= 2;
-      if (!hasFrame()) {
-        await new Promise<void>((resolve, reject) => {
-          let timeout: ReturnType<typeof setTimeout> | undefined;
-          const done = () => {
-            if (timeout !== undefined) clearTimeout(timeout);
-            el.removeEventListener("loadeddata", onFrame);
-            el.removeEventListener("timeupdate", onFrame);
-            clearInterval(poll);
-            resolve();
-          };
-          const onFrame = () => { if (hasFrame()) done(); };
-          const fail = () => {
-            if (timeout !== undefined) clearTimeout(timeout);
-            el.removeEventListener("loadeddata", onFrame);
-            el.removeEventListener("timeupdate", onFrame);
-            clearInterval(poll);
-            reject(new DOMException("No camera frames", "NotReadableError"));
-          };
-          el.addEventListener("loadeddata", onFrame);
-          el.addEventListener("timeupdate", onFrame);
-          const poll = setInterval(onFrame, 250);
-          timeout = setTimeout(fail, 8000);
-        });
-      }
+      const syncDims = () => {
+        if (requestRef.current !== token) return;
+        if (el.videoWidth > 0 && el.videoHeight > 0) setDims({ w: el.videoWidth, h: el.videoHeight });
+      };
+      el.addEventListener("loadeddata", syncDims);
+      el.addEventListener("resize", syncDims);
       if (requestRef.current !== token) return;
-      if (!hasFrame() || cameraTrack.readyState !== "live") {
-        throw new DOMException("No camera frames", "NotReadableError");
-      }
-      setDims({ w: el.videoWidth, h: el.videoHeight });
+      const trackSettings = typeof cameraTrack.getSettings === "function" ? cameraTrack.getSettings() : {};
+      setDims(
+        el.videoWidth > 0 && el.videoHeight > 0
+          ? { w: el.videoWidth, h: el.videoHeight }
+          : trackSettings.width && trackSettings.height
+            ? { w: trackSettings.width, h: trackSettings.height }
+            : { w: 1280, h: 720 }
+      );
       setHasAudio(!!stream.getAudioTracks?.().some((tr) => tr.enabled && tr.readyState === "live"));
       setPhase("preview");
     } catch (e) {
       if (token !== requestRef.current) return;
       stopEverything();
       setOpening(false);
-      setErr(classify(e));
+      const kind = classify(e);
+      setErr(kind);
       setPhase("idle");
+      // As the earlier version did, a camera that cannot open (no device,
+      // busy, or an engine that refuses the capture) falls straight into the
+      // silent example instead of leaving the visitor on an error screen.
+      // Permission refusal stays an error.
+      if (kind === "no-camera" || kind === "busy") setAutoDemo(true);
     } finally {
       if (token === requestRef.current) setOpening(false);
     }
@@ -214,7 +232,7 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
 
   // Camera failures stay failures until the visitor explicitly asks to use the silent example.
   const startDemo = () => {
-    if (opening || !err || phase !== "idle") return;
+    if (opening || phase !== "idle") return;
     stopEverything();
     try {
       const canvas = document.createElement("canvas");
@@ -263,6 +281,15 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       setPhase("preview");
     } catch { failRecording(); }
   };
+
+  // A camera that cannot open falls into the silent example, as it did before.
+  useEffect(() => {
+    if (!autoDemo) return;
+    if (opening || phase !== "idle") return;
+    setAutoDemo(false);
+    startDemo();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoDemo, opening, phase]);
 
   const startRecording = useCallback(() => {
     const stream = streamRef.current;

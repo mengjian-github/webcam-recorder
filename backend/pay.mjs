@@ -190,7 +190,7 @@ export async function fulfillStripeEvent(event, env) {
     const session = obj;
     if (!session?.id) throw new Error("stripe_event_missing_session");
     const meta = session.metadata || {};
-    if (session.payment_status !== "paid" && session.status !== "complete") {
+    if (session.payment_status !== "paid") {
       return { received: true };
     }
     if (await orderGranted(env, session.id)) return { received: true };

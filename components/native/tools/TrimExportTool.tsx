@@ -178,7 +178,14 @@ export default function TrimExportTool({ t }: { t: UiStrings }) {
       await finished;
       src.disconnect();
       audioCtx.close().catch(() => {});
-      const blob = new Blob(chunks, { type: rec.mimeType || "video/webm" });
+      const rawBlob = new Blob(chunks, { type: rec.mimeType || "video/webm" });
+      let blob = rawBlob;
+      if (rawBlob.size && (rec.mimeType || type).includes("webm")) {
+        // MediaRecorder WebM has no Duration in its header; write the real
+        // trimmed length so players show a measurable duration.
+        const { withWebmDuration } = await import("@/lib/webm-duration");
+        blob = await withWebmDuration(rawBlob, Math.max(0.2, to - from));
+      }
       if (!blob.size) throw new Error("empty");
       if (outUrl) URL.revokeObjectURL(outUrl);
       const url = URL.createObjectURL(blob);

@@ -127,6 +127,16 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
       streamRef.current = stream;
       const input = stream.getAudioTracks().find(track => track.readyState === "live" && track.enabled);
       if (!input) throw new DOMException("No microphone", "NotFoundError");
+      // A browser can hand back a placeholder stream when no microphone is
+      // connected: its track has no audio settings (device or sample rate).
+      const settings = (typeof input.getSettings === "function" ? input.getSettings() : {}) as MediaTrackSettings;
+      if (!("deviceId" in settings) && !("sampleRate" in settings) && !("groupId" in settings) && Object.keys(settings).length === 0) {
+        throw new DOMException("No microphone", "NotFoundError");
+      }
+      const devices = await navigator.mediaDevices.enumerateDevices().catch(() => []);
+      if (!devices.some(d => d.kind === "audioinput")) {
+        throw new DOMException("No microphone", "NotFoundError");
+      }
       input.addEventListener("ended", () => {
         if (token !== generation.current) return;
         stopEverything(); setLevel(0); setPeak(0); setErr("no-mic"); setPhase("idle");

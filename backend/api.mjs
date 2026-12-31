@@ -142,13 +142,13 @@ export async function handleApi(req, env, path) {
   // ---- GET /api/pay/checkout ------------------------------------------
   if (p === "/api/pay/checkout" && req.method === "GET") {
     const { provider, secret } = paymentKey(env);
-    const tierId = url.searchParams.get("plan") || "pro";
+    const tierId = url.searchParams.get("plan") || "";
     const period = url.searchParams.get("period") === "year" ? "year" : "month";
     const tiers = readPlanTiers();
     const tier = tiers.find((t) => t.id === tierId);
     if (!tier) return json({ error: "unknown_plan" }, 404);
     if (!secret) return json({ error: "api_key_missing" }, 503);
-    const priceId = priceKey(env, tier, period);
+    const priceId = priceKey(env, tier.id, period);
     const returnUrl = `${url.origin}/api/pay/return?plan=${tierId}&period=${period}`;
     try {
       const amount = period === "year" ? tier.annual : tier.monthly;
@@ -196,13 +196,19 @@ export async function handleApi(req, env, path) {
     }
     try {
       const session = await retrieveCheckout(provider, env, sessionId);
-      const paid = session?.payment_status === "paid" || session?.status === "completed";
-      if (paid && tierId) {
+      const paid = session?.payment_status === "paid";
+      const order = tierId ? await env.DB?.prepare(
+        "SELECT id, tier, period, amount_usd, currency, checkout_id FROM orders WHERE provider = ? AND checkout_id = ? AND project = ? LIMIT 1"
+      ).bind(provider, sessionId, env.SHIPSITE_PROJECT_ID || "").first().catch(() => null) : null;
+      const amountMatches = order && session?.amount_total != null &&
+        Math.round(Number(order.amount_usd) * 100) === Number(session.amount_total) &&
+        String(order.currency || "USD").toUpperCase() === String(session.currency || "usd").toUpperCase();
+      if (paid && order && amountMatches && String(order.status || "") !== "granted") {
         const account = await readAccount(env, req);
         await grant(env, account, {
           provider,
           orderId: sessionId,
-          tier: tierId,
+          tier: order.tier,
           amount: session.amount_total ?? null,
         });
       }
@@ -446,8 +452,9 @@ async function handleWebhookEvent(env, provider, event) {
   const type = event.type || event.event_type;
   const obj = event.data?.object || event.resource || {};
   if (provider === "stripe") {
-    if (type === "checkout.session.completed") {
+    if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
       const session = obj;
+      if (session.payment_status !== "paid") return;
       const meta = session.metadata || {};
       const account = await readAccount(env, { headers: new Headers(), cookies: "" });
       await grant(env, account, {
