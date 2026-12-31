@@ -48,7 +48,7 @@ import { SiteEvents } from "./SiteEvents";
  * Its sections keep the feature line's left at desktop width and PageIndex sits beside them; the same test in
  * app/frame.css and in PageIndex, so the rail is reserved before any script runs.
  */
-export const INDEXED_PAGE = ":has(> .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby]):not(:has(.ss-body[data-aside], [data-operation], .ss-tool))";
+export const INDEXED_PAGE = ":is(main, div, article, section):has(> .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby]):not(:has(.ss-body[data-aside], [data-operation], .ss-tool))";
 
 const join = (...names: Array<string | false | null | undefined>) => names.filter(Boolean).join(" ");
 
@@ -223,16 +223,25 @@ export function Field({ label, htmlFor, value, children, className }: { label: R
   );
 }
 
+// Keep links, components and zero. Empty slots need neither an upload
+// button nor a column or number in a list.
+function hasSlotContent(value: ReactNode): boolean {
+  if (typeof value === "string") return value.trim().length > 0;
+  if (Array.isArray(value)) return value.some(hasSlotContent);
+  return value != null && typeof value !== "boolean";
+}
+
 /**
- * The upload area: at least 12rem tall, a visible edge. `file` is the site's <input type="file"> and `choose` its
- * button's words in the page's language: the kit wraps them in one label styled as a button, so the browser's own
- * "Choose File / No file chosen" never shows.
+ * The upload area. Give `file` the site's <input type="file"> and `choose`
+ * the button text in the page's language. Without a label, keep the
+ * browser's localized file picker visible and in the tab order.
  */
 export function Dropzone({ children, className, over, file, choose }: { children?: ReactNode; className?: string; over?: boolean; file?: ReactNode; choose?: ReactNode }) {
+  const native = Boolean(file) && !hasSlotContent(choose);
   return (
-    <div className={join("ss-drop", className)} data-over={over ? "" : undefined}>
+    <div className={join("ss-drop", className)} data-over={over ? "" : undefined} data-native-file={native ? "" : undefined}>
       {children}
-      {file ? <label className="ss-file ss-secondary">{choose}{file}</label> : null}
+      {native ? file : file ? <label className="ss-file ss-secondary">{choose}{file}</label> : null}
     </div>
   );
 }
@@ -328,17 +337,9 @@ function pointCopy({ text, body }: Point): ReactNode {
   return typeof body === "string" || isValidElement(body) ? body : null;
 }
 
-// Keep rendered components, links and zero. Empty slots must not take a
-// column or consume a number in an ordered list.
-function hasPointContent(value: ReactNode): boolean {
-  if (typeof value === "string") return value.trim().length > 0;
-  if (Array.isArray(value)) return value.some(hasPointContent);
-  return value != null && typeof value !== "boolean";
-}
-
 function pointDescription(item: Point) {
   const copy = pointCopy(item);
-  if (!hasPointContent(copy)) return null;
+  if (!hasSlotContent(copy)) return null;
   if (item.text !== undefined) return <span>{inline(copy)}</span>;
   return <div className="ss-flow">{paragraph(copy)}</div>;
 }
@@ -366,16 +367,20 @@ function pointTrio(items: readonly Point[]) {
 
 /** A list whose markers sit on their item's first line. */
 export function Points({ items: supplied, ordered, className }: { items: readonly Point[]; ordered?: boolean; className?: string }) {
-  const items = supplied.filter((item) => hasPointContent(item.title) || hasPointContent(pointCopy(item)));
+  const items = supplied.filter((item) => hasSlotContent(item.title) || hasSlotContent(pointCopy(item)));
   if (!items.length) return null;
   const List = ordered ? "ol" : "ul";
+  // An authored sequence like "1 — Read", "2 — Reply" already has its markers.
+  // Require the entire visible run so ranges, amounts and partial lists keep their counters.
+  const numbered = ordered && items.length > 1 && items.every(({ title }, index) =>
+    typeof title === "string" && /^\s*(\d+)(?:\s+[—–]|[.)])\s+\p{L}/u.exec(title)?.[1] === String(index + 1));
   return (
     <div className="ss-set">
-      <List className={join("ss-points", className)} data-columns={String(pointColumns(items.length))} data-trio={pointTrio(items)}>
+      <List className={join("ss-points", className)} data-columns={String(pointColumns(items.length))} data-trio={pointTrio(items)} data-numbered={numbered || undefined}>
         {items.map((item, index) => (
           <li key={item.key ?? index}>
             <div className="ss-point">
-              {hasPointContent(item.title) ? <strong className="ss-point-title">{inline(item.title)}</strong> : null}
+              {hasSlotContent(item.title) ? <strong className="ss-point-title">{inline(item.title)}</strong> : null}
               {pointDescription(item)}
             </div>
           </li>

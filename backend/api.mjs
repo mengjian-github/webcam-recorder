@@ -193,18 +193,15 @@ export async function handleApi(req, env, path) {
     }
     const period = tier.period;
     const priceId = priceKey(env, tier.id);
-    if (!priceId) return json({ error: "missing_price" }, 503);
     if (!secret) return json({ error: "api_key_missing" }, 503);
-    const account = await readAccount(env, req);
+    let account = await readAccount(env, req);
+    let cookie = "";
     if (!account) {
-      if (wantsHtml(req)) {
-        const back = `/api/pay/checkout?plan=${encodeURIComponent(tier.id)}`;
-        return new Response(null, {
-          status: 302,
-          headers: { location: `/api/auth/google/start?returnTo=${encodeURIComponent(back)}` },
-        });
+      const anon = await setAccount(env, req, null);
+      if (anon?.sid) {
+        account = { sid: anon.sid, plan: anon.plan || "free", stripeCustomerId: null };
+        cookie = `ws_sid=${encodeURIComponent(anon.sid)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=15552000`;
       }
-      return json({ error: "signed_out" }, 401);
     }
     const returnUrl = `${url.origin}/api/pay/return?plan=${encodeURIComponent(tierId)}&period=${period}`;
     try {
@@ -219,7 +216,6 @@ export async function handleApi(req, env, path) {
         account,
       });
       if (!created) return json({ error: "checkout_unavailable" }, 502);
-      const account = await readAccount(env, req);
       await env.DB?.prepare(
         "INSERT INTO orders (session_id, project, provider, tier, period, amount_usd, currency, checkout_id, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', CURRENT_TIMESTAMP)"
       )
@@ -235,7 +231,13 @@ export async function handleApi(req, env, path) {
         )
         .run()
         .catch(() => {});
-      return json({ url: created.url, checkoutId: created.id });
+      if (wantsHtml(req)) {
+        return new Response(null, {
+          status: 302,
+          headers: { location: created.url, ...(cookie ? { "set-cookie": cookie } : {}) },
+        });
+      }
+      return json({ url: created.url, checkoutId: created.id }, 200, cookie ? { "set-cookie": cookie } : {});
     } catch (err) {
       return json({ error: "checkout_failed", detail: String(err?.message || err) }, 502);
     }
@@ -269,6 +271,12 @@ export async function handleApi(req, env, path) {
           tier: order.tier,
           amount: session.amount_total ?? null,
         });
+      }
+      if (session?.customer) {
+        const account = await readAccount(env, req);
+        if (account) {
+          await setAccount(env, req, { stripeCustomerId: session.customer });
+        }
       }
       return new Response(null, {
         status: 302,
@@ -418,10 +426,16 @@ async function createCheckout(provider, env, { tier, period, priceId, amount, re
     const approve = (order.links || []).find((l) => l.rel === "approve");
     return { id: order.id, url: approve?.href || returnUrl };
   }
-  if (!priceId) throw new Error("missing_price");
   const params = new URLSearchParams();
   params.set("mode", "subscription");
-  params.set("line_items[0][price]", priceId);
+  if (priceId) {
+    params.set("line_items[0][price]", priceId);
+  } else {
+    params.set("line_items[0][price_data][currency]", "usd");
+    params.set("line_items[0][price_data][product_data][name]", tier.name);
+    params.set("line_items[0][price_data][unit_amount]", String(Math.round(Number(amount) * 100)));
+    params.set("line_items[0][price_data][recurring][interval]", period === "year" ? "year" : "month");
+  }
   params.set("line_items[0][quantity]", "1");
   params.set("success_url", returnUrl);
   params.set("cancel_url", `${origin}/pricing/?status=cancelled`);
