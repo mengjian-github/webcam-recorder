@@ -111,8 +111,9 @@ export function inline(node: ReactNode): ReactNode {
 }
 
 /** A string is prose (a paragraph per blank-line block, its links live); anything else is the site's own markup. */
+const paragraphBreak = /\r?\n(?:[ \t]*\r?\n)+/;
 const paragraph = (node: ReactNode) => (typeof node === "string" || typeof node === "number"
-  ? <>{String(node).split(/\n{2,}/).filter((text) => text.trim()).map((text, index) => <p key={index}>{inline(text)}</p>)}</>
+  ? <>{String(node).split(paragraphBreak).filter((text) => text.trim()).map((text, index) => <p key={index}>{inline(text)}</p>)}</>
   : node);
 
 // A component or fragment may return its own paragraphs. A surrounding
@@ -280,7 +281,10 @@ function framed(child: ReactNode, index: number): ReactNode {
 
 /** One section of the page: the heading on top, the parts below it, the system's spacing between and around them. */
 export function Section({ id, title, lead, aside, band, level = 2, className, children }: SectionProps) {
-  const Lead = plainSlot(lead) ? "p" : "div";
+  // A lead may carry several authored paragraphs. Preserve their boundaries
+  // without wrapping an element supplied by the site in another paragraph.
+  const paragraphs = typeof lead === "string" && paragraphBreak.test(lead);
+  const Lead = !paragraphs && plainSlot(lead) ? "p" : "div";
   const Heading = `h${level}` as "h1" | "h2" | "h3";
   const titleId = id && title ? `${id}-title` : undefined;
   const body = Children.toArray(children);
@@ -297,7 +301,9 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
         {title || lead ? (
           <div className="ss-head">
             {title ? <Heading id={titleId}>{headingContent(title, id)}</Heading> : null}
-            {lead ? <Lead className="ss-lead lead">{inline(lead)}</Lead> : null}
+            {lead ? <Lead className={join("ss-lead lead", paragraphs && "ss-flow")}>
+              {paragraphs ? paragraph(lead) : inline(lead)}
+            </Lead> : null}
           </div>
         ) : null}
         {body.length || aside ? (
@@ -322,9 +328,17 @@ function pointCopy({ text, body }: Point): ReactNode {
   return typeof body === "string" || isValidElement(body) ? body : null;
 }
 
+// Keep rendered components, links and zero. Empty slots must not take a
+// column or consume a number in an ordered list.
+function hasPointContent(value: ReactNode): boolean {
+  if (typeof value === "string") return value.trim().length > 0;
+  if (Array.isArray(value)) return value.some(hasPointContent);
+  return value != null && typeof value !== "boolean";
+}
+
 function pointDescription(item: Point) {
   const copy = pointCopy(item);
-  if (!copy) return null;
+  if (!hasPointContent(copy)) return null;
   if (item.text !== undefined) return <span>{inline(copy)}</span>;
   return <div className="ss-flow">{paragraph(copy)}</div>;
 }
@@ -351,7 +365,8 @@ function pointTrio(items: readonly Point[]) {
 }
 
 /** A list whose markers sit on their item's first line. */
-export function Points({ items, ordered, className }: { items: readonly Point[]; ordered?: boolean; className?: string }) {
+export function Points({ items: supplied, ordered, className }: { items: readonly Point[]; ordered?: boolean; className?: string }) {
+  const items = supplied.filter((item) => hasPointContent(item.title) || hasPointContent(pointCopy(item)));
   if (!items.length) return null;
   const List = ordered ? "ol" : "ul";
   return (
@@ -360,7 +375,7 @@ export function Points({ items, ordered, className }: { items: readonly Point[];
         {items.map((item, index) => (
           <li key={item.key ?? index}>
             <div className="ss-point">
-              {item.title ? <strong className="ss-point-title">{inline(item.title)}</strong> : null}
+              {hasPointContent(item.title) ? <strong className="ss-point-title">{inline(item.title)}</strong> : null}
               {pointDescription(item)}
             </div>
           </li>

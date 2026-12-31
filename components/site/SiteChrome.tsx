@@ -1,16 +1,24 @@
 "use client";
 
 // The site's header and footer, one per page. These are the only header and footer the chrome carries; they render
-// from the platform's Header, Brand, Container and Footer so every page shares one look. The site launches free
-// first: there is no sign-in and no checkout control in the chrome.
+// from the platform's Header, Brand, Container and Footer so every page shares one look. The header carries the
+// visitor's account area at its right end (Sign in with Google, then the account menu).
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { Brand, Container, Footer, Header, HEADER_LINKS_MAX } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 
-/** One visible header strip: the brand at the start (its logo painted as an img), then config.nav, then actions. */
+const PLAN_NAMES: Record<string, string> = {
+  free: "Free",
+  pro: "Pro (monthly)",
+  "pro-annual": "Pro (yearly)",
+};
+const planName = (id: string) => PLAN_NAMES[id] ?? id;
+
+/** One visible header strip: the brand at the start (its logo painted as an img), then config.nav, then the account area. */
 export function SiteHeader({ config, currentPath, action }: {
   config: SiteConfig;
   /** The path the visitor is on. Defaults to the pathname, so aria-current never depends on the page passing it. */
@@ -46,7 +54,12 @@ export function SiteHeader({ config, currentPath, action }: {
       <Header
         brand={<Brand name={config.brandName} logo={logo} href="/" />}
         links={<>{links}</>}
-        actions={action}
+        actions={
+          <>
+            {action}
+            <AccountArea planName={planName} />
+          </>
+        }
       />
     </>
   );

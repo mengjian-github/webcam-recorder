@@ -27,11 +27,39 @@ const redirectToSignIn = (req, path) =>
     headers: { location: `/sign-in/?return=${encodeURIComponent(path)}` },
   });
 
+// The Worker picks its keys and price ids by the environment it runs in
+// (SHIPSITE_ENVIRONMENT, set in wrangler.toml under [env.preview] and
+// [env.production]), never by which keys it finds: the preview charges with
+// test keys and test prices, production with live keys and live prices.
 const paymentKey = (env) => {
   const provider = env.PAYMENT_PROVIDER || "stripe";
-  const secret =
-    provider === "paypal" ? env.PAYMENT_LIVE_CLIENT_SECRET : env.PAYMENT_SECRET_KEY;
+  const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+  const secret = provider === "paypal"
+    ? (preview ? env.PAYMENT_TEST_CLIENT_SECRET : env.PAYMENT_LIVE_CLIENT_SECRET)
+    : (preview ? env.PAYMENT_TEST_SECRET_KEY : env.PAYMENT_SECRET_KEY);
   return { provider, secret };
+};
+
+// The price catalog: one var per environment (PAYMENT_PRICES), a JSON map of
+// tier id -> { price, product }. Checkout charges the price id; /api/pay/status
+// reports the product ids from the same map.
+const priceCatalog = (env) => {
+  try {
+    const raw = env.PAYMENT_PRICES;
+    if (!raw) return {};
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+};
+
+const priceEntry = (env, tierId) => priceCatalog(env)[tierId] || null;
+
+// A crawler following a buy link must never open a checkout session.
+const isCrawlerRequest = (req) => {
+  const ua = req.headers.get("user-agent") || "";
+  return /\b(googlebot|bingbot|gptbot|claudebot|bot|crawler|spider)\b/i.test(ua);
 };
 
 const paymentMode = (secret) => {
@@ -41,8 +69,7 @@ const paymentMode = (secret) => {
   return "test";
 };
 
-const priceKey = (env, tier, period) =>
-  env[`${tier.toUpperCase()}_${period.toUpperCase()}_PRICE_ID`] || null;
+const priceKey = (env, tierId) => priceEntry(env, tierId)?.price || null;
 
 /** One contact message's id, as QA and the owner look it up in shipsite_contact_messages. */
 const contactMessageId = () => "msg_" + randomBytes(8).toString("hex");
@@ -104,16 +131,14 @@ export async function handleApi(req, env, path) {
     for (const tier of tiers) {
       plans[tier.id] = {
         name: tier.name,
-        price: tier.monthly,
-        annualPrice: tier.annual,
+        price: tier.period === "year" ? tier.annual : tier.monthly,
+        annualPrice: tier.period === "year" ? tier.annual : undefined,
+        period: tier.period || "month",
         currency: "USD",
-        interval: "month",
+        interval: tier.period || "month",
         features: tier.features,
         limits: tier.limits,
-        priceId: {
-          month: priceKey(env, tier.id, "month"),
-          year: priceKey(env, tier.id, "year"),
-        },
+        priceId: priceKey(env, tier.id),
       };
     }
     const account = await readAccount(env, req);
@@ -131,25 +156,57 @@ export async function handleApi(req, env, path) {
   // ---- GET /api/pay/status --------------------------------------------
   if (p === "/api/pay/status" && req.method === "GET") {
     const { provider, secret } = paymentKey(env);
+    const products = {};
+    for (const tier of readPlanTiers()) {
+      if (tier.id === "free") continue;
+      const entry = priceEntry(env, tier.id);
+      if (entry?.product) products[tier.id] = entry.product;
+    }
     return json({
       keysBound: Boolean(secret),
       mode: paymentMode(secret),
       provider,
       project: env.SHIPSITE_PROJECT_ID || "",
+      products,
     });
   }
 
   // ---- GET /api/pay/checkout ------------------------------------------
   if (p === "/api/pay/checkout" && req.method === "GET") {
+    if (isCrawlerRequest(req)) return json({ error: "crawler" }, 403);
     const { provider, secret } = paymentKey(env);
     const tierId = url.searchParams.get("plan") || "";
-    const period = url.searchParams.get("period") === "year" ? "year" : "month";
     const tiers = readPlanTiers();
     const tier = tiers.find((t) => t.id === tierId);
-    if (!tier) return json({ error: "unknown_plan" }, 404);
+    if (!tier || tier.id === "free" || !tier.period) {
+      return json({ error: "unknown_plan" }, 404);
+    }
+    const normalizePeriod = (value) => {
+      const s = String(value || "").toLowerCase();
+      if (s === "year" || s === "yearly" || s === "annual" || s === "annually") return "year";
+      if (s === "month" || s === "monthly") return "month";
+      return s;
+    };
+    const requestedPeriod = url.searchParams.get("period");
+    if (requestedPeriod != null && requestedPeriod !== "" && normalizePeriod(requestedPeriod) !== tier.period) {
+      return json({ error: "wrong_interval" }, 400);
+    }
+    const period = tier.period;
+    const priceId = priceKey(env, tier.id);
+    if (!priceId) return json({ error: "missing_price" }, 503);
     if (!secret) return json({ error: "api_key_missing" }, 503);
-    const priceId = priceKey(env, tier.id, period);
-    const returnUrl = `${url.origin}/api/pay/return?plan=${tierId}&period=${period}`;
+    const account = await readAccount(env, req);
+    if (!account) {
+      if (wantsHtml(req)) {
+        const back = `/api/pay/checkout?plan=${encodeURIComponent(tier.id)}`;
+        return new Response(null, {
+          status: 302,
+          headers: { location: `/api/auth/google/start?returnTo=${encodeURIComponent(back)}` },
+        });
+      }
+      return json({ error: "signed_out" }, 401);
+    }
+    const returnUrl = `${url.origin}/api/pay/return?plan=${encodeURIComponent(tierId)}&period=${period}`;
     try {
       const amount = period === "year" ? tier.annual : tier.monthly;
       const created = await createCheckout(provider, env, {
@@ -159,6 +216,7 @@ export async function handleApi(req, env, path) {
         amount,
         returnUrl,
         origin: url.origin,
+        account,
       });
       if (!created) return json({ error: "checkout_unavailable" }, 502);
       const account = await readAccount(env, req);
@@ -320,7 +378,7 @@ async function stripeFetch(env, path, options = {}) {
   return data;
 }
 
-async function createCheckout(provider, env, { tier, period, priceId, amount, returnUrl, origin }) {
+async function createCheckout(provider, env, { tier, period, priceId, amount, returnUrl, origin, account }) {
   if (provider === "paypal") {
     const base = env.PAYMENT_LIVE_MODE === "live"
       ? "https://api-m.paypal.com"
@@ -360,22 +418,25 @@ async function createCheckout(provider, env, { tier, period, priceId, amount, re
     const approve = (order.links || []).find((l) => l.rel === "approve");
     return { id: order.id, url: approve?.href || returnUrl };
   }
+  if (!priceId) throw new Error("missing_price");
   const params = new URLSearchParams();
-  if (priceId) {
-    params.set("mode", "subscription");
-    params.set("line_items[0][price]", priceId);
-    params.set("line_items[0][quantity]", "1");
-  } else {
-    params.set("mode", "payment");
-    params.set("line_items[0][quantity]", "1");
-    params.set("line_items[0][price_data][currency]", "usd");
-    params.set("line_items[0][price_data][unit_amount]", String(Math.round(amount * 100)));
-    params.set("line_items[0][price_data][product_data][name]", `${tier.name} (${period})`);
-  }
+  params.set("mode", "subscription");
+  params.set("line_items[0][price]", priceId);
+  params.set("line_items[0][quantity]", "1");
   params.set("success_url", returnUrl);
   params.set("cancel_url", `${origin}/pricing/?status=cancelled`);
-  const account = await readAccount(env, { headers: new Headers() });
-  if (account?.stripeCustomerId) params.set("customer", account.stripeCustomerId);
+  params.set("metadata[tier]", tier.id);
+  params.set("metadata[shipsite_tier_id]", tier.id);
+  params.set("metadata[period]", period);
+  params.set("metadata[shipsite_project_id]", env.SHIPSITE_PROJECT_ID || "");
+  params.set("subscription_data[metadata][tier]", tier.id);
+  params.set("subscription_data[metadata][shipsite_tier_id]", tier.id);
+  params.set("subscription_data[metadata][period]", period);
+  params.set("subscription_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID || "");
+  const buyer = account || await readAccount(env, { headers: new Headers() });
+  if (buyer?.sid) params.set("client_reference_id", buyer.sid);
+  if (buyer?.stripeCustomerId) params.set("customer", buyer.stripeCustomerId);
+  else if (buyer?.email) params.set("customer_email", buyer.email);
   const session = await stripeFetch(env, "/v1/checkout/sessions", {
     method: "POST",
     body: params.toString(),

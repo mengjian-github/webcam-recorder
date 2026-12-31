@@ -10,14 +10,20 @@ const planPrice: Record<string, { price: string; period?: string }> = {
   "Pro (yearly)": { price: "$48", period: "/ year" },
 };
 
+const tierIdOf = (title: string): string | null => {
+  if (title.includes("monthly")) return "pro";
+  if (title.includes("yearly")) return "pro-annual";
+  return null;
+};
+
 function PlanCards({ items }: { items: NonNullable<PageSection["items"]> }) {
   return (
     <Plans periods={{ month: "Monthly", year: "Yearly", label: "Billing period" }} defaultPeriod="month">
-      {items.map((item, i) => {
+      {items.map((item) => {
         const price = planPrice[item.title] ?? { price: "" };
         const monthly = item.title.includes("monthly");
         const yearly = item.title.includes("yearly");
-        const isPaid = monthly || yearly;
+        const tierId = tierIdOf(item.title);
         return (
           <PlanCard
             key={item.title}
@@ -25,11 +31,21 @@ function PlanCards({ items }: { items: NonNullable<PageSection["items"]> }) {
             price={price.price}
             period={price.period}
             featured={monthly}
-            billing={yearly ? "year" : isPaid ? "month" : undefined}
+            billing={yearly ? "year" : monthly ? "month" : undefined}
             features={[item.body]}
             action={
-              isPaid ? (
-                <span className="ss-plan-soon">Coming soon</span>
+              tierId ? (
+                <a
+                  className="ss-button ss-primary"
+                  href={`/api/pay/checkout?plan=${tierId}`}
+                  data-shipsite-checkout="true"
+                  data-product={tierId}
+                  data-shipsite-cta="true"
+                  data-shipsite-moment="page"
+                  rel="nofollow"
+                >
+                  {monthly ? "Upgrade to Pro — $6/month" : "Upgrade to Pro — $48/year"}
+                </a>
               ) : (
                 <a className="ss-button" href="/">Record now — free</a>
               )

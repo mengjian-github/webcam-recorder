@@ -93,9 +93,11 @@ const tierById = (tierId) => {
 // the tier's id, its own period and its own approved price in USD.
 const matchTier = (tierId, period, amountCents, currency) => {
   const tier = tierById(tierId);
-  if (!tier) return null;
+  if (!tier || tier.id === "free" || !tier.period) return null;
   const wantedPeriod = period === "year" ? "year" : "month";
+  if (tier.period !== wantedPeriod) return null;
   const approvedCents = Math.round((wantedPeriod === "year" ? tier.annual : tier.monthly) * 100);
+  if (!approvedCents) return null;
   if (currency && currency.toLowerCase() !== "usd") return null;
   if (amountCents != null && Number(amountCents) !== approvedCents) return null;
   return { tier, period: wantedPeriod };
