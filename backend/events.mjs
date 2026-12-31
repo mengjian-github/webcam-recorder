@@ -5,6 +5,22 @@
 
 const NAME = /^[a-z][a-z0-9_]{0,39}$/;
 
+// Names only the Worker's own code may write (owner-accounts.md "Analytics";
+// trial_task is the server-only settlement row in backend/trial-task.mjs).
+// A browser can send anything, so these are refused with 400 and nothing is
+// stored: a page-reported payment or trial outcome is not a server fact.
+const SERVER_ONLY = new Set([
+  "trial_task",
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "checkout_error",
+  "payment_failed",
+]);
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -39,6 +55,9 @@ export async function handleEvents(request, env) {
   for (const event of events) {
     if (!event || typeof event !== "object" || typeof event.name !== "string" || !NAME.test(event.name)) {
       return json({ error: "bad_request" }, 400);
+    }
+    if (SERVER_ONLY.has(event.name)) {
+      return json({ error: "server_only_event" }, 400);
     }
   }
   const keep = events.filter((event) => !(event.props && event.props.probe === 1));

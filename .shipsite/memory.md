@@ -21,6 +21,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-31 · trial_task production measurement has no trustworthy server settlement on this site: recordings, trims and exports run entirely on-device, with no server-side job execution, per-job entitlement reservation or server cost — why: Mandate: never infer trial_task fields from lane/page claims/price/plan and never invent records; report the gap when no trustworthy settlement exists. (from run_aeb5f5fd-3d8)
 - 2026-12-27 · QA keeps finding: real-use-run:webcam-recorder: the tool showed its error state 0.6 s after the start with its inputs ("No camera found. Check that one is connected, then try again — or run the Webcam Test to see what yo — why: it blocked 11 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 11×] (from run_57e7633d-d5f-infra-qa)
 - 2026-12-27 · QA keeps finding: real-use-regressed:webcam-recorder:run: the live version's real-use run of this tool passed and this change fails it. Put that run back. — why: it blocked 6 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 6×] (from run_57e7633d-d5f-infra-qa)
 - 2026-12-27 · QA keeps finding: build-gate:/:tool-sample-regressed:webcam-test/capture-frame: the previous version passed this acceptance sample and this build fails it (contains: expected output to include Capture a frame; saw: Live  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_57e7633d-d5f-infra-qa)
