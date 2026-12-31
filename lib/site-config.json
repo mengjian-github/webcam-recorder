@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:9a22abfc16bd31f55c400b5b1fbf54f1a5c7e5d5973d19db13c7e14d60bb4535",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/webcam-test/",
@@ -70,7 +70,7 @@
       ],
       "copyContractRef": "copy:7d48d318ca1dece80b98ab285a34b3e606b9d565da4025c57d068efba6370fd8",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/microphone-test/",
@@ -98,7 +98,7 @@
       ],
       "copyContractRef": "copy:6af13e7c526753931020bebad00da79d5e21dfdb2284b206bade23b82a73a87d",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/record-video-online/",
@@ -126,7 +126,7 @@
       ],
       "copyContractRef": "copy:163e89c5c462d4a375f4c2167f6398d4a853ffed72262bde6b0d6c7fb09fe694",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/pricing/",

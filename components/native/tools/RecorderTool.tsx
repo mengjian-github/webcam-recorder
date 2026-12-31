@@ -41,7 +41,6 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const demoRafRef = useRef(0);
   const [demo, setDemo] = useState(false);
-  const [autoDemo, setAutoDemo] = useState(false);
   const requestRef = useRef(0);
   const elapsed = useRef(0);
   const startedAt = useRef(0);
@@ -94,7 +93,6 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
     setClip(null);
     setHasAudio(false);
     setDemo(false);
-    setAutoDemo(false);
     stopEverything();
     const token = requestRef.current;
     setPhase("idle");
@@ -207,11 +205,6 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       const kind = classify(e);
       setErr(kind);
       setPhase("idle");
-      // As the earlier version did, a camera that cannot open (no device,
-      // busy, or an engine that refuses the capture) falls straight into the
-      // silent example instead of leaving the visitor on an error screen.
-      // Permission refusal stays an error.
-      if (kind === "no-camera" || kind === "busy") setAutoDemo(true);
     } finally {
       if (token === requestRef.current) setOpening(false);
     }
@@ -281,15 +274,6 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       setPhase("preview");
     } catch { failRecording(); }
   };
-
-  // A camera that cannot open falls into the silent example, as it did before.
-  useEffect(() => {
-    if (!autoDemo) return;
-    if (opening || phase !== "idle") return;
-    setAutoDemo(false);
-    startDemo();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoDemo, opening, phase]);
 
   const startRecording = useCallback(() => {
     const stream = streamRef.current;

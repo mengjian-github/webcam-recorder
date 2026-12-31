@@ -23,19 +23,19 @@
       "items": [
         {
           "title": "1. Allow and pick your gear",
-          "body": "Allow camera and microphone access, then choose which camera to use if more than one is connected. Check the actual resolution on the preview and decide whether the mirrored view suits your shot."
+          "body": "Choose your camera and microphone before you select Start camera preview. Allow access if prompted. Check the resolution and framing. If you change the camera, start the preview again."
         },
         {
           "title": "2. Use the three-second countdown",
-          "body": "Start the countdown to give yourself three seconds to sit still and look at the lens. Cancel it before time runs out if someone walks into the frame or your notes are not in reach."
+          "body": "Press Record to begin the three-second countdown. Settle into position and look at the lens. Use Cancel before the countdown ends if someone walks into the frame or your notes are out of reach."
         },
         {
           "title": "3. Record, pause and resume",
-          "body": "Press the red record control when you are ready. Pause during a pause in your script and resume in the same take, so you do not stitch together separate clips later."
+          "body": "Wait for the recording timer before you speak. Choose Pause for a break in your script and Resume when you are ready to continue the same take."
         },
         {
           "title": "4. Stop, replay or retake",
-          "body": "Stop the take and watch it back with sound. If the delivery went wrong, discard it with a clear warning and start a fresh take without the rejected clip cluttering your downloads."
+          "body": "Press Stop and play the clip back with sound. Download any version you might want to keep before choosing Retake. That button clears the current result immediately and returns you to the starting controls."
         },
         {
           "title": "5. Save your local download",
@@ -99,11 +99,11 @@
       "items": [
         {
           "title": "WebM is common",
-          "body": "Many browsers write WebM by default when recording in a web page, as the [MDN MediaRecorder reference](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder) explains. Your download keeps the matching .webm extension."
+          "body": "The recorder checks whether your browser can record MP4 first, then tries WebM. If you get a WebM file, keep the original WebM extension. The [MDN MediaRecorder reference](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder) explains how browsers report format support."
         },
         {
           "title": "No fake MP4 rename",
-          "body": "Changing .webm to .mp4 does not turn the file into MP4 and often breaks playback. If your browser supports MP4 recording natively, you get .mp4; otherwise you get the real format it wrote."
+          "body": "A WebM file keeps the same contents when you change its name. Use the extension supplied with the recording. If the browser records an MP4, the downloaded file carries the MP4 extension."
         },
         {
           "title": "Audio stays aligned",
@@ -111,7 +111,91 @@
         },
         {
           "title": "Picture-only fallback",
-          "body": "When microphone permission is declined or no mic is plugged in, recording continues with video alone instead of failing outright. You can share camera access again later from the browser's address-bar controls."
+          "body": "If you deny microphone access, choose No microphone and select Try again. Allow camera access to record silent video. If no microphone is connected, the recorder can try the camera on its own."
+        }
+      ]
+    },
+    {
+      "id": "rehearsal",
+      "title": "A rehearsal you can judge from the saved file",
+      "body": "Suppose you need to send a short introduction for a job application. You have one sentence to say, a card with a project name to show and a final word that must be audible. Use those three moments to check the recorder before you spend time on a polished delivery. Use a made-up project name for the rehearsal so you can discard the test without worrying about where you left a copy.",
+      "steps": [
+        {
+          "title": "Check the preview before recording",
+          "body": "Select the camera, audio input and resolution you want to try. Start camera preview and read the labels beside the picture. The selected size is a request to the camera. The dimensions shown with the picture tell you what the browser received. If you change the camera, resolution or audio selection, start the preview again and check the new labels before pressing Record."
+        },
+        {
+          "title": "Check the sound you intend to capture",
+          "body": "For a spoken introduction, look for Microphone on in the live view. A working camera can show a perfectly clear picture while the sound is off. If the microphone is unavailable, put the recording on hold and [check the input with a short voice sample](/microphone-test/). For a silent product demonstration, choose No microphone and confirm that the preview says Microphone off."
+        },
+        {
+          "title": "Practise the opening",
+          "body": "Press Record and use the countdown to look at the lens. Try Cancel once if you want to see where it takes you. You should be back at the preview, ready to start again. On the next countdown, wait until the recording timer appears before you speak. Say the opening sentence slowly enough to hear its first word when you play it back."
+        },
+        {
+          "title": "Give the picture a detail to reveal",
+          "body": "Hold the project card in the centre of the frame, then move it to the place where you plan to show it. Leave it still for a moment at each position. If your live view looks like a mirror, it can feel natural to move the card in the wrong direction. Use the [camera test and its still frame](/webcam-test/) to practise the movement separately if necessary."
+        },
+        {
+          "title": "Leave yourself a clean ending",
+          "body": "Lower the card, say a final word such as “finished” and wait a beat before pressing Stop. Look for the completed recording and its player. Let the clip play all the way through once. You should hear the beginning, read the project name and hear the final word. A clipped ending is much easier to fix during rehearsal than after you have packed away the camera."
+        }
+      ]
+    },
+    {
+      "id": "pause-example",
+      "title": "Pausing a demonstration or starting another take",
+      "body": "Imagine explaining how to assemble a small object. You want to show the pieces, spend a little time lining them up and then show the finished result. Pause can leave out the time spent arranging the pieces. The viewer will still see a jump between the last position before the pause and the first position after you resume.",
+      "steps": [
+        {
+          "title": "Make the join easy to recognise",
+          "body": "Place a piece of coloured paper under the object. Finish the first sentence, move your hands out of the way and press Pause. Check the paused state before rearranging the pieces. Leave the paper in place so the viewer has a stable point of reference. Press Resume and wait for the recording indicator before starting the next sentence."
+        },
+        {
+          "title": "Listen across the join",
+          "body": "Stop the recording and listen from just before the pause. If the last word runs into the next one, leave a little more quiet on both sides of the pause. If the two halves sound very different, check whether you leaned towards the microphone while reaching for the controls. Mark the position of your chair before trying again."
+        },
+        {
+          "title": "Keep an alternative ending",
+          "body": "If you need two versions of the explanation, stop and download the first complete take. Open the file and give it a useful name before you choose Retake. Retake clears the result from the page. You can now record a shorter explanation without losing the version you already saved. Pausing by itself gives you one recording with a break in the action."
+        }
+      ]
+    },
+    {
+      "id": "read-result",
+      "title": "What the result can tell you",
+      "body": "The completed take includes a time and file format. A camera recording also shows information about the picture and microphone. Read those details while the player is still available. They help narrow down a problem when the clip looks or sounds different from the preview.",
+      "steps": [
+        {
+          "title": "The writing appears backwards",
+          "body": "The mirror label describes the live preview. Play the saved picture and read the letters on the card before deciding to turn it around. A pair of initials with different shapes is a better check than a symmetrical logo. If you plan to present a slide or label throughout the recording, inspect both the first appearance and the closest view of the text."
+        },
+        {
+          "title": "The recording has no voice",
+          "body": "Check the result for Microphone off. A video captured without an audio track has no speech to recover by turning up the player. If the result says Microphone on, make sure the player is audible and check where your system is sending sound. A connected track can still contain silence. Play a known recording through the same headphones before changing the input."
+        },
+        {
+          "title": "Only a moving pattern appears",
+          "body": "A silent demo exercises the recording and download controls using a generated picture. It can help you learn the countdown or see whether your usual player opens the downloaded file. It cannot tell you whether the camera can focus on your project card or the microphone can pick up your voice. Return to the camera preview for those checks and look for the actual scene before starting."
+        }
+      ]
+    },
+    {
+      "id": "file-handoff",
+      "title": "Open the copy you will actually send",
+      "body": "Choose Download video and open the new file from your downloads list. Check the file name against the format shown with the completed take. Keep the extension in place when you rename it. A name such as project-intro-short makes the intended version easier to find than several files with the same name and different numbers.",
+      "steps": [
+        {
+          "title": "Check the size limit",
+          "body": "If you are delivering to a form with a size limit, compare the size of this saved file with the limit before you make a long recording. A rehearsal of the planned length and movement gives you a better guide than a few seconds of an empty chair. If the file is too large, try a shorter script or the smaller resolution choice and check whether the lettering remains readable."
+        },
+        {
+          "title": "Test the destination player",
+          "body": "Open the file in the player or editor you expect to use next. Check the first sentence, the movement of the card and the last word again. If the browser plays the take but another application refuses the file, keep the original and check which formats that application accepts. Make a separate converted copy with a compatible editor if required, then replay the copy from beginning to end."
+        },
+        {
+          "title": "Keep a list of scenes",
+          "body": "For a set of training clips, keep a simple list of the scene, file name and last line you heard. Mark a clip ready only after opening the saved copy. When two versions have similar introductions, the last line makes a useful check that you selected the right ending. Before attaching a file, check the background for private material and confirm the intended recipient."
         }
       ]
     }

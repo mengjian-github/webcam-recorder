@@ -19,15 +19,15 @@
     {
       "id": "how-it-works",
       "title": "How to record",
-      "body": "Five short steps stand between you and a finished video file, and none of them involves installing software.",
+      "body": "Five short steps take you from opening the webcam recorder to saving a playable file. Have a sentence ready to say out loud so you can check the sound as well as the picture.",
       "steps": [
         {
           "title": "Choose your camera and microphone",
-          "body": "Pick the camera you want from the ones your browser sees, and switch the microphone on or off. Camera-only recording works when no mic is present."
+          "body": "Choose Default camera or First available camera. Check which feed opens in the preview. Pick Default microphone for speech or No microphone for a silent take."
         },
         {
           "title": "Give permission",
-          "body": "Your browser asks once whether to allow the camera. Nothing starts until you say yes, and you can stop the camera at any moment."
+          "body": "Select Start camera preview. Allow the camera and, for a spoken take, the microphone when your browser asks. You can stop the preview at any moment."
         },
         {
           "title": "Wait out the 3-second countdown",
@@ -35,11 +35,30 @@
         },
         {
           "title": "Record, pause and resume",
-          "body": "Record in one take or in pieces: pause mid-recording and resume when you are ready, with the live audio meter showing your input level."
+          "body": "Record in one take or in pieces. Pause at a sentence break and resume when you are ready. Press Stop to finish and open the replay."
         },
         {
           "title": "Replay, retake or download",
           "body": "Watch the recording back. Retake it if you fumbled the opening, or download the finished file, named after its real encoding so it plays the way it should."
+        }
+      ]
+    },
+    {
+      "id": "test-take",
+      "title": "Will the recording work for the person receiving it?",
+      "body": "Try a ten-second recording before you spend an hour rehearsing. A moving picture in the webcam recorder tells you that the camera is open. To check the microphone, the file and the way your audience will hear you, take that short clip all the way through to playback.",
+      "steps": [
+        {
+          "title": "Hold up a note",
+          "body": "Write “Room 12” on a card. Hold it beside your face at the distance you plan to sit. Switch Mirror preview to Straight. You should be able to read both words and see the edges of the card. If the window behind you turns the paper into a white rectangle, turn your chair toward the light."
+        },
+        {
+          "title": "Put a sound against a movement",
+          "body": "Press Record. After the countdown, say “Room twelve, second floor” at your normal volume. Tap the card once with a finger in view, wait a moment, then finish with a quieter sentence. Keep your hands still for another second before you press Stop."
+        },
+        {
+          "title": "Open the saved file",
+          "body": "Use Download video in the webcam recorder and open the file from your downloads folder. Listen for the quiet sentence, check that the tap sounds as your finger lands and read the card. A clipped first word or a missing tap gives you a specific reason to change your setup before the real take."
         }
       ]
     },
@@ -65,32 +84,42 @@
     {
       "id": "honest-formats",
       "title": "A file that actually plays",
-      "body": "The download's extension always matches the encoding your browser really produced. If your browser writes WebM, you get a .webm file that plays in modern browsers and most players, never a mislabeled copy that refuses to open.",
+      "body": "The webcam recorder checks MP4 support first, then WebM. The download extension follows the format the browser produced. Check the saved filename before you promise to deliver a specific file type.",
       "items": [
         {
           "title": "Checked before recording starts",
           "body": "Before the record button does anything, the tool asks the browser which recording formats it genuinely supports and records in one of them."
         },
         {
-          "title": "Keep audio in sync",
-          "body": "The sound track stays aligned with the picture from the first frame to the last, and the live monitor is muted while you record so you never hear an echo."
+          "title": "Check sound against movement",
+          "body": "Replay the beginning and end of a longer take. Watch your lips as you say a short word like “pop” and listen for the same sound. If timing drifts, compare the download in another player before deciding to record again."
         }
       ]
     },
     {
+      "id": "send-a-video",
+      "title": "What if a form accepts only MP4?",
+      "body": "Look at the submission instructions before recording a long answer. If a form asks for an MP4 file under 20 MB, test those two conditions separately. A file can play perfectly in your browser and still fail the receiving site’s checks.\n\nIf the webcam recorder gives you a WebM file, changing the extension to MP4 leaves the video inside unchanged. Keep the original. Use a video converter that can open your file and export the format the recipient requests, then play that copy from start to finish. If the form specifies a video codec or audio format, match those settings too.\n\nFor a size limit, compare your sample with the available space. A ten-second file of 3 MB suggests roughly 18 MB for a minute at the same average rate. A moving background or a change in lighting can alter that rate. Check the actual file size on disk. If the file is too large, try a shorter answer or request 1280 × 720 in the webcam recorder and compare the new download."
+    },
+    {
       "id": "mirror-preview",
       "title": "A preview you can trust",
-      "body": "You see exactly what the recording will look like before you press record.",
+      "body": "Mirror preview changes the viewfinder on this page. The webcam recorder saves the camera stream directly. For a lesson with a whiteboard or a product label, choose Straight and check the lettering in a short replay.",
       "items": [
         {
           "title": "Mirror preview, clearly labeled",
-          "body": "The preview is mirrored, the way you expect from a mirror, and the on-screen label tells you when mirroring is on, so nothing about left and right surprises you."
+          "body": "The preview starts mirrored, the way you expect from a mirror. The on-screen label tells you when mirroring is on."
         },
         {
           "title": "Your real resolution",
-          "body": "The tool shows the actual width and height your camera delivers and lists the resolutions it can switch to, so you know what you are getting before you record."
+          "body": "Resolution lets you request 1280 × 720 or 1920 × 1080. Read the dimensions on the live preview to see what your camera actually delivered."
         }
       ]
+    },
+    {
+      "id": "project-handoff",
+      "title": "Record a project handoff in one take",
+      "body": "Imagine your colleague needs to set up a display before the shop opens. Place the parts in order beside the camera. Frame the table in the webcam recorder and move each part through the shot once. Watch for small labels that go out of focus as you bring them toward the lens.\n\nStart with the finished display so the viewer knows what to build. Show the bracket and say which edge faces the window. Press Pause while you fetch the stand. Return your hands to the same place before you press Resume, then point to the slot where the bracket fits. Finish by showing how to check that the stand is secure.\n\nReplay the join after the pause. If the viewer sees a finished stand without seeing where the bracket went, keep the first file and make a second take of that step. Download the first clip before choosing Retake in the webcam recorder. Rename the two files so the next person can tell which one shows the full setup and which shows the detail."
     },
     {
       "id": "what-free-and-pro-cover",
@@ -108,6 +137,11 @@
       ]
     },
     {
+      "id": "cut-a-short-excerpt",
+      "title": "Keep a short excerpt and label it",
+      "body": "Download your original from the webcam recorder before you start editing. In the finishing tool, choose the file from your device. For a 24-second clip with four seconds of setup and a long pause at the end, enter 4 in Start (s) and 20 in End (s). That selects about 16 seconds. Keep each selected range within 60 seconds.\n\nFor the display example, enter “Bracket detail” in Brand text. Look at the lower right corner to make sure the label leaves the slot visible. A brand image goes near the lower left. If either mark hides an important action, leave it out. Play the exported clip and listen for the beginning and end of each instruction before you download the new copy.\n\nKeep the original and the excerpt side by side. If a colleague asks what happened just before the cut, you can select an earlier start from the original without asking anyone to repeat the demonstration."
+    },
+    {
       "id": "check-your-gear-first",
       "title": "Make sure your gear is ready",
       "body": "Two quick test pages let you confirm your camera and microphone before the take that counts, each with its own live tool. Start with the [webcam test](/webcam-test/) or the [microphone test](/microphone-test/).",
@@ -119,6 +153,44 @@
         {
           "title": "Microphone test",
           "body": "Watch your input level move while you speak, then play back a short sample to confirm the mic sounds right."
+        }
+      ]
+    },
+    {
+      "id": "silent-playback",
+      "title": "Why can I see myself but hear nothing?",
+      "body": "The live preview is muted to keep your microphone from picking up the speakers. Wait until you have a finished clip to judge the sound. If playback is silent, the microphone label, the player controls and a short sample each answer a different question.",
+      "items": [
+        {
+          "title": "The picture says “Microphone off”",
+          "body": "A webcam recorder can still get a picture when the requested microphone is unavailable. Look at the label after the camera opens. If you need narration, stop the preview, connect the microphone, select Default microphone and start the preview again. On a device with several inputs, check which one the system uses by default."
+        },
+        {
+          "title": "The clip reports audio, but the voice is missing",
+          "body": "Play a familiar spoken clip through the same headphones. If you hear it clearly, save your take, then open the [microphone test](/microphone-test/) and record a sample. Speak close to the intended microphone and then move away. If there is little difference, a laptop microphone may have picked up the room instead of your headset."
+        },
+        {
+          "title": "The camera opens only with sound switched off",
+          "body": "Close any call using the headset and check microphone permission for this site. Reopen the webcam recorder with the microphone on. If the camera works alone and the separate microphone sample still fails, keep the camera settings you already tested and work on the audio input first."
+        }
+      ]
+    },
+    {
+      "id": "camera-recovery",
+      "title": "What to do when the camera fails to open",
+      "body": "Use the message in the webcam recorder to choose a next step. Changing several settings at once makes it hard to tell which one helped. Save any finished clip before leaving the page.",
+      "items": [
+        {
+          "title": "Access denied",
+          "body": "Open the site permissions beside the address bar. Allow the camera for this site and allow the microphone if you intend to speak. When a device is managed by a school or employer, a disabled camera setting may require help from the administrator."
+        },
+        {
+          "title": "Camera in use or missing",
+          "body": "End the call in the other tab and close any camera app. Check the privacy shutter and cable on an external camera. Run the [webcam test](/webcam-test/) to check the picture, stop that preview, then return to the webcam recorder. Try First available camera if the default opens the wrong view."
+        },
+        {
+          "title": "Only a demo is available",
+          "body": "If Try a silent demo appears, use it to check the countdown and the download process. The moving sample is generated on the page with the camera and microphone off. A successful demo confirms that you can save a sample. You still need a live picture and a spoken test for a video interview."
         }
       ]
     },
@@ -139,11 +211,11 @@
     },
     {
       "question": "What file format do I get?",
-      "answer": "Whatever your browser genuinely records in, usually WebM, with the file extension matching the real encoding. The tool checks supported formats before recording, so the file downloads and plays without the mislabeled-extension problems some online recorders have."
+      "answer": "Check the format next to Recording complete. The recorder tries MP4 first and falls back to WebM when the browser supports it. The download extension matches the format the browser actually recorded."
     },
     {
       "question": "Can I record with the camera but no microphone?",
-      "answer": "Yes. Turn the microphone off in the tool, or record camera-only if no microphone is detected. The reverse works too: if your camera is missing or busy, you can still test and use the rest of the flow with the labeled sample recording."
+      "answer": "Yes. Turn the microphone off in the tool, or record camera-only if no microphone is detected. If you see a silent demo instead of a camera picture, it records a generated sample without your image or voice."
     },
     {
       "question": "Does the countdown let me cancel?",

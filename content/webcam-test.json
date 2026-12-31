@@ -13,12 +13,12 @@
   "sections": [
     {
       "id": "section-1",
-      "title": "Overview",
+      "title": "Start the camera and capture a still",
       "body": "One click starts the test, and the page tells you exactly what your camera is delivering. You do not need an account, and the browser asks for permission only when you press start. Here is what you will see and what each part means. Wondering whether your phone would do the job instead? Read [Webcam Recorder vs Phone Camera: Which Should You Use?](/webcam-recorder-vs-phone-camera/).",
       "steps": [
         {
           "title": "Choose your camera",
-          "body": "If you have more than one camera, pick the one you want to test from the list. The test shows the resolutions that camera actually offers, with the real dimensions."
+          "body": "Try Default camera first. First available camera can open the same device. Check the angle of the picture and the dimensions in the live view to see what the browser actually opened."
         },
         {
           "title": "Press start and allow access",
@@ -40,7 +40,7 @@
     },
     {
       "id": "section-2",
-      "title": "Overview 2",
+      "title": "Troubleshooting a missing or unclear picture",
       "body": "Most webcam problems come from permission, another app holding the camera, or the browser itself. Each case below has a fix you can try in order, starting with the most common.",
       "items": [
         {
@@ -66,6 +66,97 @@
         {
           "title": "Picture looks wrong",
           "body": "Dark or washed-out video is usually lighting, not the camera: face a window or lamp. A blurry picture is often a dirty lens or the camera still focusing."
+        }
+      ]
+    },
+    {
+      "id": "lens-check",
+      "title": "Find the lens that is sending the picture",
+      "body": "Put a handwritten card beside the camera you intend to use. Write a short word in large letters and draw a dot on one side. A card gives you something recognisable in the picture while you check which lens is active, how the preview is oriented and whether small details remain clear. Leave names, addresses and account numbers off the card.",
+      "steps": [
+        {
+          "title": "Move the card",
+          "body": "Start the camera test with the card at the distance where your face or subject will be. Move the card slowly towards the lens you think is active. If the card fills the picture, you have found the source. If you see your arm reaching across the room towards a different camera, look for another lens. A laptop can keep supplying the picture while a separate camera is perched directly above its screen."
+        },
+        {
+          "title": "Compare camera choices",
+          "body": "Default camera and First available camera can open the same lens. If you change the selection while the picture is live, wait for a fresh view before checking the card again. A familiar view from the same angle gives you a better clue about the source than a change in the label. When the browser keeps returning to the built-in camera, stop the test and review the camera choice in the browser or system settings."
+        },
+        {
+          "title": "Check your eyeline",
+          "body": "An external monitor can make this check surprisingly useful. Move the window to the screen where you normally place meeting participants. Look at the middle of that screen and capture a frame. If the still shows you looking distinctly sideways, position the window closer to the active lens. Moving the laptop alone may leave the external camera exactly where it was."
+        }
+      ]
+    },
+    {
+      "id": "frame-orientation",
+      "title": "Compare two views of the same card",
+      "body": "Choose Straight in Mirror preview. Hold the word level, with the dot visible, and select Capture a frame. Read the letters on the picture below the controls. The PNG label identifies the still you just made. Look along the edge of the card for a missing corner or a thumb covering the last letter.",
+      "steps": [
+        {
+          "title": "Switch the live view",
+          "body": "Now switch to Mirrored without moving the card. Watch the live picture change. The frame you captured earlier keeps its original orientation. This is a useful moment to compare the two views. Notice which side the dot appears on in each and whether you can read the writing naturally."
+        },
+        {
+          "title": "Replace the still",
+          "body": "Capture another frame while Mirrored is selected. The new still reflects that choice and takes the place of the earlier one. If your goal is to demonstrate handwriting or a product label, go back to the orientation where the viewer can read it. Capture a fresh frame there before making any further adjustments."
+        },
+        {
+          "title": "Read the label in context",
+          "body": "The camera test draws the still from the current picture. A meeting app may handle the view you see and the view it sends differently. For a presentation, show a colleague the card in the actual call and ask them to read it. For a local recording, [record a short clip](/record-video-online/) and inspect the letters during replay. Either check tells you which way your audience will see the writing."
+        }
+      ]
+    },
+    {
+      "id": "live-dimensions",
+      "title": "Read the dimensions beside the live picture",
+      "body": "The pair of numbers in the live preview describes the width and height of the incoming picture in pixels. A reading of 1280 by 720, for example, describes a wide frame. The browser may fit that frame into a narrow column on a phone. Making the browser window wider can make the picture easier to inspect without changing the number of pixels coming from the camera.",
+      "steps": [
+        {
+          "title": "Compare two setups",
+          "body": "The test requests a picture around 1280 by 720 and displays the dimensions it receives. A camera capable of a larger image can still deliver that size here. For a fair comparison between two setups, write down the live dimensions, keep the card at a fixed distance and compare the same part of the lettering. Check the size label again after each change of camera."
+        },
+        {
+          "title": "A sharp centre and soft edges",
+          "body": "Hold the card flat and parallel to the front of the camera. Capture a frame with the word near the middle. Slide the card sideways at the same distance and try again. If the centre looks clear and a corner looks soft, keep small print near the centre for a document demonstration. Turning the card towards you as you move it can put one edge closer to the lens and spoil the comparison."
+        },
+        {
+          "title": "A large image with unreadable text",
+          "body": "Move the card a little farther away and wait for the image to settle. Some cameras struggle when an object is held too close. If the letters become clear but tiny, use larger writing or show one section of the page at a time. Increase the light on the page before moving the card back towards the lens. Check that the new light has left the ink and paper easy to distinguish."
+        },
+        {
+          "title": "A good still and a jerky preview",
+          "body": "Watch a fingertip trace a slow circle in the live view. A single sharp still can hide a pause in the movement. If the finger stops and jumps forward, keep the light and distance unchanged while you close another demanding app and try the movement again. For a lesson that relies on motion, check a saved rehearsal too. A snapshot has no information about the timing between frames."
+        }
+      ]
+    },
+    {
+      "id": "rehearsal-view",
+      "title": "Frame a call, a demonstration or a shared desk",
+      "body": "Decide what must remain visible when you move. A seated interview needs room for a change of posture. A demonstration may need both hands and the object between them. The best place for the lens is easier to find after you have tried the movement once.",
+      "steps": [
+        {
+          "title": "For an interview",
+          "body": "Set the camera near eye level and leave a little space above your head. Sit as you would while listening, then lean forward to answer a question. Capture the closer position. Look for the top of your head disappearing, reflections across your glasses or a bright window leaving your face in shadow. Turn the chair and the laptop slightly together to see whether that improves the light while keeping the same framing."
+        },
+        {
+          "title": "For a desk demonstration",
+          "body": "Mark the four corners of your working area with small pieces of paper. Move the object you want to show to each corner. Watch where your wrist covers it or your hand casts a shadow. Bring the markers inward until every part of the demonstration fits. Keeping those marks on the desk means you can look at the task itself instead of checking the preview throughout the explanation."
+        },
+        {
+          "title": "For two people on one camera",
+          "body": "Sit in the places you will actually use. Take turns leaning towards the middle and looking at each other. Capture the widest position and check the space on both sides. A camera placed close to one person can make the other appear much smaller. Moving it a little farther back and centring it between the chairs can help. Ask both people to read the same line on the card before you settle on the distance."
+        }
+      ]
+    },
+    {
+      "id": "end-session",
+      "title": "Check what stays visible after stopping",
+      "body": "Press Stop test and look for Camera released. If you captured a frame, that image can remain on the page after the live feed stops. Wave in front of the camera to distinguish the still from a moving view. Starting a fresh test clears the previous capture, so finish inspecting the picture before you restart.",
+      "steps": [
+        {
+          "title": "If the camera light stays on",
+          "body": "If a camera indicator remains on, look at other open tabs and meeting windows that might still be using the device. Close the test tab when you finish on a shared screen. This camera check opens video only. To check how your voice sounds from the same seat, keep the chair and microphone in place and [play back a three-second voice sample](/microphone-test/)."
         }
       ]
     }

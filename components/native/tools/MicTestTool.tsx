@@ -217,7 +217,7 @@ export default function MicTestTool({ t }: { t: UiStrings }) {
   const status =
     phase === "running" ? meterMissing ? t.meterMissing : formatMessage(t.micRunning, { level })
     : phase === "recording" ? formatMessage(meterMissing ? t.sampleTimer : t.recordingSample, { s: sampleSecs, total: SAMPLE_SECONDS, level })
-    : clipUrl ? formatMessage(t.sampleReady, { s: SAMPLE_SECONDS })
+    : clipUrl ? [formatMessage(t.sampleReady, { s: SAMPLE_SECONDS }), phase === "paused" ? "Playback paused" : phase === "playing" ? "Playing" : "Play to listen back"].join(" · ")
     : summary || formatMessage(t.micIdle, { level });
 
   return (

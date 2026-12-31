@@ -19,11 +19,11 @@
     {
       "id": "live-test",
       "title": "How this mic test works",
-      "body": "The test asks your browser for access to your microphone the moment you press the button, then shows two things at once: a meter that reacts to your voice in real time and a sample recording you can play back. Both together tell you more than either alone — the meter proves the signal arrives, the playback proves it sounds the way others will hear it.",
+      "body": "After the browser grants microphone access, speak and watch the input level. Record a short sample to hear the sound captured on this device. A meeting app can use a different microphone or apply its own processing, so check that app separately before an important call.",
       "items": [
         {
           "title": "No camera needed",
-          "body": "The mic test runs on its own. A camera permission prompt only ever appears on the [webcam test](/webcam-test/) page, so you can test your audio without pointing a camera at anything."
+          "body": "This test asks for microphone access only. You can check your sound without switching on a camera. To check your picture separately, open the [webcam test](/webcam-test/)."
         },
         {
           "title": "Recording stays local",
@@ -32,12 +32,12 @@
       ],
       "steps": [
         {
-          "title": "Press the button and allow access",
-          "body": "Your browser shows a permission prompt asking to use your microphone. Choose Allow. This site records only while you run the test, and the audio never leaves your device — the same privacy rule the [recorder on the home page](/) follows."
+          "title": "Pick your microphone",
+          "body": "Choose Default microphone or First available microphone before starting. Both choices can point to the same input. If you need a particular headset or USB microphone, check the input selected in your system settings and listen for a change in a fresh sample."
         },
         {
-          "title": "Pick your microphone",
-          "body": "If you have more than one input — a laptop mic, a headset, a USB condenser — the test lists each one by name. Select the one you plan to use; Windows and macOS sometimes set a different default than you expect, which is the most common reason a call records the wrong mic."
+          "title": "Start the test and allow access",
+          "body": "Select Start microphone test. If your browser asks for microphone access, choose Allow. Audio stays on your device, just as it does with the [recorder on the home page](/)."
         },
         {
           "title": "Speak and watch the meter",
@@ -45,11 +45,11 @@
         },
         {
           "title": "Play back the sample",
-          "body": "When the short sample is ready, play it. Listen for clarity, hum, hiss and clipping. This is the moment you catch the problems your own ears at your own desk never hear: fans, an open window, a low battery warning in a wireless headset."
+          "body": "Select Record a 3-second sample and say a short sentence. When the sample is ready, press Play. Listen for clarity, hum, hiss and clipping. This is the moment you catch the problems your own ears at your own desk never hear: fans, an open window, a low battery warning in a wireless headset."
         },
         {
           "title": "Test with headphones if you can",
-          "body": "Play the sample through headphones. Speakers playing your playback while the mic stays live create echo, and headphones rule that out. On this site the live monitor stays muted during a test or a recording so your speakers never feed back into the mic in the first place."
+          "body": "Headphones make it easier to hear a quiet hiss or a clipped word. The input switches off once the sample is ready, so you can also listen through speakers. Keep the playback volume steady while you compare recordings."
         }
       ]
     },
@@ -60,7 +60,7 @@
       "items": [
         {
           "title": "The meter never moves",
-          "body": "Check the physical side first: mute switches on headset cables, a muted input in your system's sound settings, or the mic plugged into the wrong port. Then re-select the device in the test — the browser holds the choice you gave it last time."
+          "body": "Check the physical side first: mute switches on headset cables, a muted input in your system's sound settings, or the mic plugged into the wrong port. Select Stop test before you change the microphone, then start the test again."
         },
         {
           "title": "You denied the permission prompt",
@@ -68,7 +68,7 @@
         },
         {
           "title": "The wrong microphone is listed or selected",
-          "body": "Unplug other audio devices one at a time, or pick the exact name of your headset in the device list. System defaults like \"Default\" can resolve to a webcam's built-in mic that sits a metre from your mouth."
+          "body": "Check the input selected in your system settings. If you have several microphones, disconnect an unused one and start a fresh test. An input labelled Default may be a microphone built into a webcam across the desk."
         },
         {
           "title": "The mic is busy or silent",
@@ -143,6 +143,71 @@
           }
         ]
       }
+    },
+    {
+      "id": "short-phrase",
+      "title": "What fits in a three-second sample",
+      "body": "Try saying “Peter sent six files.” It is short enough to leave a little room at either end. The first sound can reveal a puff of air hitting the microphone. The last two words are useful for hearing whether quiet consonants survive. Use words you would actually say if you work in a different language. The important part is being able to recognise what went missing.",
+      "steps": [
+        {
+          "title": "Settle into your chair",
+          "body": "Select Start microphone test first if you need time to get ready. Watch Input level while you sit in your usual chair and speak towards the screen. Leave your hands where they would be during the call. A test made while leaning over the keyboard can sound very different from the answer you give when you sit back to think."
+        },
+        {
+          "title": "Record the words",
+          "body": "Press Record a 3-second sample. Wait until the recording indicator appears, take a short breath, then say the phrase once. Leave a moment of quiet at the end. If you begin while the browser is still asking for access, you may lose the opening word. Repeat the phrase after permission has been granted before changing any sound settings."
+        },
+        {
+          "title": "Listen for the end of the sentence",
+          "body": "When the sample is ready, the microphone switches off and the input reading can return to zero. Press Play to hear what the browser captured. Listen once without looking at the meter. Can you distinguish “six files” from “six piles”? Replay the same clip at the same volume before deciding whether the sound is too quiet or simply hard to understand."
+        },
+        {
+          "title": "Keep a comparison you can remember",
+          "body": "New test clears the current sample. Write down a quick observation first, such as “clear voice, loud key clicks” or “first word missing.” A note like that gives you a specific reason to keep or undo the next change. This page gives you one short playback at a time. For a longer comparison you can keep, [make a recording with your camera](/record-video-online/) and save each take separately."
+        }
+      ]
+    },
+    {
+      "id": "sound-source",
+      "title": "Which microphone did the browser actually open?",
+      "body": "A headset and a laptop can both pick up the same voice. To tell them apart, use an ordinary sound that changes with distance. Keep your head still and rub two fingertips together near the headset boom, then move your hand close to the laptop microphone. Leave space between your fingers and the equipment. Contact with a microphone or its stand can produce a loud thump that travels through the desk.",
+      "steps": [
+        {
+          "title": "Listen near each input",
+          "body": "If you hear a strong difference, move the headset away from the laptop and repeat. A rustle that follows the boom is a useful clue. A rustle that stays strongest at the laptop suggests that the built-in input deserves a closer look. If both sound similar, try a spoken phrase with the laptop a little farther away. Noise filtering can suppress the rustle entirely."
+        },
+        {
+          "title": "Try a different input",
+          "body": "Default microphone follows the input the browser opens by default. First available microphone asks for the first input it can find. Both choices can lead to the same device. End the running test or choose New test after playback to unlock the selector. If the sound stays the same, check your system input settings and reconnect the device you intend to use before starting another sample."
+        }
+      ]
+    },
+    {
+      "id": "listening-checks",
+      "title": "Separating room noise from speech problems",
+      "body": "A high reading during a sentence can include a fan, a desk vibration and your voice. The percentage is a guide to the signal arriving at this page. It cannot tell which sound matters to the person listening. Use a second sample to explore the sound that gets in the way.",
+      "steps": [
+        {
+          "title": "A reading that stays at zero",
+          "body": "Check whether you are looking at the live test or a finished sample. The level resets after recording. If a sample is available, play it first. If you see a dash during a live check, the browser may still be able to record even though the meter is unavailable. Try the short sample before changing your microphone settings. A clear greeting gives you useful evidence even without a number."
+        },
+        {
+          "title": "A soft voice under a steady hum",
+          "body": "Record a moment of room sound followed by a short greeting. Listen to the quiet part at the same playback volume as the greeting. Then move closer to the microphone and repeat at a conversational level. If the voice becomes easier to follow while the hum stays about the same, the shorter distance helps. Try a quieter seat before raising the input gain."
+        },
+        {
+          "title": "A pop at the start of each word",
+          "body": "Keep the microphone at the same distance and move it slightly to one side of your mouth. Say “pack the blue bag” twice in separate samples. Listen for the low burst on the first syllable. If it disappears while the vowels stay clear, keep the new angle. With a headset, check that the boom stays in that position when you turn to read a note."
+        },
+        {
+          "title": "A clear voice until you type",
+          "body": "Try the greeting once with your hands resting, then again while typing two or three keys. A microphone stand and a keyboard can share the same vibrating surface. Move the stand to a separate support and repeat. If the key clicks still mask the words, plan a pause for typing or move the microphone closer to your voice."
+        },
+        {
+          "title": "Speech gets lost when you look away",
+          "body": "Say the same short sentence facing the screen and then facing your notes. If the last words fade when you turn, move the notes nearer the screen or try a headset that moves with you. Check the result in the app you plan to use. Its own input choice and speech processing can change what another person hears."
+        }
+      ]
     },
     {
       "id": "faq",
