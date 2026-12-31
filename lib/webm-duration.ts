@@ -146,7 +146,7 @@ export async function withWebmDuration(blob: Blob, durationSeconds: number): Pro
           if (newSegSize.length === segSize.len) {
             const out = concat(parts);
             out.set(newSegSize, segSizePos);
-            return new Blob([out], { type: blob.type });
+            return new Blob([out.buffer as ArrayBuffer], { type: blob.type });
           }
         }
         return new Blob(parts, { type: blob.type });
