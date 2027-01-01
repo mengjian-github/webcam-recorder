@@ -12,7 +12,7 @@ export default function LegalPage({ content, active }: { content: PageContent; a
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <Section id="top" title={content.h1} lead={content.heroText} />
+        <Section id="top" title={content.h1} lead={content.heroText} level={1} />
         <Sections sections={rest} faq={content.faq} />
         {last ? (
           <Section id={last.id} title={last.title} band>

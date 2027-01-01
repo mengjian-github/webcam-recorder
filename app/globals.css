@@ -432,3 +432,9 @@ th { font-family: var(--font-display); font-weight: 600; background: var(--surfa
 [data-capability="webcam-recorder"] .take-facts span {
   white-space: nowrap;
 }
+
+@media (max-width: 26rem) {
+  #comparison .ss-table :is(th, td) {
+    padding-inline: clamp(1px, 12.5vw - 39px, 12px);
+  }
+}

@@ -64,8 +64,13 @@ export default function PricingPage({ content }: { content: PageContent }) {
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <Section id="plans" title={content.h1} lead={content.heroText}>
-          {plans ? <PlanCards items={plans.items ?? []} /> : null}
+        <Section id="plans" level={1} title={content.h1} lead={content.heroText}>
+          {plans ? (
+            <div role="group" aria-labelledby="plans-group-title">
+              <h2 id="plans-group-title" className="sr-only">{plans.title}</h2>
+              <PlanCards items={plans.items ?? []} />
+            </div>
+          ) : null}
         </Section>
         <Sections sections={rest.filter((s) => s.id !== "faq")} />
         {rest.find((s) => s.id === "faq") ? (

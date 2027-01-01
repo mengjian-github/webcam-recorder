@@ -10,7 +10,7 @@ export default function ContactPage({ content }: { content: PageContent }) {
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <Section id="write-to-us" title={content.h1} lead={content.heroText}>
+        <Section id="write-to-us" title={content.h1} lead={content.heroText} level={1}>
           <ContactForm />
         </Section>
         <Sections sections={content.sections} faq={content.faq} />
