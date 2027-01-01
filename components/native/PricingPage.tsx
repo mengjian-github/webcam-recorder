@@ -66,10 +66,21 @@ export default function PricingPage({ content }: { content: PageContent }) {
       <main id="main">
         <Section id="plans" level={1} title={content.h1} lead={content.heroText}>
           {plans ? (
-            <div role="group" aria-labelledby="plans-group-title">
-              <h2 id="plans-group-title" className="sr-only">{plans.title}</h2>
-              <PlanCards items={plans.items ?? []} />
-            </div>
+            <>
+              <div role="group" aria-labelledby="plans-group-title">
+                <h2 id="plans-group-title" className="sr-only">{plans.title}</h2>
+                <PlanCards items={plans.items ?? []} />
+              </div>
+              <p style={{ margin: 0 }}>
+                <a
+                  className="ss-button"
+                  href="/api/auth/google/start?returnTo=/pricing/"
+                  data-shipsite-restore-purchase="true"
+                >
+                  Bought as a guest? Sign in with your checkout email to restore your purchase
+                </a>
+              </p>
+            </>
           ) : null}
         </Section>
         <Sections sections={rest.filter((s) => s.id !== "faq")} />

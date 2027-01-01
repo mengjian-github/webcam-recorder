@@ -23,6 +23,7 @@ import { handleApi as handleApiRequest } from "./backend/api.mjs";
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import { fulfillStripeEvent } from "./backend/pay.mjs";
+import { claimRecovery } from "./backend/recovery.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -211,7 +212,14 @@ export default {
     // both return null for everything else, which falls through to the site's
     // own handlers below. Never fall back on a broker error — a non-null
     // answer (including a 503) is returned as-is.
-    const authResponse = await handleShipsiteAuth(request, env, { projectId: "prj_fcb22d8f-679" });
+    const authResponse = await handleShipsiteAuth(request, env, {
+      projectId: "prj_fcb22d8f-679",
+      // Sign-in with the checkout email moves a guest purchase onto the new
+      // session (client_ref = session id), so it follows to another device.
+      onUser: async ({ email, sessionId }, e) => {
+        if (email && sessionId) await claimRecovery(e, email, sessionId);
+      },
+    });
     if (authResponse) return authResponse;
 
     const relayResponse = await handleShipsiteRelay(request, env, {

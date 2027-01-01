@@ -147,6 +147,8 @@ const setPlanByCustomer = async (env, customerId, tierId) => {
     .run();
 };
 
+import { recordRecovery, voidRecovery } from "./recovery.mjs";
+
 const order = async (env, checkoutId) => {
   if (!env.DB || !checkoutId) return null;
   return env.DB
@@ -220,6 +222,20 @@ export async function fulfillStripeEvent(event, env) {
       await grantOrder(env, bound, { tierId, period });
       if (customerId) await setPlanByCustomer(env, customerId, tierId);
     }
+    // Guest purchase recovery: keep the plan on the checkout's customer email
+    // so signing in with that email moves it onto the account (any device).
+    const buyerEmail =
+      session.customer_details?.email || session.customer_email || "";
+    if (buyerEmail) {
+      await recordRecovery(env, {
+        email: buyerEmail,
+        provider: "stripe",
+        tier: tierId,
+        period,
+        checkoutId: session.id,
+        amountUsd: amountCents != null ? amountCents / 100 : null,
+      });
+    }
     return { received: true };
   }
 
@@ -259,6 +275,7 @@ export async function fulfillStripeEvent(event, env) {
       throw new Error("stripe_refund_currency_mismatch");
     }
     await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ?").bind(match.id).run();
+    await voidRecovery(env, match.checkout_id);
     if (match.session_id) {
       await env.DB.prepare("UPDATE accounts SET plan = 'free', plan_started_at = NULL WHERE sid = ?").bind(match.session_id).run();
     }

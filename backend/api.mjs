@@ -142,14 +142,20 @@ export async function handleApi(req, env, path) {
       };
     }
     const account = await readAccount(env, req);
+    // A cookie-free visitor sees only the free plan and the public limits;
+    // the buyer's account and the paid tiers stay behind their own account.
+    const freeId = tiers[0]?.id || "free";
+    const publicPlans = Object.fromEntries(
+      Object.entries(plans).filter(([id]) => id === freeId)
+    );
     return json({
       ready: Boolean(secret),
       mode,
       provider,
       currency: "USD",
-      plans,
+      plans: account ? plans : publicPlans,
       limits: tiers[0]?.limits || {},
-      account,
+      ...(account ? { account } : {}),
     });
   }
 
