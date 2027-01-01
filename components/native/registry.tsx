@@ -15,6 +15,7 @@ import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import WebcamTestPage from "./WebcamTestPage";
 import WebcamVsPhonePage from "./WebcamVsPhonePage";
+import WebcameraIoAlternativePage from "./WebcameraIoAlternativePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -38,5 +39,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/webcam-test/": WebcamTestPage,
   "/webcam-recorder-vs-phone-camera/": WebcamVsPhonePage,
+  "/webcamera-io-alternative/": WebcameraIoAlternativePage,
 };
 

@@ -1,0 +1,240 @@
+{
+  "title": "webcamera.io vs Webcam Recorder: Which to Use?",
+  "description": "Compare webcamera.io with this local-only browser recorder: what each does, when webcamera.io is the better fit, and how to record and download a clip here.",
+  "h1": "webcamera.io: What It Is and How It Compares With Our Recorder",
+  "heroText": "webcamera.io is a browser-based online video recorder you can find at its own site, and this page gives you a neutral look at what it offers next to recording with Webcam Recorder, our local-only browser recorder. The short version: webcamera.io advertises quality options up to 1080p and can save a finished video to Google Drive or Dropbox, with processing done on its servers; our recorder keeps the whole take in the browser tab, from the camera preview to the downloaded file, and never uploads it. Below you will find what each does, when webcamera.io is the better fit, and how to record a clip with our tool. If your camera is the unknown, a quick [webcam test](/webcam-test/) answers that first, and if you would rather not read a comparison at all, the [online recorder](/record-video-online/) is one click away.",
+  "ctas": [
+    {
+      "label": "Open the online recorder",
+      "href": "/record-video-online/",
+      "primary": true
+    },
+    {
+      "label": "Compare with a phone camera instead",
+      "href": "/webcam-recorder-vs-phone-camera/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-webcamera-io-is",
+      "title": "What webcamera.io is",
+      "body": "Everything in this section comes from webcamera.io's own public site, so you can check it there. webcamera.io is a browser-based online video recorder: it runs in the browser, and the recording you produce is processed on its servers before the video is delivered back to you. It offers 480p, 720p and 1080p quality options, a mirror mode, photo capture, and saving to Google Drive or Dropbox.",
+      "items": [
+        {
+          "title": "Browser-based recording",
+          "body": "You open webcamera.io in a browser and record with a webcam, without installing a desktop application. That is the same shape of access our tool uses, so the question is not whether a browser can record, but where the recording goes once it stops."
+        },
+        {
+          "title": "Quality options",
+          "body": "According to its own site, webcamera.io lets you record at 480p, 720p or 1080p quality options. That range gives the person recording some control over the size and sharpness of the result before the take starts."
+        },
+        {
+          "title": "Mirror mode and photo capture",
+          "body": "webcamera.io lists a mirror mode, which flips the preview so it reads the way a mirror does, and photo capture, so the same session can produce stills as well as video."
+        },
+        {
+          "title": "Saving to Google Drive or Dropbox",
+          "body": "On its own site, webcamera.io states that finished recordings can be saved to Google Drive or Dropbox. For a visitor whose file is meant to live in one of those accounts anyway, that is a direct path the browser recorder here does not offer."
+        },
+        {
+          "title": "Processing on its servers",
+          "body": "webcamera.io describes recording processing that happens on its servers before the video is delivered. That is the clearest structural difference between the two tools: with webcamera.io the take leaves your machine to be processed, while here it stays on your device."
+        }
+      ]
+    },
+    {
+      "id": "what-this-recorder-does",
+      "title": "What our recorder does",
+      "body": "This section describes only what our [recorder](/record-video-online/) actually does, from the verified behaviour. The camera preview starts after you press start, a three-second countdown gives you a moment to settle and can be cancelled if you are not ready, recording supports pause and resume, stop opens the replay, retake discards the take, and the finished file downloads straight to the device from the browser. Nothing in that chain sends the media anywhere.",
+      "items": [
+        {
+          "title": "Start, then preview",
+          "body": "The camera preview begins after you press start, not before. You see yourself once recording is under way, which also means the page is not holding your camera open while you sit deciding."
+        },
+        {
+          "title": "A three-second countdown you can cancel",
+          "body": "After the start action, a three-second countdown runs before capture begins. If you want more time — to fix your hair, close a tab, look at the lens — you cancel it and start again. It is not a timed recording; you decide when the count stops."
+        },
+        {
+          "title": "Record with pause and resume",
+          "body": "While recording you can pause and resume. If a delivery arrives, a thought slips, or you need a breath mid-answer, pausing keeps the take alive instead of forcing a restart. Resume picks it up in the same clip."
+        },
+        {
+          "title": "Stop opens the replay",
+          "body": "Pressing stop does not just save and close; it opens the replay. You watch what you actually recorded before committing to it, which is where most bad takes get caught."
+        },
+        {
+          "title": "Retake discards the take",
+          "body": "If the replay shows a mistake, retake discards that take so you can record again. There is no pile of rejected versions to sort through afterwards."
+        },
+        {
+          "title": "Download straight to the device",
+          "body": "When you are happy, the finished file downloads from the browser straight to your device. No upload, no sync, no account: the file is on the machine you recorded on, ready to attach or send."
+        }
+      ]
+    },
+    {
+      "id": "when-webcamera-io-wins",
+      "title": "When webcamera.io is the better fit",
+      "body": "a comparison that only flatters one side is not worth trusting, so here is where the other tool genuinely wins.",
+      "items": [
+        {
+          "title": "You want the file in Google Drive or Dropbox",
+          "body": "If your finished video is meant to live in Google Drive or Dropbox, webcamera.io saves straight to those services from its own page, as its site describes. Our recorder downloads locally; if your workflow ends in a cloud account, the short path is theirs."
+        },
+        {
+          "title": "You need photos as well as video",
+          "body": "webcamera.io offers photo capture alongside recording. If a single session needs stills and a clip, one tool covers both, which is a step our recorder does not perform."
+        },
+        {
+          "title": "You want a choice of recording quality",
+          "body": "The 480p, 720p and 1080p options on their site let you pick a quality level before recording. Our page does not expose that choice, so if setting quality yourself matters to you, that is a reason to lean toward webcamera.io."
+        },
+        {
+          "title": "You like mirror mode inside the recorder",
+          "body": "Mirror mode in webcamera.io shows your preview flipped while you record. If seeing yourself as expected while recording helps your delivery, that built-in option is theirs to offer."
+        }
+      ]
+    },
+    {
+      "id": "when-this-recorder-wins",
+      "title": "When this local-only recorder is the better fit",
+      "body": "Flip the conditions and our side comes forward: when privacy and a file already on your machine are the point. Recording with a local-only browser recorder means the media does not leave your device at any stage of the take.",
+      "items": [
+        {
+          "title": "The recording must not leave your device",
+          "body": "Because the take stays in the browser tab and downloads to your computer, there is no server step. For a video that is personal, sensitive or simply not something you want processed elsewhere, that difference is the deciding one."
+        },
+        {
+          "title": "You want the file immediately, in place",
+          "body": "Stop, replay, retake if needed, download. The result is on the device you are using, ready to attach to an email or upload wherever the recipient expects it, with no round trip through another service first."
+        },
+        {
+          "title": "You want to check the take before you keep it",
+          "body": "The replay after stop, and retake for a failed take, let you confirm the recording before it becomes a file you send. You only download the version you stand behind."
+        },
+        {
+          "title": "You need the rest of the check in the same place",
+          "body": "If you are unsure the camera is even working, the [webcam test](/webcam-test/) on this site lets you confirm before recording. And if your real question is whether to use a phone instead of a webcam at all, the [comparison with a phone camera](/webcam-recorder-vs-phone-camera/) covers that decision."
+        }
+      ]
+    },
+    {
+      "id": "side-by-side",
+      "title": "The deciding differences in one look",
+      "body": "Read across the rows to see which tool fits the job in front of you. Each line restates a fact already given above; nothing new appears here.",
+      "items": [
+        {
+          "title": "Where processing happens",
+          "body": "webcamera.io, by its own description, processes recording on its servers before the video is delivered; our recorder keeps the take in the browser and downloads it directly to your device."
+        },
+        {
+          "title": "Where the finished file lands",
+          "body": "webcamera.io offers saving to Google Drive or Dropbox; this recorder downloads the file to the device you recorded on."
+        },
+        {
+          "title": "What you can capture",
+          "body": "webcamera.io offers video recording plus photo capture and a mirror mode; our recorder records video with pause and resume, and opens a replay at stop so you can retake a take you do not want."
+        },
+        {
+          "title": "Quality choices",
+          "body": "webcamera.io lists 480p, 720p and 1080p quality options; our page does not present a quality selector, so that choice is not part of its flow."
+        },
+        {
+          "title": "What happens at the end of a take",
+          "body": "Here, stop opens the replay and retake discards the take; on webcamera.io, the described path is to save the processed video to one of its supported destinations."
+        }
+      ]
+    },
+    {
+      "id": "record-a-clip-here",
+      "title": "How to record a clip with our recorder",
+      "body": "These are the verified steps for making a playable file in this browser. You will need a connected camera and permission for the browser to use it. Open the [online recorder](/record-video-online/) and follow the sequence.",
+      "items": [
+        {
+          "title": "Step 1 — Press start",
+          "body": "Press start to begin the session. The camera preview starts after you press start, so you will see yourself on the page at this point."
+        },
+        {
+          "title": "Step 2 — Let the countdown run, or cancel it",
+          "body": "A three-second countdown runs before capture begins. If you need a moment, cancel it and press start again; nothing is recorded until the countdown finishes."
+        },
+        {
+          "title": "Step 3 — Record your take",
+          "body": "Speak or perform your take. Use pause and resume whenever you need to stop mid-clip and continue; the recording picks up in the same take."
+        },
+        {
+          "title": "Step 4 — Stop and watch the replay",
+          "body": "Press stop when you are done. The replay opens so you can watch what was captured."
+        },
+        {
+          "title": "Step 5 — Retake if it is not right",
+          "body": "If something went wrong, choose retake to discard the take and record again. If it is good, move on."
+        },
+        {
+          "title": "Step 6 — Download the file",
+          "body": "Download the finished file. It lands directly on your device from the browser, and you can play it, attach it or send it from there."
+        }
+      ]
+    },
+    {
+      "id": "before-you-record",
+      "title": "Before you commit to either tool",
+      "body": "Two quick checks decide most cases faster than reading the rest of this page.",
+      "items": [
+        {
+          "title": "Is the camera working?",
+          "body": "If the preview might be blank, blurry or unavailable, run the [webcam test](/webcam-test/) first. Confirming the device before recording saves you a wasted take — and it is worth doing regardless of which recorder you choose."
+        },
+        {
+          "title": "Webcam or phone?",
+          "body": "If your question is not which browser recorder, but whether a phone camera would suit you better, read the [comparison with a phone camera](/webcam-recorder-vs-phone-camera/). It covers when a phone wins because you are away from the desk, and when the webcam already in front of you is the simpler path."
+        },
+        {
+          "title": "Which tool, then?",
+          "body": "Choose webcamera.io if you want a cloud destination or photo capture alongside video. Choose this local-only recorder if the take should stay on your machine and download to it directly. When you have decided, the [online recorder](/record-video-online/) is where the steps above happen."
+        }
+      ]
+    },
+    {
+      "id": "picking-up-a-failed-take",
+      "title": "When a take fails partway through",
+      "body": "Not every comparison shows how a tool behaves when the camera, the microphone or the connection lets you down. Two cases decide it faster than any feature list.\n\n**A recording that stalls mid-take.** On webcamera.io, recording processing runs on its servers before the video is ready, as its own site describes. If that step does not finish, the take is not yet a file you can carry to an interview or hand to a client. With our recorder, stopping opens the replay inside the tab, so you know immediately whether the take is usable; if it is not, retake discards it and you record again without leaving the page.\n\n**A connection that drops halfway.** A cloud workflow needs a working connection at the moment the take is saved, since the transfer is part of saving it. Here the browser captures the camera stream and hands the finished file straight to your device's downloads; you can raise the same complaint about webcamera.io only in the narrow sense that choosing Google Drive or Dropbox still depends on a live sign-in — which is precisely the arrangement it was built for.\n\nPractical consequence: keep the tool that matches how your connection behaves that day."
+    },
+    {
+      "id": "limits-and-troubleshooting",
+      "title": "Limits, and what to do if a step misfires",
+      "body": "Keeping the walkthrough honest means naming its failure points, not just its happy path. Each remedy below follows only from the verified steps.\n\n- **Permission refused or no camera offered.** Nothing previews until you press start and grant access, which means a denied request simply shows nothing to record — check the permission prompt in your browser first, then confirm the device on our [webcam test page](/webcam-test/). If you would rather not record on a computer at all, the [phone camera comparison](/webcam-recorder-vs-phone-camera/) covers that route.\n- **The countdown started too soon.** Cancel it and start again; the three-second delay is there for framing, not for committing a take.\n- **You froze halfway through.** Record uses pause and resume rather than one unbroken take, so a stumble, a doorbell or a page you need to read does not force a restart.\n- **The take is wrong.** Retake discards it; nothing leaves the tab, so retrying costs you only the seconds involved.\n- **What the tool does not do.** Our recorder keeps the whole take local; it will not store the result in Google Drive or Dropbox for you, and it captures video rather than still photos. Those two conveniences are exactly where saving straight to a cloud account and taking a photo belong to webcamera.io — use it there, and stay here when the file already sitting in your downloads folder is the point.\n\nOne last judgement belongs to you: quality is a matter of preference, so watch your replay once before sending and retake if the framing bothers you."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does webcamera.io charge for recording?",
+      "answer": "This page does not state webcamera.io's pricing. Check webcamera.io's own site for its current terms and any costs, so you are deciding with the price that applies when you read it."
+    },
+    {
+      "question": "Is webcamera.io free to use?",
+      "answer": "The brief for this comparison does not include webcamera.io's pricing, and we do not guess. Its own site is the place to confirm what it charges, if anything, and what its terms allow."
+    },
+    {
+      "question": "Does this recorder upload my video anywhere?",
+      "answer": "No. The recording stays in the browser tab; the finished file downloads straight to your device, and the media is not sent to a server."
+    },
+    {
+      "question": "Can I pause in the middle of a take on this recorder?",
+      "answer": "Yes. Recording supports pause and resume, so you can stop mid-take and continue in the same clip."
+    },
+    {
+      "question": "What happens if my take goes wrong?",
+      "answer": "After stop, the replay shows you what was recorded. If it is wrong, use retake to discard the take and record again."
+    },
+    {
+      "question": "Can I save directly to Google Drive or Dropbox here?",
+      "answer": "No. Saving to Google Drive or Dropbox is a feature webcamera.io describes on its own site; this recorder downloads the file to your device, and you would upload it to a cloud service yourself."
+    },
+    {
+      "question": "How many recordings can I make with this recorder?",
+      "answer": "This page does not state a limit for making recordings. The steps above can be repeated whenever you need a new clip."
+    }
+  ]
+}

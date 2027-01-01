@@ -305,6 +305,17 @@
       "navLabel": "Webcam vs Phone",
       "lastModified": "2026-12-26",
       "canonical": "/webcam-recorder-vs-phone-camera/"
+    },
+    {
+      "path": "/webcamera-io-alternative/",
+      "contentKey": "webcamera-io-alternative",
+      "role": "compare",
+      "title": "webcamera.io vs Webcam Recorder: Which to Use?",
+      "description": "Compare webcamera.io with this local-only browser recorder: what each does, when webcamera.io is the better fit, and how to record and download a clip here.",
+      "index": true,
+      "navLabel": "webcamera.io alternative",
+      "lastModified": "2027-01-01",
+      "canonical": "/webcamera-io-alternative/"
     }
   ],
   "nav": [
@@ -336,6 +347,10 @@
         {
           "label": "Webcam vs Phone",
           "href": "/webcam-recorder-vs-phone-camera/"
+        },
+        {
+          "label": "webcamera.io alternative",
+          "href": "/webcamera-io-alternative/"
         }
       ]
     }
@@ -1888,6 +1903,10 @@
         {
           "label": "Webcam vs Phone",
           "href": "/webcam-recorder-vs-phone-camera/"
+        },
+        {
+          "label": "webcamera.io alternative",
+          "href": "/webcamera-io-alternative/"
         }
       ]
     },
