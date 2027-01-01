@@ -42,6 +42,7 @@ function PlanCards({ items }: { items: NonNullable<PageSection["items"]> }) {
                   data-product={tierId}
                   data-shipsite-cta="true"
                   data-shipsite-moment="page"
+                  data-shipsite-offer={monthly ? "pro" : "pro-annual"}
                   rel="nofollow"
                 >
                   {monthly ? "Upgrade to Pro — $6/month" : "Upgrade to Pro — $48/year"}

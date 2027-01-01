@@ -23,7 +23,38 @@ export default function HomePage({ content }: { content: PageContent }) {
         <HeroTool title={content.h1} intro={content.heroText}>
           <RecorderTool t={t} />
         </HeroTool>
-        <Section id="trim-export" title="Finish the take: trim it and add your brand" band>
+        <Section
+          id="trim-export"
+          title="Finish the take: trim it and add your brand"
+          band
+          aside={
+            <div
+              className="ss-plan"
+              data-shipsite-paywall=""
+              data-shipsite-moment="export"
+              data-shipsite-offer="pro"
+            >
+              <p style={{ fontWeight: 700, margin: 0 }}>Get Pro — $6/month</p>
+              <p style={{ margin: 0 }}>
+                Turn a rough take into a ready-to-send clip with local trim and your own text or image brand overlay — no extra editor app
+              </p>
+              <p style={{ margin: 0 }}>
+                Export up to 1,000 trimmed and 1,000 branded videos per month, rendered on your device
+              </p>
+              <a
+                className="ss-button ss-primary"
+                href="/api/pay/checkout?plan=pro"
+                data-shipsite-cta=""
+                data-shipsite-moment="export"
+                data-shipsite-offer="pro"
+                data-product="pro"
+                rel="nofollow"
+              >
+                Get Pro — $6/month
+              </a>
+            </div>
+          }
+        >
           <TrimExportTool t={t} />
         </Section>
         <Sections sections={content.sections} faq={content.faq} faqTitle="Questions people ask" />
