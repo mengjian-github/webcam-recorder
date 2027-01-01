@@ -12,12 +12,17 @@ const proFeatures = [
 ];
 
 const proLimits = {
-  exportsPerDay: 1000,
-  maxExportSeconds: 600,
-  overlays: 5,
   trimExportsPerMonth: 1000,
   brandOverlayExportsPerMonth: 1000,
   proToolExportsPerMonth: 1000,
+};
+
+// Free is zero-cost: unlimited webcam/microphone recording, replay and a
+// watermark-free local download with no sign-up, and 0 Pro tool exports.
+const freeLimits = {
+  trimExportsPerMonth: 0,
+  brandOverlayExportsPerMonth: 0,
+  proToolExportsPerMonth: 0,
 };
 
 export function readPlanTiers() {
@@ -30,15 +35,11 @@ export function readPlanTiers() {
       annual: 0,
       features: [
         "Record from your webcam in the browser",
+        "Pause, resume, replay and download a watermark-free file",
         "Microphone and camera checks",
-        "Trim and export one clip at a time",
-        "No watermark, no sign-up",
+        "No sign-up, no card",
       ],
-      limits: {
-        exportsPerDay: 5,
-        maxExportSeconds: 60,
-        overlays: 1,
-      },
+      limits: freeLimits,
     },
     {
       id: "pro",

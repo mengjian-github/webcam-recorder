@@ -22,6 +22,23 @@ export function AnalyticsLoader({ tags }: { tags: AnalyticsTags | null | undefin
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
     if (!tags) return;
 
+    // Vendor tags load after the page is interactive (load + idle) so they
+    // never compete with hydration, the recorder controls or LCP.
+    let cancelled = false;
+    const timers: number[] = [];
+    const schedule = (fn: () => void) => {
+      const idle = (
+        window as unknown as {
+          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        }
+      ).requestIdleCallback;
+      const run = () => {
+        if (!cancelled) fn();
+      };
+      if (typeof idle === "function") idle(run, { timeout: 4000 });
+      else timers.push(window.setTimeout(run, 1800));
+    };
+    const start = () => {
     const head = document.head;
     const added = (script: HTMLScriptElement) => {
       script.async = true;
@@ -96,6 +113,13 @@ export function AnalyticsLoader({ tags }: { tags: AnalyticsTags | null | undefin
         // An unparseable configured address simply loads nothing.
       }
     }
+    };
+    if (document.readyState === "complete") schedule(start);
+    else window.addEventListener("load", () => schedule(start), { once: true });
+    return () => {
+      cancelled = true;
+      timers.forEach((id) => clearTimeout(id));
+    };
   }, [tags]);
 
   return null;

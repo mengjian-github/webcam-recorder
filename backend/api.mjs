@@ -24,7 +24,7 @@ const wantsHtml = (req) => {
 const redirectToSignIn = (req, path) =>
   new Response(null, {
     status: 302,
-    headers: { location: `/sign-in/?return=${encodeURIComponent(path)}` },
+    headers: { location: `/api/auth/google/start?returnTo=${encodeURIComponent(path)}` },
   });
 
 // The Worker picks its keys and price ids by the environment it runs in

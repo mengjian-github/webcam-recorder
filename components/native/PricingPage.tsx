@@ -76,6 +76,11 @@ export default function PricingPage({ content }: { content: PageContent }) {
         {rest.find((s) => s.id === "faq") ? (
           <Section id="faq" title="Billing questions" lead={rest.find((s) => s.id === "faq")?.body} band>
             {content.faq?.length ? <Faq items={content.faq.map((q) => ({ question: q.question, answer: q.answer }))} /> : null}
+            <p style={{ margin: 0 }}>
+              <a className="ss-button" href="/api/pay/portal" data-shipsite-billing-portal="true" rel="nofollow">
+                Manage or cancel your subscription
+              </a>
+            </p>
           </Section>
         ) : null}
         <Closing
