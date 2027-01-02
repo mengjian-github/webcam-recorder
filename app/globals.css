@@ -438,3 +438,52 @@ th { font-family: var(--font-display); font-weight: 600; background: var(--surfa
     padding-inline: clamp(1px, 12.5vw - 39px, 12px);
   }
 }
+
+/* ---------- mobile chrome: one row, a folded menu that answers every tap ----------
+   Inspection, 2026-12-30 (phone, /record-video-online/): the header's navigation
+   text wrapped and taps on "Recorder" did nothing. Below the phone breakpoint the
+   row is a single line — brand (ellipsised, never two lines), account, then the
+   44px menu button — and every destination lives in the drawer, above the page's
+   own layers, on 44px targets. Same layer as the layout kit so these win over its
+   narrow-screen rules; the desktop row, its links and their wording are untouched. */
+@layer components {
+@media (max-width: 47.99rem) {
+  /* Above the tool's own overlays, below the skip link (60). */
+  .ss-header { z-index: 50; }
+  .ss-header .ss-header-row {
+    flex-wrap: nowrap; align-items: center; gap: 8px; min-block-size: 64px;
+  }
+  .ss-header .ss-header-row > .ss-header-nav { display: none; }
+  .ss-header .ss-header-row > .ss-brand:first-child {
+    flex: 0 1 auto; min-inline-size: 0; max-inline-size: none; gap: 8px;
+  }
+  .ss-header .ss-header-row > .ss-brand:first-child > .ss-brand-name {
+    display: block; -webkit-line-clamp: none;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ss-header .ss-header-row > .ss-header-actions:has(> .ss-header-menu) {
+    display: flex; flex-wrap: nowrap; align-items: center; gap: 8px;
+    margin-inline-start: auto; max-inline-size: none; padding-block: 0;
+    white-space: nowrap; overflow-wrap: normal;
+  }
+  .ss-header .ss-header-actions > [data-shipsite-account] > :is([data-shipsite-google-login], [data-shipsite-retry-config]) {
+    max-inline-size: none; min-block-size: 44px !important;
+    white-space: nowrap !important;
+  }
+  .ss-header .ss-header-menu { display: block; flex: none; position: relative; }
+  .ss-header .ss-header-menu > summary {
+    inline-size: 44px; block-size: 44px; min-inline-size: 44px; min-block-size: 44px;
+    touch-action: manipulation;
+  }
+  .ss-header .ss-header-menu[open] > .ss-header-drawer {
+    position: absolute; inset-inline-end: 0; top: calc(100% + 8px); margin-top: 0;
+    z-index: 50; pointer-events: auto;
+    inline-size: min(20rem, calc(100vw - 2rem));
+    max-block-size: calc(100svh - 6rem); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .ss-header .ss-header-drawer a {
+    display: flex; align-items: center; min-block-size: 44px; padding: 10px 18px;
+    touch-action: manipulation;
+  }
+}
+}
