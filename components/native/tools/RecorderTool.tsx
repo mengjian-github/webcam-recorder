@@ -31,6 +31,33 @@ function extFor(mime: string): string {
   return "video";
 }
 
+/** Fired by the page's return entries ("Record a new video") to wake the recorder. */
+const RECORDER_ACTIVATE_EVENT = "webcam-recorder:activate";
+
+/**
+ * The closing action keeps its own words and its own href: without scripting it
+ * is still the same anchor to the recorder. With scripting, one tap scrolls to
+ * the recorder and activates it, so it answers on a phone too — no hover, no
+ * double tap and no window-width test.
+ */
+export function RecordAgainAction({ label, href, className }: { label: string; href: string; className?: string }) {
+  return (
+    <a
+      className={className}
+      href={href}
+      data-action="record-again"
+      onClick={(event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        try { window.history.replaceState(null, "", href); } catch { /* the anchor's href stays the fallback */ }
+        window.dispatchEvent(new Event(RECORDER_ACTIVATE_EVENT));
+      }}
+    >
+      {label}
+    </a>
+  );
+}
+
 export default function RecorderTool({ t }: { t: UiStrings }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -44,7 +71,17 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   const requestRef = useRef(0);
   const elapsed = useRef(0);
   const startedAt = useRef(0);
-  const [opening, setOpening] = useState(false);
+  const [opening, setOpeningFlag] = useState(false);
+  // The ref is the guard: a reset made in the same tap handler is visible to the
+  // next call at once, so no stale flag can lock the primary action for good.
+  const openingRef = useRef(false);
+  const setOpening = useCallback((value: boolean) => {
+    openingRef.current = value;
+    setOpeningFlag(value);
+  }, []);
+  const openWatchdogRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const [activated, setActivated] = useState(0);
   const [hasAudio, setHasAudio] = useState(false);
 
   const [phase, setPhase] = useState<Phase>("idle");
@@ -61,6 +98,8 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
 
   const stopEverything = useCallback(() => {
     requestRef.current++;
+    if (openWatchdogRef.current) clearTimeout(openWatchdogRef.current);
+    openWatchdogRef.current = null;
     if (demoRafRef.current) cancelAnimationFrame(demoRafRef.current);
     demoRafRef.current = 0;
     if (countTimerRef.current) clearInterval(countTimerRef.current);
@@ -83,12 +122,12 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
     };
     window.addEventListener("pagehide", leave);
     return () => { window.removeEventListener("pagehide", leave); stopEverything(); };
-  }, [stopEverything, clip]);
+  }, [stopEverything, clip, setOpening]);
 
   useEffect(() => () => { if (clip) URL.revokeObjectURL(clip.url); }, [clip]);
 
   const startPreview = useCallback(async () => {
-    if (opening) return;
+    if (openingRef.current) return;
     setErr(null);
     setClip(null);
     setHasAudio(false);
@@ -102,6 +141,15 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       if (!navigator.mediaDevices?.getUserMedia) { setErr("unsupported"); return; }
     } catch { setErr("unsupported"); return; }
     setOpening(true);
+    // A permission prompt left unanswered (common on phones) must not keep the
+    // tool in "Opening camera…" for good: after a while the primary action is
+    // tappable again and the visitor can ask again.
+    if (openWatchdogRef.current) clearTimeout(openWatchdogRef.current);
+    openWatchdogRef.current = setTimeout(() => {
+      openWatchdogRef.current = null;
+      if (requestRef.current !== token) return;
+      setOpening(false);
+    }, 20000);
     const [w, h] = resolution.split("x").map(Number);
     const audio: MediaTrackConstraints | boolean =
       micOn === "on" && microphone === "default" ? { echoCancellation: true } : false;
@@ -206,9 +254,13 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
       setErr(kind);
       setPhase("idle");
     } finally {
-      if (token === requestRef.current) setOpening(false);
+      if (token === requestRef.current) {
+        if (openWatchdogRef.current) clearTimeout(openWatchdogRef.current);
+        openWatchdogRef.current = null;
+        setOpening(false);
+      }
     }
-  }, [camera, micOn, microphone, resolution, opening, stopEverything]);
+  }, [camera, micOn, microphone, resolution, stopEverything, setOpening]);
 
   const failRecording = useCallback(() => {
     stopEverything();
@@ -364,10 +416,76 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
   };
 
   const retake = () => { setDemo(false); setClip(null); setPhase("idle"); };
+  // Changing a setting renegotiates the stream: release the camera, drop any
+  // half-finished open and return to the starting controls, so the primary
+  // action is tappable again after every settings change. A take in progress
+  // (countdown, recording, paused) is never interrupted by this.
   const resetPreview = () => {
-    if (phase === "preview") { stopEverything(); setPhase("idle"); }
+    if (phase === "countdown" || phase === "recording" || phase === "paused") return;
+    stopEverything();
+    setOpening(false);
+    setDemo(false);
+    setPhase("idle");
   };
   const locked = opening || phase === "countdown" || phase === "recording" || phase === "paused";
+
+  const focusMainControl = useCallback(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const selectors = [
+      '[data-action="record"]',
+      '[data-jtbd-action="record"]',
+      '[data-action="resume"]',
+      '[data-action="cancel-countdown"]',
+      '[data-action="stop"]',
+      '[data-action="retake"]',
+    ];
+    for (const selector of selectors) {
+      const control = root.querySelector<HTMLElement>(selector);
+      if (control && !control.hasAttribute("disabled")) {
+        control.focus({ preventScroll: true });
+        return;
+      }
+    }
+    root.focus({ preventScroll: true });
+  }, []);
+
+  // The page's "Record a new video" entry asks for this: bring the recorder into
+  // view, focus its main control and leave it usable. It runs inside the
+  // visitor's own tap, so asking for the camera keeps the click gesture.
+  const activateRecorder = useCallback(() => {
+    const busy = phase === "countdown" || phase === "recording" || phase === "paused";
+    const live = streamRef.current?.getVideoTracks?.().some((tr) => tr.readyState === "live") ?? false;
+    if (!busy) {
+      if (phase === "done") {
+        // A finished take: back to the starting controls, nothing recorded is
+        // stopped or discarded behind the visitor's back.
+        setDemo(false);
+        setClip(null);
+        setPhase("idle");
+      } else if (!live) {
+        setOpening(false);
+        void startPreview();
+      }
+    }
+    setActivated((n) => n + 1);
+    const root = rootRef.current ?? document.getElementById("recorder");
+    const reduce = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    root?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    requestAnimationFrame(focusMainControl);
+  }, [phase, startPreview, setOpening, focusMainControl]);
+
+  useEffect(() => {
+    const onActivate = () => activateRecorder();
+    window.addEventListener(RECORDER_ACTIVATE_EVENT, onActivate);
+    return () => window.removeEventListener(RECORDER_ACTIVATE_EVENT, onActivate);
+  }, [activateRecorder]);
+
+  useEffect(() => {
+    if (!activated) return;
+    const timer = setTimeout(() => setActivated(0), 900);
+    return () => clearTimeout(timer);
+  }, [activated]);
 
   const errText =
     err === "policy" ? t.recorderPolicy
@@ -499,9 +617,13 @@ export default function RecorderTool({ t }: { t: UiStrings }) {
 
   return (
     <div
+      ref={rootRef}
+      tabIndex={-1}
       data-capability="webcam-recorder"
       data-operation="tool-spec"
       data-state={state}
+      data-recorder-root=""
+      data-activate={activated ? "" : undefined}
     >
       <ToolFrame id="recorder" label={t.recorderLabel} state={state === "result" ? "success" : state === "working" ? "working" : state === "error" ? "error" : "idle"} error={err ?? undefined}>
         {phase !== "done" ? <div className="camera-stage">

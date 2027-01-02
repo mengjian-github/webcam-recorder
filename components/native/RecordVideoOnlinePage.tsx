@@ -1,6 +1,6 @@
 import { HeroTool, Closing } from "@/components/Layout";
 import { Sections } from "./Sections";
-import RecorderTool from "./tools/RecorderTool";
+import RecorderTool, { RecordAgainAction } from "./tools/RecorderTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -20,7 +20,7 @@ export default function RecordVideoOnlinePage({ content }: { content: PageConten
           id="try-recorder"
           title="Make another recording"
           line="Everything runs on your device — your footage never leaves it."
-          action={<a className="ss-button ss-primary" href="#recorder">Record a new video</a>}
+          action={<RecordAgainAction className="ss-button ss-primary" href="#recorder" label="Record a new video" />}
         />
       </main>
       <SiteFooter config={siteConfig} />
